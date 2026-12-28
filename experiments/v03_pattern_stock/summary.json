@@ -1,0 +1,71 @@
+{
+  "edge": {
+    "directed": 33905,
+    "directed_questions": 53826,
+    "ends": 36558,
+    "ends_questions": 38179,
+    "initial": 20612,
+    "random": 31390,
+    "random_questions": 74125,
+    "runs": 38000,
+    "scrambled": 33737,
+    "scrambled_questions": 53013,
+    "stock2": 34833,
+    "stock2_questions": 43156,
+    "stock3": 37618,
+    "stock3_questions": 25236
+  },
+  "four_inputs": {
+    "directed": 1419,
+    "directed_questions": 5859,
+    "ends": 1473,
+    "ends_questions": 5732,
+    "initial": 718,
+    "random": 1317,
+    "random_questions": 6115,
+    "runs": 2000,
+    "scrambled": 1425,
+    "scrambled_questions": 5196,
+    "stock2": 1382,
+    "stock2_questions": 5521,
+    "stock3": 1770,
+    "stock3_questions": 3470
+  },
+  "middle": {
+    "directed": 5299,
+    "directed_questions": 33100,
+    "ends": 5919,
+    "ends_questions": 31451,
+    "initial": 2634,
+    "random": 5182,
+    "random_questions": 32802,
+    "runs": 9200,
+    "scrambled": 5677,
+    "scrambled_questions": 28885,
+    "stock2": 5536,
+    "stock2_questions": 29938,
+    "stock3": 8587,
+    "stock3_questions": 15821
+  },
+  "monotone": {
+    "directed": 0,
+    "directed_questions": 24000,
+    "ends": 0,
+    "ends_questions": 24000,
+    "initial": 0,
+    "random": 0,
+    "random_questions": 24000,
+    "runs": 4000,
+    "scrambled": 0,
+    "scrambled_questions": 24000,
+    "stock2": 0,
+    "stock2_questions": 24000,
+    "stock3": 0,
+    "stock3_questions": 24000
+  },
+  "patterns": {
+    "scrambled": 12506,
+    "stock2": 298,
+    "stock3": 12506
+  }
+}
