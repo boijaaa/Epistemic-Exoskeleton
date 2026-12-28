@@ -1,0 +1,800 @@
+{"seed": 0, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [186, 18, 217, 175, 84, 120], "proof": null}, "directed": {"asked": [255, 254, 111, 0, 253, 126], "proof": null}}
+{"seed": 0, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [186, 18, 217, 175, 84, 120], "proof": null}, "directed": {"asked": [0, 255, 16, 36, 100, 217], "proof": null}}
+{"seed": 0, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [186, 18, 217, 175, 84, 120], "proof": null}, "directed": {"asked": [0, 255, 254, 253, 252, 217], "proof": null}}
+{"seed": 0, "kind": "xor", "initial": [66, 247], "before_audit": [66, 247], "random": {"asked": [], "proof": [66, 247]}, "directed": {"asked": [], "proof": [66, 247]}}
+{"seed": 1, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [6, 249, 138, 2, 248, 175], "proof": null}, "directed": {"asked": [2, 254, 255, 112, 48, 128], "proof": null}}
+{"seed": 1, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [6, 249, 138, 2, 248, 175], "proof": null}, "directed": {"asked": [2, 128, 112, 48, 254, 255], "proof": null}}
+{"seed": 1, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [6, 249, 138, 2, 248, 175], "proof": null}, "directed": {"asked": [127, 255, 2, 128, 254, 247], "proof": null}}
+{"seed": 1, "kind": "xor", "initial": [120, 126], "before_audit": [120, 126], "random": {"asked": [], "proof": [120, 126]}, "directed": {"asked": [], "proof": [120, 126]}}
+{"seed": 2, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [119, 81, 97, 108, 134, 42], "proof": null}, "directed": {"asked": [255, 8, 144, 168, 56, 48], "proof": null}}
+{"seed": 2, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [119, 81, 97, 108, 134, 42], "proof": null}, "directed": {"asked": [8, 255, 2, 144, 168, 56], "proof": null}}
+{"seed": 2, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [119, 81, 97, 108, 134, 42], "proof": null}, "directed": {"asked": [255, 8, 168, 56, 48, 144], "proof": null}}
+{"seed": 2, "kind": "xor", "initial": [43, 171], "before_audit": [43, 171], "random": {"asked": [], "proof": [43, 171]}, "directed": {"asked": [], "proof": [43, 171]}}
+{"seed": 3, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [99, 189, 246, 171, 198, 248], "proof": null}, "directed": {"asked": [223, 250, 186, 126, 218, 123], "proof": null}}
+{"seed": 3, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [99, 189, 246, 171, 198, 248], "proof": null}, "directed": {"asked": [223, 40, 8, 194, 10, 186], "proof": null}}
+{"seed": 3, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [99, 189, 246, 171, 198, 248], "proof": null}, "directed": {"asked": [223, 250, 126, 218, 123, 99], "proof": null}}
+{"seed": 3, "kind": "xor", "initial": [16, 94], "before_audit": [16, 94], "random": {"asked": [], "proof": [16, 94]}, "directed": {"asked": [], "proof": [16, 94]}}
+{"seed": 4, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [42, 79, 246, 160, 187, 218], "proof": null}, "directed": {"asked": [1, 4, 222, 251, 238, 218], "proof": null}}
+{"seed": 4, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [42, 79, 246, 160, 187, 218], "proof": null}, "directed": {"asked": [1, 4, 10, 42, 22, 20], "proof": null}}
+{"seed": 4, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [42, 79, 246, 160, 187, 218], "proof": null}, "directed": {"asked": [63, 183, 159, 95, 215, 221], "proof": null}}
+{"seed": 4, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [42, 79], "proof": [5, 79]}, "directed": {"asked": [63], "proof": [39, 63]}}
+{"seed": 5, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [18, 35, 158, 221, 113, 32], "proof": null}, "directed": {"asked": [0, 255, 4, 247, 2, 134], "proof": null}}
+{"seed": 5, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [18, 35, 158, 221, 113, 32], "proof": null}, "directed": {"asked": [0, 4, 2, 255, 134, 1], "proof": null}}
+{"seed": 5, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [18, 35, 158, 221, 113, 32], "proof": null}, "directed": {"asked": [255, 247, 191, 239, 207, 79], "proof": null}}
+{"seed": 5, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [18], "proof": [18, 119]}, "directed": {"asked": [0, 4, 1, 2, 32], "proof": [32, 119]}}
+{"seed": 6, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [252, 240, 156, 175, 22, 216], "proof": null}, "directed": {"asked": [214, 222, 246, 32, 251, 219], "proof": null}}
+{"seed": 6, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [252, 240, 156, 175, 22, 216], "proof": null}, "directed": {"asked": [128, 32, 64, 4, 22, 134], "proof": null}}
+{"seed": 6, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [252, 240, 156, 175, 22, 216], "proof": null}, "directed": {"asked": [64, 128, 32, 175, 239, 104], "proof": null}}
+{"seed": 6, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [252, 240, 156, 175], "proof": [169, 175]}, "directed": {"asked": [251], "proof": [18, 251]}}
+{"seed": 7, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [12, 56, 11, 142, 219, 34], "proof": null}, "directed": {"asked": [16, 12, 80, 20, 5, 146], "proof": null}}
+{"seed": 7, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [12, 56, 11, 142, 219, 34], "proof": null}, "directed": {"asked": [16, 12, 80, 20, 5, 146], "proof": null}}
+{"seed": 7, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [12, 56, 11, 142, 219, 34], "proof": null}, "directed": {"asked": [95, 127, 16, 191, 219, 251], "proof": null}}
+{"seed": 7, "kind": "xor", "initial": [18, 255], "before_audit": [18, 255], "random": {"asked": [], "proof": [18, 255]}, "directed": {"asked": [], "proof": [18, 255]}}
+{"seed": 8, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [121, 97, 185, 29, 169, 66], "proof": null}, "directed": {"asked": [16, 127, 27, 219, 155, 159], "proof": null}}
+{"seed": 8, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [121, 97, 185, 29, 169, 66], "proof": null}, "directed": {"asked": [16, 3, 176, 128, 127, 132], "proof": null}}
+{"seed": 8, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [121, 97, 185, 29, 169, 66], "proof": null}, "directed": {"asked": [16, 3, 127, 246, 247, 9], "proof": null}}
+{"seed": 8, "kind": "xor", "initial": [11, 63], "before_audit": [11, 63], "random": {"asked": [], "proof": [11, 63]}, "directed": {"asked": [], "proof": [11, 63]}}
+{"seed": 9, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [223, 151, 16, 198, 176, 98], "proof": null}, "directed": {"asked": [0, 223, 191, 2, 175, 202], "proof": null}}
+{"seed": 9, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [223, 151, 16, 198, 176, 98], "proof": null}, "directed": {"asked": [0, 2, 4, 8, 6, 34], "proof": null}}
+{"seed": 9, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [223, 151, 16, 198, 176, 98], "proof": null}, "directed": {"asked": [0, 223, 191, 127, 175, 87], "proof": null}}
+{"seed": 9, "kind": "xor", "initial": [136, 221], "before_audit": [136, 221], "random": {"asked": [], "proof": [136, 221]}, "directed": {"asked": [], "proof": [136, 221]}}
+{"seed": 10, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [175, 77, 169, 238, 34, 225], "proof": null}, "directed": {"asked": [16, 80, 127, 239, 175, 111], "proof": null}}
+{"seed": 10, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [175, 77, 169, 238, 34, 225], "proof": null}, "directed": {"asked": [16, 1, 80, 128, 36, 34], "proof": null}}
+{"seed": 10, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [175, 77, 169, 238, 34, 225], "proof": null}, "directed": {"asked": [127, 1, 219, 222, 242, 250], "proof": null}}
+{"seed": 10, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [175], "proof": [7, 175]}, "directed": {"asked": [16, 80, 20, 48, 36, 239], "proof": [7, 239]}}
+{"seed": 11, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [40, 159, 3, 212, 135, 16], "proof": null}, "directed": {"asked": [0, 239, 159, 3, 1, 2], "proof": null}}
+{"seed": 11, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [40, 159, 3, 212, 135, 16], "proof": null}, "directed": {"asked": [0, 2, 16, 3, 1, 4], "proof": null}}
+{"seed": 11, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [40, 159, 3, 212, 135, 16], "proof": null}, "directed": {"asked": [247, 250, 127, 182, 183, 0], "proof": null}}
+{"seed": 11, "kind": "xor", "initial": [130, 238], "before_audit": [130, 238], "random": {"asked": [], "proof": [130, 238]}, "directed": {"asked": [], "proof": [130, 238]}}
+{"seed": 12, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [228, 233, 174, 103, 204, 215], "proof": null}, "directed": {"asked": [64, 4, 66, 80, 191, 91], "proof": null}}
+{"seed": 12, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [228, 233, 174, 103, 204, 215], "proof": null}, "directed": {"asked": [64, 4, 66, 34, 80, 49], "proof": null}}
+{"seed": 12, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [228, 233, 174, 103, 204, 215], "proof": null}, "directed": {"asked": [239, 191, 251, 253, 127, 228], "proof": null}}
+{"seed": 12, "kind": "xor", "initial": [36, 164], "before_audit": [36, 164], "random": {"asked": [], "proof": [36, 164]}, "directed": {"asked": [], "proof": [36, 164]}}
+{"seed": 13, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [67, 211, 115, 240, 111, 35], "proof": null}, "directed": {"asked": [255, 0, 36, 127, 162, 34], "proof": null}}
+{"seed": 13, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [67, 211, 115, 240, 111, 35], "proof": null}, "directed": {"asked": [0, 34, 36, 40, 162, 255], "proof": null}}
+{"seed": 13, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [67, 211, 115, 240, 111, 35], "proof": null}, "directed": {"asked": [255, 191, 239, 127, 254, 253], "proof": null}}
+{"seed": 13, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [67, 211, 115, 240, 111, 35], "proof": null}, "directed": {"asked": [191], "proof": [166, 191]}}
+{"seed": 14, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [41, 141, 170, 169, 70, 42], "proof": null}, "directed": {"asked": [254, 219, 191, 128, 122, 136], "proof": null}}
+{"seed": 14, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [41, 141, 170, 169, 70, 42], "proof": null}, "directed": {"asked": [191, 254, 128, 136, 4, 2], "proof": null}}
+{"seed": 14, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [41, 141, 170, 169, 70, 42], "proof": null}, "directed": {"asked": [191, 254, 190, 252, 170, 238], "proof": null}}
+{"seed": 14, "kind": "xor", "initial": [74, 126], "before_audit": [74, 126], "random": {"asked": [], "proof": [74, 126]}, "directed": {"asked": [], "proof": [74, 126]}}
+{"seed": 15, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [78, 186, 130, 107, 59, 147], "proof": null}, "directed": {"asked": [255, 239, 191, 254, 127, 125], "proof": null}}
+{"seed": 15, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [78, 186, 130, 107, 59, 147], "proof": null}, "directed": {"asked": [16, 12, 255, 128, 192, 160], "proof": null}}
+{"seed": 15, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [78, 186, 130, 107, 59, 147], "proof": null}, "directed": {"asked": [255, 191, 254, 127, 186, 250], "proof": null}}
+{"seed": 15, "kind": "xor", "initial": [40, 233], "before_audit": [40, 233], "random": {"asked": [], "proof": [40, 233]}, "directed": {"asked": [], "proof": [40, 233]}}
+{"seed": 16, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [237, 161, 7, 118, 116, 153], "proof": null}, "directed": {"asked": [251, 250, 126, 127, 123, 122], "proof": null}}
+{"seed": 16, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [237, 161, 7, 118, 116, 153], "proof": null}, "directed": {"asked": [251, 250, 126, 127, 16, 123], "proof": null}}
+{"seed": 16, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [237, 161, 7, 118, 116, 153], "proof": null}, "directed": {"asked": [251, 250, 126, 127, 123, 122], "proof": null}}
+{"seed": 16, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [237, 161], "proof": [161, 237]}, "directed": {"asked": [8], "proof": [8, 106]}}
+{"seed": 17, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [202, 50, 38, 250, 136, 143], "proof": null}, "directed": {"asked": [136, 129, 1, 36, 4, 207], "proof": null}}
+{"seed": 17, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [202, 50, 38, 250, 136, 143], "proof": null}, "directed": {"asked": [136, 2, 129, 1, 36, 4], "proof": null}}
+{"seed": 17, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [202, 50, 38, 250, 136, 143], "proof": null}, "directed": {"asked": [136, 2, 252, 129, 1, 189], "proof": null}}
+{"seed": 17, "kind": "xor", "initial": [187, 251], "before_audit": [187, 251], "random": {"asked": [], "proof": [187, 251]}, "directed": {"asked": [], "proof": [187, 251]}}
+{"seed": 18, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [93, 147, 129, 225, 255, 173], "proof": null}, "directed": {"asked": [255, 32, 128, 48, 34, 247], "proof": null}}
+{"seed": 18, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [93, 147, 129, 225, 255, 173], "proof": null}, "directed": {"asked": [255, 32, 48, 34, 128, 66], "proof": null}}
+{"seed": 18, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [93, 147, 129, 225, 255, 173], "proof": null}, "directed": {"asked": [255, 247, 254, 183, 242, 246], "proof": null}}
+{"seed": 18, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [93, 147, 129], "proof": [129, 229]}, "directed": {"asked": [32, 1], "proof": [1, 229]}}
+{"seed": 19, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [99, 221, 187, 228, 205, 25], "proof": null}, "directed": {"asked": [0, 223, 72, 215, 221, 187], "proof": null}}
+{"seed": 19, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [99, 221, 187, 228, 205, 25], "proof": null}, "directed": {"asked": [0, 4, 1, 128, 32, 17], "proof": null}}
+{"seed": 19, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [99, 221, 187, 228, 205, 25], "proof": null}, "directed": {"asked": [0, 221, 223, 4, 128, 187], "proof": null}}
+{"seed": 19, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [99, 221], "proof": [88, 221]}, "directed": {"asked": [223], "proof": [88, 223]}}
+{"seed": 20, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [103, 20, 52, 252, 62, 8], "proof": null}, "directed": {"asked": [0, 3, 18, 8, 64, 65], "proof": null}}
+{"seed": 20, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [103, 20, 52, 252, 62, 8], "proof": null}, "directed": {"asked": [0, 3, 18, 8, 64, 65], "proof": null}}
+{"seed": 20, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [103, 20, 52, 252, 62, 8], "proof": null}, "directed": {"asked": [0, 59, 187, 111, 18, 237], "proof": null}}
+{"seed": 20, "kind": "xor", "initial": [146, 223], "before_audit": [146, 223], "random": {"asked": [], "proof": [146, 223]}, "directed": {"asked": [], "proof": [146, 223]}}
+{"seed": 21, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [104, 157, 113, 8, 84, 138], "proof": null}, "directed": {"asked": [8, 104, 40, 96, 120, 56], "proof": null}}
+{"seed": 21, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [104, 157, 113, 8, 84, 138], "proof": null}, "directed": {"asked": [16, 8, 18, 128, 22, 6], "proof": null}}
+{"seed": 21, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [104, 157, 113, 8, 84, 138], "proof": null}, "directed": {"asked": [127, 128, 8, 84, 68, 16], "proof": null}}
+{"seed": 21, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [104, 157, 113, 8], "proof": [8, 157]}, "directed": {"asked": [127], "proof": [72, 127]}}
+{"seed": 22, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [48, 46, 217, 28, 149, 135], "proof": null}, "directed": {"asked": [254, 239, 231, 64, 230, 16], "proof": null}}
+{"seed": 22, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [48, 46, 217, 28, 149, 135], "proof": null}, "directed": {"asked": [64, 16, 48, 144, 254, 36], "proof": null}}
+{"seed": 22, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [48, 46, 217, 28, 149, 135], "proof": null}, "directed": {"asked": [64, 254, 96, 239, 100, 36], "proof": null}}
+{"seed": 22, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [48, 46, 217, 28], "proof": [28, 30]}, "directed": {"asked": [8, 6, 36], "proof": [36, 47]}}
+{"seed": 23, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [200, 9, 150, 94, 168, 44], "proof": null}, "directed": {"asked": [4, 72, 223, 255, 96, 44], "proof": null}}
+{"seed": 23, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [200, 9, 150, 94, 168, 44], "proof": null}, "directed": {"asked": [4, 72, 133, 96, 150, 144], "proof": null}}
+{"seed": 23, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [200, 9, 150, 94, 168, 44], "proof": null}, "directed": {"asked": [255, 247, 183, 123, 223, 241], "proof": null}}
+{"seed": 23, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [200, 9, 150, 94], "proof": [78, 94]}, "directed": {"asked": [255], "proof": [151, 255]}}
+{"seed": 24, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [77, 127, 21, 175, 194, 65], "proof": null}, "directed": {"asked": [34, 40, 8, 33, 17, 21], "proof": null}}
+{"seed": 24, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [77, 127, 21, 175, 194, 65], "proof": null}, "directed": {"asked": [8, 34, 40, 17, 33, 21], "proof": null}}
+{"seed": 24, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [77, 127, 21, 175, 194, 65], "proof": null}, "directed": {"asked": [127, 255, 40, 8, 34, 63], "proof": null}}
+{"seed": 24, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [77, 127, 21, 175, 194, 65], "proof": null}, "directed": {"asked": [255], "proof": [93, 255]}}
+{"seed": 25, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [231, 120, 134, 26, 233, 251], "proof": null}, "directed": {"asked": [255, 127, 251, 253, 111, 32], "proof": null}}
+{"seed": 25, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [231, 120, 134, 26, 233, 251], "proof": null}, "directed": {"asked": [32, 72, 255, 41, 33, 12], "proof": null}}
+{"seed": 25, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [231, 120, 134, 26, 233, 251], "proof": null}, "directed": {"asked": [255, 251, 253, 127, 32, 249], "proof": null}}
+{"seed": 25, "kind": "xor", "initial": [78, 238], "before_audit": [78, 238], "random": {"asked": [], "proof": [78, 238]}, "directed": {"asked": [], "proof": [78, 238]}}
+{"seed": 26, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [55, 152, 123, 214, 248, 99], "proof": null}, "directed": {"asked": [223, 130, 2, 64, 253, 1], "proof": null}}
+{"seed": 26, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [55, 152, 123, 214, 248, 99], "proof": null}, "directed": {"asked": [1, 2, 130, 64, 8, 137], "proof": null}}
+{"seed": 26, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [55, 152, 123, 214, 248, 99], "proof": null}, "directed": {"asked": [239, 223, 251, 152, 24, 8], "proof": null}}
+{"seed": 26, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [55, 152, 123], "proof": [32, 123]}, "directed": {"asked": [251], "proof": [153, 251]}}
+{"seed": 27, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [13, 168, 112, 89, 3, 216], "proof": null}, "directed": {"asked": [0, 223, 219, 251, 247, 191], "proof": null}}
+{"seed": 27, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [13, 168, 112, 89, 3, 216], "proof": null}, "directed": {"asked": [0, 144, 3, 192, 21, 5], "proof": null}}
+{"seed": 27, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [13, 168, 112, 89, 3, 216], "proof": null}, "directed": {"asked": [0, 144, 3, 247, 192, 117], "proof": null}}
+{"seed": 27, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [13, 168, 112, 89, 3, 216], "proof": null}, "directed": {"asked": [251], "proof": [146, 251]}}
+{"seed": 28, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [185, 169, 204, 69, 156, 59], "proof": null}, "directed": {"asked": [255, 239, 235, 127, 0, 223], "proof": null}}
+{"seed": 28, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [185, 169, 204, 69, 156, 59], "proof": null}, "directed": {"asked": [0, 255, 239, 3, 66, 64], "proof": null}}
+{"seed": 28, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [185, 169, 204, 69, 156, 59], "proof": null}, "directed": {"asked": [255, 0, 239, 235, 8, 127], "proof": null}}
+{"seed": 28, "kind": "xor", "initial": [33, 163], "before_audit": [33, 163], "random": {"asked": [], "proof": [33, 163]}, "directed": {"asked": [], "proof": [33, 163]}}
+{"seed": 29, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [172, 202, 175, 144, 134, 50], "proof": null}, "directed": {"asked": [223, 159, 191, 247, 36, 32], "proof": null}}
+{"seed": 29, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [172, 202, 175, 144, 134, 50], "proof": null}, "directed": {"asked": [72, 2, 32, 96, 36, 1], "proof": null}}
+{"seed": 29, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [172, 202, 175, 144, 134, 50], "proof": null}, "directed": {"asked": [223, 32, 96, 36, 94, 222], "proof": null}}
+{"seed": 29, "kind": "xor", "initial": [4, 22], "before_audit": [4, 22], "random": {"asked": [], "proof": [4, 22]}, "directed": {"asked": [], "proof": [4, 22]}}
+{"seed": 30, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [206, 144, 172, 71, 195, 109], "proof": null}, "directed": {"asked": [64, 33, 97, 8, 36, 35], "proof": null}}
+{"seed": 30, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [206, 144, 172, 71, 195, 109], "proof": null}, "directed": {"asked": [64, 33, 97, 8, 36, 35], "proof": null}}
+{"seed": 30, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [206, 144, 172, 71, 195, 109], "proof": null}, "directed": {"asked": [255, 239, 127, 109, 253, 247], "proof": null}}
+{"seed": 30, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [206, 144, 172, 71, 195, 109], "proof": null}, "directed": {"asked": [64, 8, 33, 104, 72, 66], "proof": null}}
+{"seed": 31, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [50, 231, 84, 100, 93, 152], "proof": null}, "directed": {"asked": [255, 239, 223, 63, 127, 221], "proof": null}}
+{"seed": 31, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [50, 231, 84, 100, 93, 152], "proof": null}, "directed": {"asked": [239, 255, 223, 221, 143, 159], "proof": null}}
+{"seed": 31, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [50, 231, 84, 100, 93, 152], "proof": null}, "directed": {"asked": [255, 239, 223, 221, 143, 159], "proof": null}}
+{"seed": 31, "kind": "xor", "initial": [35, 175], "before_audit": [35, 175], "random": {"asked": [], "proof": [35, 175]}, "directed": {"asked": [], "proof": [35, 175]}}
+{"seed": 32, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [214, 73, 224, 114, 20, 85], "proof": null}, "directed": {"asked": [255, 8, 254, 246, 40, 239], "proof": null}}
+{"seed": 32, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [214, 73, 224, 114, 20, 85], "proof": null}, "directed": {"asked": [8, 40, 255, 20, 28, 12], "proof": null}}
+{"seed": 32, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [214, 73, 224, 114, 20, 85], "proof": null}, "directed": {"asked": [255, 8, 40, 254, 246, 251], "proof": null}}
+{"seed": 32, "kind": "xor", "initial": [6, 230], "before_audit": [6, 230], "random": {"asked": [], "proof": [6, 230]}, "directed": {"asked": [], "proof": [6, 230]}}
+{"seed": 33, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [188, 173, 109, 208, 216, 71], "proof": null}, "directed": {"asked": [0, 191, 247, 8, 167, 160], "proof": null}}
+{"seed": 33, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [188, 173, 109, 208, 216, 71], "proof": null}, "directed": {"asked": [0, 8, 1, 129, 247, 160], "proof": null}}
+{"seed": 33, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [188, 173, 109, 208, 216, 71], "proof": null}, "directed": {"asked": [0, 247, 8, 191, 167, 1], "proof": null}}
+{"seed": 33, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [188, 173], "proof": [141, 173]}, "directed": {"asked": [0, 237], "proof": [141, 237]}}
+{"seed": 34, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [189, 141, 180, 214, 226, 204], "proof": null}, "directed": {"asked": [247, 251, 246, 243, 80, 115], "proof": null}}
+{"seed": 34, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [189, 141, 180, 214, 226, 204], "proof": null}, "directed": {"asked": [247, 97, 33, 246, 66, 128], "proof": null}}
+{"seed": 34, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [189, 141, 180, 214, 226, 204], "proof": null}, "directed": {"asked": [247, 251, 243, 246, 103, 223], "proof": null}}
+{"seed": 34, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [189, 141, 180, 214, 226], "proof": [226, 242]}, "directed": {"asked": [80], "proof": [80, 117]}}
+{"seed": 35, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [187, 6, 87, 172, 127, 13], "proof": null}, "directed": {"asked": [255, 0, 1, 127, 254, 144], "proof": null}}
+{"seed": 35, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [187, 6, 87, 172, 127, 13], "proof": null}, "directed": {"asked": [0, 1, 128, 4, 6, 5], "proof": null}}
+{"seed": 35, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [187, 6, 87, 172, 127, 13], "proof": null}, "directed": {"asked": [255, 0, 1, 127, 254, 144], "proof": null}}
+{"seed": 35, "kind": "xor", "initial": [39, 247], "before_audit": [39, 247], "random": {"asked": [], "proof": [39, 247]}, "directed": {"asked": [], "proof": [39, 247]}}
+{"seed": 36, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [127, 179, 195, 52, 134, 75], "proof": null}, "directed": {"asked": [255, 191, 253, 127, 235, 252], "proof": null}}
+{"seed": 36, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [127, 179, 195, 52, 134, 75], "proof": null}, "directed": {"asked": [127, 255, 191, 16, 47, 111], "proof": null}}
+{"seed": 36, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [127, 179, 195, 52, 134, 75], "proof": null}, "directed": {"asked": [255, 127, 191, 16, 253, 47], "proof": null}}
+{"seed": 36, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [127, 179], "proof": [145, 179]}, "directed": {"asked": [255], "proof": [145, 255]}}
+{"seed": 37, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [211, 150, 144, 93, 163, 225], "proof": null}, "directed": {"asked": [223, 159, 250, 123, 0, 247], "proof": null}}
+{"seed": 37, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [211, 150, 144, 93, 163, 225], "proof": null}, "directed": {"asked": [0, 223, 129, 1, 2, 130], "proof": null}}
+{"seed": 37, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [211, 150, 144, 93, 163, 225], "proof": null}, "directed": {"asked": [243, 247, 123, 223, 2, 0], "proof": null}}
+{"seed": 37, "kind": "xor", "initial": [112, 251], "before_audit": [112, 251], "random": {"asked": [], "proof": [112, 251]}, "directed": {"asked": [], "proof": [112, 251]}}
+{"seed": 38, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [2, 97, 250, 184, 137, 175], "proof": null}, "directed": {"asked": [2, 32, 9, 1, 8, 10], "proof": null}}
+{"seed": 38, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [2, 97, 250, 184, 137, 175], "proof": null}, "directed": {"asked": [2, 32, 20, 9, 1, 8], "proof": null}}
+{"seed": 38, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [2, 97, 250, 184, 137, 175], "proof": null}, "directed": {"asked": [254, 2, 191, 183, 253, 9], "proof": null}}
+{"seed": 38, "kind": "xor", "initial": [11, 95], "before_audit": [11, 95], "random": {"asked": [], "proof": [11, 95]}, "directed": {"asked": [], "proof": [11, 95]}}
+{"seed": 39, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [131, 148, 76, 68, 183, 17], "proof": null}, "directed": {"asked": [0, 32, 33, 250, 4, 253], "proof": null}}
+{"seed": 39, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [131, 148, 76, 68, 183, 17], "proof": null}, "directed": {"asked": [0, 32, 16, 48, 33, 128], "proof": null}}
+{"seed": 39, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [131, 148, 76, 68, 183, 17], "proof": null}, "directed": {"asked": [0, 32, 253, 183, 247, 250], "proof": null}}
+{"seed": 39, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [131, 148, 76, 68], "proof": [68, 76]}, "directed": {"asked": [0, 253], "proof": [56, 253]}}
+{"seed": 40, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [80, 29, 64, 83, 37, 200], "proof": null}, "directed": {"asked": [255, 187, 251, 48, 4, 64], "proof": null}}
+{"seed": 40, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [80, 29, 64, 83, 37, 200], "proof": null}, "directed": {"asked": [2, 40, 255, 48, 4, 64], "proof": null}}
+{"seed": 40, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [80, 29, 64, 83, 37, 200], "proof": null}, "directed": {"asked": [255, 2, 40, 48, 253, 4], "proof": null}}
+{"seed": 40, "kind": "xor", "initial": [16, 246], "before_audit": [16, 246], "random": {"asked": [], "proof": [16, 246]}, "directed": {"asked": [], "proof": [16, 246]}}
+{"seed": 41, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [15, 30, 200, 150, 8, 110], "proof": null}, "directed": {"asked": [231, 235, 254, 237, 238, 110], "proof": null}}
+{"seed": 41, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [15, 30, 200, 150, 8, 110], "proof": null}, "directed": {"asked": [32, 8, 231, 16, 96, 200], "proof": null}}
+{"seed": 41, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [15, 30, 200, 150, 8, 110], "proof": null}, "directed": {"asked": [231, 8, 215, 243, 32, 254], "proof": null}}
+{"seed": 41, "kind": "xor", "initial": [98, 230], "before_audit": [98, 230], "random": {"asked": [], "proof": [98, 230]}, "directed": {"asked": [], "proof": [98, 230]}}
+{"seed": 42, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [207, 222, 1, 194, 206, 40], "proof": null}, "directed": {"asked": [40, 136, 1, 24, 16, 160], "proof": null}}
+{"seed": 42, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [207, 222, 1, 194, 206, 40], "proof": null}, "directed": {"asked": [40, 24, 16, 136, 36, 1], "proof": null}}
+{"seed": 42, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [207, 222, 1, 194, 206, 40], "proof": null}, "directed": {"asked": [127, 63, 239, 175, 254, 190], "proof": null}}
+{"seed": 42, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [207, 222, 1], "proof": [1, 35]}, "directed": {"asked": [127], "proof": [62, 127]}}
+{"seed": 43, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [248, 41, 242, 213, 126, 32], "proof": null}, "directed": {"asked": [0, 16, 18, 66, 8, 32], "proof": null}}
+{"seed": 43, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [248, 41, 242, 213, 126, 32], "proof": null}, "directed": {"asked": [0, 8, 16, 32, 18, 10], "proof": null}}
+{"seed": 43, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [248, 41, 242, 213, 126, 32], "proof": null}, "directed": {"asked": [0, 8, 247, 16, 10, 251], "proof": null}}
+{"seed": 43, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [248, 41, 242, 213, 126, 32], "proof": null}, "directed": {"asked": [0, 16, 126, 254, 32, 223], "proof": [73, 223]}}
+{"seed": 44, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [28, 130, 17, 150, 24, 69], "proof": null}, "directed": {"asked": [1, 8, 9, 17, 16, 24], "proof": null}}
+{"seed": 44, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [28, 130, 17, 150, 24, 69], "proof": null}, "directed": {"asked": [1, 8, 33, 9, 17, 16], "proof": null}}
+{"seed": 44, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [28, 130, 17, 150, 24, 69], "proof": null}, "directed": {"asked": [1, 8, 33, 9, 17, 16], "proof": null}}
+{"seed": 44, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [28], "proof": [28, 252]}, "directed": {"asked": [255], "proof": [59, 255]}}
+{"seed": 45, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [156, 104, 36, 179, 14, 8], "proof": null}, "directed": {"asked": [127, 255, 0, 126, 95, 223], "proof": null}}
+{"seed": 45, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [156, 104, 36, 179, 14, 8], "proof": null}, "directed": {"asked": [0, 4, 64, 8, 82, 22], "proof": null}}
+{"seed": 45, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [156, 104, 36, 179, 14, 8], "proof": null}, "directed": {"asked": [0, 127, 255, 95, 223, 4], "proof": null}}
+{"seed": 45, "kind": "xor", "initial": [18, 123], "before_audit": [18, 123], "random": {"asked": [], "proof": [18, 123]}, "directed": {"asked": [], "proof": [18, 123]}}
+{"seed": 46, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [120, 119, 212, 19, 255, 191], "proof": null}, "directed": {"asked": [0, 255, 129, 5, 247, 191], "proof": null}}
+{"seed": 46, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [120, 119, 212, 19, 255, 191], "proof": null}, "directed": {"asked": [0, 129, 16, 5, 80, 48], "proof": null}}
+{"seed": 46, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [120, 119, 212, 19, 255, 191], "proof": null}, "directed": {"asked": [255, 0, 253, 223, 191, 245], "proof": null}}
+{"seed": 46, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [120, 119, 212, 19, 255], "proof": [162, 255]}, "directed": {"asked": [255], "proof": [162, 255]}}
+{"seed": 47, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [113, 61, 8, 143, 95, 183], "proof": null}, "directed": {"asked": [238, 253, 250, 130, 64, 144], "proof": null}}
+{"seed": 47, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [113, 61, 8, 143, 95, 183], "proof": null}, "directed": {"asked": [64, 32, 8, 130, 66, 136], "proof": null}}
+{"seed": 47, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [113, 61, 8, 143, 95, 183], "proof": null}, "directed": {"asked": [64, 253, 32, 130, 66, 3], "proof": null}}
+{"seed": 47, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [113], "proof": [65, 113]}, "directed": {"asked": [247], "proof": [87, 247]}}
+{"seed": 48, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [172, 41, 32, 14, 178, 140], "proof": null}, "directed": {"asked": [0, 255, 2, 247, 67, 3], "proof": null}}
+{"seed": 48, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [172, 41, 32, 14, 178, 140], "proof": null}, "directed": {"asked": [0, 2, 32, 67, 3, 66], "proof": null}}
+{"seed": 48, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [172, 41, 32, 14, 178, 140], "proof": null}, "directed": {"asked": [255, 0, 251, 191, 247, 67], "proof": null}}
+{"seed": 48, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [172, 41], "proof": [41, 111]}, "directed": {"asked": [255], "proof": [154, 255]}}
+{"seed": 49, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [108, 186, 96, 83, 197, 91], "proof": null}, "directed": {"asked": [238, 214, 211, 190, 242, 186], "proof": null}}
+{"seed": 49, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [108, 186, 96, 83, 197, 91], "proof": null}, "directed": {"asked": [238, 16, 2, 13, 5, 136], "proof": null}}
+{"seed": 49, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [108, 186, 96, 83, 197, 91], "proof": null}, "directed": {"asked": [238, 190, 189, 253, 157, 124], "proof": null}}
+{"seed": 49, "kind": "xor", "initial": [130, 206], "before_audit": [130, 206], "random": {"asked": [], "proof": [130, 206]}, "directed": {"asked": [], "proof": [130, 206]}}
+{"seed": 50, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [22, 16, 251, 227, 236, 85], "proof": null}, "directed": {"asked": [251, 191, 245, 252, 16, 236], "proof": null}}
+{"seed": 50, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [22, 16, 251, 227, 236, 85], "proof": null}, "directed": {"asked": [32, 16, 1, 160, 2, 252], "proof": null}}
+{"seed": 50, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [22, 16, 251, 227, 236, 85], "proof": null}, "directed": {"asked": [32, 16, 1, 160, 252, 236], "proof": null}}
+{"seed": 50, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [22, 16, 251], "proof": [186, 251]}, "directed": {"asked": [251], "proof": [186, 251]}}
+{"seed": 51, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [122, 173, 208, 45, 88, 157], "proof": null}, "directed": {"asked": [255, 64, 208, 192, 2, 239], "proof": null}}
+{"seed": 51, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [122, 173, 208, 45, 88, 157], "proof": null}, "directed": {"asked": [2, 64, 4, 208, 192, 132], "proof": null}}
+{"seed": 51, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [122, 173, 208, 45, 88, 157], "proof": null}, "directed": {"asked": [255, 214, 126, 211, 123, 122], "proof": null}}
+{"seed": 51, "kind": "xor", "initial": [141, 237], "before_audit": [141, 237], "random": {"asked": [], "proof": [141, 237]}, "directed": {"asked": [], "proof": [141, 237]}}
+{"seed": 52, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [127, 106, 31, 219, 238, 158], "proof": null}, "directed": {"asked": [32, 96, 33, 1, 34, 254], "proof": null}}
+{"seed": 52, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [127, 106, 31, 219, 238, 158], "proof": null}, "directed": {"asked": [32, 10, 96, 33, 1, 82], "proof": null}}
+{"seed": 52, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [127, 106, 31, 219, 238, 158], "proof": null}, "directed": {"asked": [127, 82, 18, 243, 10, 106], "proof": null}}
+{"seed": 52, "kind": "xor", "initial": [35, 247], "before_audit": [35, 247], "random": {"asked": [], "proof": [35, 247]}, "directed": {"asked": [], "proof": [35, 247]}}
+{"seed": 53, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [195, 165, 218, 81, 130, 169], "proof": null}, "directed": {"asked": [36, 20, 16, 48, 165, 164], "proof": null}}
+{"seed": 53, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [195, 165, 218, 81, 130, 169], "proof": null}, "directed": {"asked": [20, 16, 36, 84, 48, 165], "proof": null}}
+{"seed": 53, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [195, 165, 218, 81, 130, 169], "proof": null}, "directed": {"asked": [252, 124, 222, 93, 221, 245], "proof": null}}
+{"seed": 53, "kind": "xor", "initial": [133, 239], "before_audit": [133, 239], "random": {"asked": [], "proof": [133, 239]}, "directed": {"asked": [], "proof": [133, 239]}}
+{"seed": 54, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [36, 24, 165, 66, 71, 112], "proof": null}, "directed": {"asked": [0, 32, 96, 64, 24, 66], "proof": null}}
+{"seed": 54, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [36, 24, 165, 66, 71, 112], "proof": null}, "directed": {"asked": [0, 32, 96, 64, 33, 24], "proof": null}}
+{"seed": 54, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [36, 24, 165, 66, 71, 112], "proof": null}, "directed": {"asked": [255, 251, 253, 254, 127, 252], "proof": null}}
+{"seed": 54, "kind": "xor", "initial": [56, 124], "before_audit": [56, 124], "random": {"asked": [], "proof": [56, 124]}, "directed": {"asked": [], "proof": [56, 124]}}
+{"seed": 55, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [3, 146, 118, 214, 57, 13], "proof": null}, "directed": {"asked": [255, 127, 247, 158, 250, 219], "proof": null}}
+{"seed": 55, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [3, 146, 118, 214, 57, 13], "proof": null}, "directed": {"asked": [0, 2, 255, 13, 9, 3], "proof": null}}
+{"seed": 55, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [3, 146, 118, 214, 57, 13], "proof": null}, "directed": {"asked": [255, 0, 2, 250, 127, 219], "proof": null}}
+{"seed": 55, "kind": "xor", "initial": [47, 191], "before_audit": [47, 191], "random": {"asked": [], "proof": [47, 191]}, "directed": {"asked": [], "proof": [47, 191]}}
+{"seed": 56, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [157, 50, 143, 55, 113, 225], "proof": null}, "directed": {"asked": [0, 8, 2, 255, 130, 10], "proof": null}}
+{"seed": 56, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [157, 50, 143, 55, 113, 225], "proof": null}, "directed": {"asked": [0, 8, 16, 2, 130, 10], "proof": null}}
+{"seed": 56, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [157, 50, 143, 55, 113, 225], "proof": null}, "directed": {"asked": [0, 255, 8, 16, 127, 2], "proof": null}}
+{"seed": 56, "kind": "xor", "initial": [24, 59], "before_audit": [24, 59], "random": {"asked": [], "proof": [24, 59]}, "directed": {"asked": [], "proof": [24, 59]}}
+{"seed": 57, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [165, 157, 35, 144, 36, 242], "proof": null}, "directed": {"asked": [0, 66, 255, 239, 10, 80], "proof": null}}
+{"seed": 57, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [165, 157, 35, 144, 36, 242], "proof": null}, "directed": {"asked": [0, 66, 56, 40, 10, 80], "proof": null}}
+{"seed": 57, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [165, 157, 35, 144, 36, 242], "proof": null}, "directed": {"asked": [255, 0, 242, 246, 243, 130], "proof": null}}
+{"seed": 57, "kind": "xor", "initial": [9, 111], "before_audit": [9, 111], "random": {"asked": [], "proof": [9, 111]}, "directed": {"asked": [], "proof": [9, 111]}}
+{"seed": 58, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [25, 200, 170, 199, 34, 77], "proof": null}, "directed": {"asked": [32, 33, 64, 34, 255, 65], "proof": null}}
+{"seed": 58, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [25, 200, 170, 199, 34, 77], "proof": null}, "directed": {"asked": [32, 64, 33, 65, 34, 16], "proof": null}}
+{"seed": 58, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [25, 200, 170, 199, 34, 77], "proof": null}, "directed": {"asked": [255, 239, 126, 122, 59, 231], "proof": null}}
+{"seed": 58, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [25, 200, 170, 199, 34], "proof": [34, 170]}, "directed": {"asked": [255], "proof": [102, 255]}}
+{"seed": 59, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [10, 252, 80, 78, 22, 11], "proof": null}, "directed": {"asked": [252, 32, 238, 220, 222, 221], "proof": null}}
+{"seed": 59, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [10, 252, 80, 78, 22, 11], "proof": null}, "directed": {"asked": [32, 144, 16, 64, 72, 132], "proof": null}}
+{"seed": 59, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [10, 252, 80, 78, 22, 11], "proof": null}, "directed": {"asked": [191, 64, 72, 238, 80, 16], "proof": null}}
+{"seed": 59, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [10], "proof": [10, 235]}, "directed": {"asked": [32, 221], "proof": [5, 221]}}
+{"seed": 60, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [160, 233, 172, 38, 131, 152], "proof": null}, "directed": {"asked": [0, 12, 8, 4, 70, 6], "proof": null}}
+{"seed": 60, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [160, 233, 172, 38, 131, 152], "proof": null}, "directed": {"asked": [0, 8, 32, 34, 12, 4], "proof": null}}
+{"seed": 60, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [160, 233, 172, 38, 131, 152], "proof": null}, "directed": {"asked": [0, 8, 247, 56, 16, 32], "proof": null}}
+{"seed": 60, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [160, 233, 172, 38], "proof": [38, 119]}, "directed": {"asked": [0, 65, 207, 239, 5], "proof": [5, 119]}}
+{"seed": 61, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [186, 242, 251, 74, 188, 216], "proof": null}, "directed": {"asked": [66, 251, 74, 8, 249, 223], "proof": null}}
+{"seed": 61, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [186, 242, 251, 74, 188, 216], "proof": null}, "directed": {"asked": [8, 160, 200, 66, 104, 40], "proof": null}}
+{"seed": 61, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [186, 242, 251, 74, 188, 216], "proof": null}, "directed": {"asked": [8, 251, 74, 66, 200, 104], "proof": null}}
+{"seed": 61, "kind": "xor", "initial": [75, 207], "before_audit": [75, 207], "random": {"asked": [], "proof": [75, 207]}, "directed": {"asked": [], "proof": [75, 207]}}
+{"seed": 62, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [114, 144, 236, 157, 101, 78], "proof": null}, "directed": {"asked": [0, 255, 3, 9, 8, 35], "proof": null}}
+{"seed": 62, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [114, 144, 236, 157, 101, 78], "proof": null}, "directed": {"asked": [0, 255, 3, 9, 8, 35], "proof": null}}
+{"seed": 62, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [114, 144, 236, 157, 101, 78], "proof": null}, "directed": {"asked": [255, 251, 187, 63, 231, 253], "proof": null}}
+{"seed": 62, "kind": "xor", "initial": [43, 47], "before_audit": [43, 47], "random": {"asked": [], "proof": [43, 47]}, "directed": {"asked": [], "proof": [43, 47]}}
+{"seed": 63, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [152, 183, 41, 58, 195, 238], "proof": null}, "directed": {"asked": [2, 16, 237, 64, 173, 17], "proof": null}}
+{"seed": 63, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [152, 183, 41, 58, 195, 238], "proof": null}, "directed": {"asked": [2, 16, 64, 17, 34, 3], "proof": null}}
+{"seed": 63, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [152, 183, 41, 58, 195, 238], "proof": null}, "directed": {"asked": [2, 254, 183, 247, 87, 159], "proof": null}}
+{"seed": 63, "kind": "xor", "initial": [129, 191], "before_audit": [129, 191], "random": {"asked": [], "proof": [129, 191]}, "directed": {"asked": [], "proof": [129, 191]}}
+{"seed": 64, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [26, 150, 11, 222, 67, 56], "proof": null}, "directed": {"asked": [191, 0, 254, 222, 190, 238], "proof": null}}
+{"seed": 64, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [26, 150, 11, 222, 67, 56], "proof": null}, "directed": {"asked": [0, 191, 132, 128, 32, 64], "proof": null}}
+{"seed": 64, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [26, 150, 11, 222, 67, 56], "proof": null}, "directed": {"asked": [191, 0, 190, 254, 182, 252], "proof": null}}
+{"seed": 64, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [26, 150, 11], "proof": [11, 235]}, "directed": {"asked": [0, 32, 9], "proof": [9, 137]}}
+{"seed": 65, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [175, 210, 31, 35, 176, 89], "proof": null}, "directed": {"asked": [125, 115, 243, 5, 1, 132], "proof": null}}
+{"seed": 65, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [175, 210, 31, 35, 176, 89], "proof": null}, "directed": {"asked": [1, 5, 64, 132, 16, 129], "proof": null}}
+{"seed": 65, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [175, 210, 31, 35, 176, 89], "proof": null}, "directed": {"asked": [175, 64, 16, 207, 94, 95], "proof": null}}
+{"seed": 65, "kind": "xor", "initial": [112, 117], "before_audit": [112, 117], "random": {"asked": [], "proof": [112, 117]}, "directed": {"asked": [], "proof": [112, 117]}}
+{"seed": 66, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [129, 7, 135, 28, 242, 98], "proof": null}, "directed": {"asked": [192, 72, 8, 123, 1, 129], "proof": null}}
+{"seed": 66, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [129, 7, 135, 28, 242, 98], "proof": null}, "directed": {"asked": [72, 8, 192, 2, 80, 1], "proof": null}}
+{"seed": 66, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [129, 7, 135, 28, 242, 98], "proof": null}, "directed": {"asked": [239, 207, 219, 235, 233, 205], "proof": null}}
+{"seed": 66, "kind": "xor", "initial": [114, 126], "before_audit": [114, 126], "random": {"asked": [], "proof": [114, 126]}, "directed": {"asked": [], "proof": [114, 126]}}
+{"seed": 67, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [101, 166, 134, 187, 180, 41], "proof": null}, "directed": {"asked": [0, 16, 255, 4, 1, 48], "proof": null}}
+{"seed": 67, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [101, 166, 134, 187, 180, 41], "proof": null}, "directed": {"asked": [0, 16, 4, 1, 48, 76], "proof": null}}
+{"seed": 67, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [101, 166, 134, 187, 180, 41], "proof": null}, "directed": {"asked": [255, 127, 111, 0, 251, 223], "proof": null}}
+{"seed": 67, "kind": "xor", "initial": [106, 239], "before_audit": [106, 239], "random": {"asked": [], "proof": [106, 239]}, "directed": {"asked": [], "proof": [106, 239]}}
+{"seed": 68, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [45, 49, 237, 229, 1, 135], "proof": null}, "directed": {"asked": [32, 8, 40, 2, 64, 96], "proof": null}}
+{"seed": 68, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [45, 49, 237, 229, 1, 135], "proof": null}, "directed": {"asked": [8, 32, 2, 40, 64, 1], "proof": null}}
+{"seed": 68, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [45, 49, 237, 229, 1, 135], "proof": null}, "directed": {"asked": [254, 8, 32, 2, 20, 40], "proof": null}}
+{"seed": 68, "kind": "xor", "initial": [56, 184], "before_audit": [56, 184], "random": {"asked": [], "proof": [56, 184]}, "directed": {"asked": [], "proof": [56, 184]}}
+{"seed": 69, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [231, 79, 54, 177, 169, 193], "proof": null}, "directed": {"asked": [8, 128, 10, 24, 136, 219], "proof": null}}
+{"seed": 69, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [231, 79, 54, 177, 169, 193], "proof": null}, "directed": {"asked": [8, 128, 10, 24, 136, 66], "proof": null}}
+{"seed": 69, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [231, 79, 54, 177, 169, 193], "proof": null}, "directed": {"asked": [219, 186, 190, 231, 54, 55], "proof": null}}
+{"seed": 69, "kind": "xor", "initial": [154, 223], "before_audit": [154, 223], "random": {"asked": [], "proof": [154, 223]}, "directed": {"asked": [], "proof": [154, 223]}}
+{"seed": 70, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [125, 88, 72, 253, 6, 67], "proof": null}, "directed": {"asked": [127, 251, 119, 191, 239, 63], "proof": null}}
+{"seed": 70, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [125, 88, 72, 253, 6, 67], "proof": null}, "directed": {"asked": [16, 64, 32, 66, 67, 192], "proof": null}}
+{"seed": 70, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [125, 88, 72, 253, 6, 67], "proof": null}, "directed": {"asked": [239, 127, 16, 251, 191, 119], "proof": null}}
+{"seed": 70, "kind": "xor", "initial": [34, 39], "before_audit": [34, 39], "random": {"asked": [], "proof": [34, 39]}, "directed": {"asked": [], "proof": [34, 39]}}
+{"seed": 71, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [230, 149, 48, 38, 82, 212], "proof": null}, "directed": {"asked": [255, 64, 63, 191, 127, 55], "proof": null}}
+{"seed": 71, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [230, 149, 48, 38, 82, 212], "proof": null}, "directed": {"asked": [255, 64, 1, 66, 128, 3], "proof": null}}
+{"seed": 71, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [230, 149, 48, 38, 82, 212], "proof": null}, "directed": {"asked": [255, 243, 215, 219, 227, 235], "proof": null}}
+{"seed": 71, "kind": "xor", "initial": [210, 251], "before_audit": [210, 251], "random": {"asked": [], "proof": [210, 251]}, "directed": {"asked": [], "proof": [210, 251]}}
+{"seed": 72, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [81, 185, 4, 106, 65, 68], "proof": null}, "directed": {"asked": [223, 254, 191, 127, 239, 190], "proof": null}}
+{"seed": 72, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [81, 185, 4, 106, 65, 68], "proof": null}, "directed": {"asked": [128, 4, 127, 146, 18, 10], "proof": null}}
+{"seed": 72, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [81, 185, 4, 106, 65, 68], "proof": null}, "directed": {"asked": [254, 223, 127, 191, 94, 250], "proof": null}}
+{"seed": 72, "kind": "xor", "initial": [88, 95], "before_audit": [88, 95], "random": {"asked": [], "proof": [88, 95]}, "directed": {"asked": [], "proof": [88, 95]}}
+{"seed": 73, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [152, 244, 201, 182, 219, 23], "proof": null}, "directed": {"asked": [247, 182, 183, 215, 214, 222], "proof": null}}
+{"seed": 73, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [152, 244, 201, 182, 219, 23], "proof": null}, "directed": {"asked": [4, 12, 8, 20, 36, 48], "proof": null}}
+{"seed": 73, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [152, 244, 201, 182, 219, 23], "proof": null}, "directed": {"asked": [4, 12, 8, 36, 247, 182], "proof": null}}
+{"seed": 73, "kind": "xor", "initial": [144, 245], "before_audit": [144, 245], "random": {"asked": [], "proof": [144, 245]}, "directed": {"asked": [], "proof": [144, 245]}}
+{"seed": 74, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [68, 65, 169, 111, 235, 141], "proof": null}, "directed": {"asked": [191, 127, 254, 126, 64, 65], "proof": null}}
+{"seed": 74, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [68, 65, 169, 111, 235, 141], "proof": null}, "directed": {"asked": [191, 127, 254, 64, 65, 126], "proof": null}}
+{"seed": 74, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [68, 65, 169, 111, 235, 141], "proof": null}, "directed": {"asked": [191, 127, 254, 126, 95, 111], "proof": null}}
+{"seed": 74, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [68], "proof": [68, 239]}, "directed": {"asked": [4], "proof": [4, 158]}}
+{"seed": 75, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [169, 124, 68, 104, 7, 96], "proof": null}, "directed": {"asked": [251, 191, 252, 236, 222, 219], "proof": null}}
+{"seed": 75, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [169, 124, 68, 104, 7, 96], "proof": null}, "directed": {"asked": [168, 40, 136, 2, 4, 1], "proof": null}}
+{"seed": 75, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [169, 124, 68, 104, 7, 96], "proof": null}, "directed": {"asked": [251, 191, 174, 252, 234, 236], "proof": null}}
+{"seed": 75, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [169, 124, 68, 104, 7, 96], "proof": null}, "directed": {"asked": [2, 252], "proof": [232, 252]}}
+{"seed": 76, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [84, 138, 116, 6, 16, 169], "proof": null}, "directed": {"asked": [127, 4, 239, 253, 5, 111], "proof": null}}
+{"seed": 76, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [84, 138, 116, 6, 16, 169], "proof": null}, "directed": {"asked": [4, 6, 2, 253, 5, 127], "proof": null}}
+{"seed": 76, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [84, 138, 116, 6, 16, 169], "proof": null}, "directed": {"asked": [127, 239, 253, 111, 252, 126], "proof": null}}
+{"seed": 76, "kind": "xor", "initial": [72, 232], "before_audit": [72, 232], "random": {"asked": [], "proof": [72, 232]}, "directed": {"asked": [], "proof": [72, 232]}}
+{"seed": 77, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [30, 22, 141, 199, 66, 136], "proof": null}, "directed": {"asked": [255, 251, 125, 249, 254, 189], "proof": null}}
+{"seed": 77, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [30, 22, 141, 199, 66, 136], "proof": null}, "directed": {"asked": [66, 2, 112, 18, 113, 65], "proof": null}}
+{"seed": 77, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [30, 22, 141, 199, 66, 136], "proof": null}, "directed": {"asked": [255, 251, 223, 254, 112, 222], "proof": null}}
+{"seed": 77, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [30, 22, 141, 199, 66, 136], "proof": null}, "directed": {"asked": [255], "proof": [123, 255]}}
+{"seed": 78, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [232, 199, 193, 219, 92, 93], "proof": null}, "directed": {"asked": [0, 128, 130, 32, 36, 160], "proof": null}}
+{"seed": 78, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [232, 199, 193, 219, 92, 93], "proof": null}, "directed": {"asked": [0, 128, 130, 32, 36, 160], "proof": null}}
+{"seed": 78, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [232, 199, 193, 219, 92, 93], "proof": null}, "directed": {"asked": [0, 247, 191, 128, 254, 183], "proof": null}}
+{"seed": 78, "kind": "xor", "initial": [8, 109], "before_audit": [8, 109], "random": {"asked": [], "proof": [8, 109]}, "directed": {"asked": [], "proof": [8, 109]}}
+{"seed": 79, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [251, 84, 184, 189, 116, 191], "proof": null}, "directed": {"asked": [191, 1, 63, 17, 160, 128], "proof": null}}
+{"seed": 79, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [251, 84, 184, 189, 116, 191], "proof": null}, "directed": {"asked": [1, 17, 32, 191, 160, 128], "proof": null}}
+{"seed": 79, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [251, 84, 184, 189, 116, 191], "proof": null}, "directed": {"asked": [191, 189, 251, 254, 3, 1], "proof": null}}
+{"seed": 79, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [251, 84], "proof": [84, 126]}, "directed": {"asked": [32, 48, 20], "proof": [20, 61]}}
+{"seed": 80, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [44, 161, 52, 69, 66, 20], "proof": null}, "directed": {"asked": [0, 4, 127, 2, 128, 66], "proof": null}}
+{"seed": 80, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [44, 161, 52, 69, 66, 20], "proof": null}, "directed": {"asked": [0, 4, 127, 2, 128, 66], "proof": null}}
+{"seed": 80, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [44, 161, 52, 69, 66, 20], "proof": null}, "directed": {"asked": [254, 127, 253, 4, 0, 191], "proof": null}}
+{"seed": 80, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [44, 161, 52, 69, 66, 20], "proof": [20, 94]}, "directed": {"asked": [4, 0, 2, 68, 66, 20], "proof": [20, 94]}}
+{"seed": 81, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [199, 183, 84, 47, 98, 197], "proof": null}, "directed": {"asked": [34, 253, 98, 64, 114, 48], "proof": null}}
+{"seed": 81, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [199, 183, 84, 47, 98, 197], "proof": null}, "directed": {"asked": [34, 253, 98, 64, 114, 48], "proof": null}}
+{"seed": 81, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [199, 183, 84, 47, 98, 197], "proof": null}, "directed": {"asked": [253, 252, 237, 223, 199, 197], "proof": null}}
+{"seed": 81, "kind": "xor", "initial": [4, 196], "before_audit": [4, 196], "random": {"asked": [], "proof": [4, 196]}, "directed": {"asked": [], "proof": [4, 196]}}
+{"seed": 82, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [22, 124, 46, 239, 0, 61], "proof": null}, "directed": {"asked": [0, 239, 64, 192, 128, 208], "proof": null}}
+{"seed": 82, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [22, 124, 46, 239, 0, 61], "proof": null}, "directed": {"asked": [0, 128, 64, 1, 192, 208], "proof": null}}
+{"seed": 82, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [22, 124, 46, 239, 0, 61], "proof": null}, "directed": {"asked": [239, 254, 238, 250, 175, 0], "proof": null}}
+{"seed": 82, "kind": "xor", "initial": [202, 207], "before_audit": [202, 207], "random": {"asked": [], "proof": [202, 207]}, "directed": {"asked": [], "proof": [202, 207]}}
+{"seed": 83, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [7, 5, 193, 119, 89, 98], "proof": null}, "directed": {"asked": [247, 36, 5, 34, 183, 191], "proof": null}}
+{"seed": 83, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [7, 5, 193, 119, 89, 98], "proof": null}, "directed": {"asked": [36, 34, 5, 130, 247, 37], "proof": null}}
+{"seed": 83, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [7, 5, 193, 119, 89, 98], "proof": null}, "directed": {"asked": [47, 191, 127, 63, 111, 175], "proof": null}}
+{"seed": 83, "kind": "xor", "initial": [96, 243], "before_audit": [96, 243], "random": {"asked": [], "proof": [96, 243]}, "directed": {"asked": [], "proof": [96, 243]}}
+{"seed": 84, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [11, 131, 207, 223, 240, 220], "proof": null}, "directed": {"asked": [255, 247, 245, 251, 0, 223], "proof": null}}
+{"seed": 84, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [11, 131, 207, 223, 240, 220], "proof": null}, "directed": {"asked": [255, 0, 247, 245, 223, 221], "proof": null}}
+{"seed": 84, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [11, 131, 207, 223, 240, 220], "proof": null}, "directed": {"asked": [255, 247, 245, 223, 221, 251], "proof": null}}
+{"seed": 84, "kind": "xor", "initial": [50, 250], "before_audit": [50, 250], "random": {"asked": [], "proof": [50, 250]}, "directed": {"asked": [], "proof": [50, 250]}}
+{"seed": 85, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [143, 18, 227, 120, 158, 224], "proof": null}, "directed": {"asked": [2, 32, 66, 18, 36, 128], "proof": null}}
+{"seed": 85, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [143, 18, 227, 120, 158, 224], "proof": null}, "directed": {"asked": [2, 32, 66, 18, 36, 128], "proof": null}}
+{"seed": 85, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [143, 18, 227, 120, 158, 224], "proof": null}, "directed": {"asked": [123, 63, 191, 115, 2, 128], "proof": null}}
+{"seed": 85, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [143, 18, 227, 120, 158, 224], "proof": null}, "directed": {"asked": [2, 63], "proof": [54, 63]}}
+{"seed": 86, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [101, 72, 21, 121, 100, 22], "proof": null}, "directed": {"asked": [247, 95, 243, 239, 179, 187], "proof": null}}
+{"seed": 86, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [101, 72, 21, 121, 100, 22], "proof": null}, "directed": {"asked": [64, 247, 72, 21, 95, 151], "proof": null}}
+{"seed": 86, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [101, 72, 21, 121, 100, 22], "proof": null}, "directed": {"asked": [247, 95, 239, 207, 111, 151], "proof": null}}
+{"seed": 86, "kind": "xor", "initial": [161, 181], "before_audit": [161, 181], "random": {"asked": [], "proof": [161, 181]}, "directed": {"asked": [], "proof": [161, 181]}}
+{"seed": 87, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [142, 20, 78, 7, 178, 254], "proof": null}, "directed": {"asked": [255, 191, 0, 254, 190, 87], "proof": null}}
+{"seed": 87, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [142, 20, 78, 7, 178, 254], "proof": null}, "directed": {"asked": [0, 65, 255, 191, 254, 190], "proof": null}}
+{"seed": 87, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [142, 20, 78, 7, 178, 254], "proof": null}, "directed": {"asked": [255, 191, 223, 254, 207, 190], "proof": null}}
+{"seed": 87, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [142, 20], "proof": [20, 52]}, "directed": {"asked": [0, 4], "proof": [4, 52]}}
+{"seed": 88, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [39, 63, 237, 50, 56, 45], "proof": null}, "directed": {"asked": [128, 254, 32, 237, 253, 239], "proof": null}}
+{"seed": 88, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [39, 63, 237, 50, 56, 45], "proof": null}, "directed": {"asked": [128, 32, 132, 4, 254, 50], "proof": null}}
+{"seed": 88, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [39, 63, 237, 50, 56, 45], "proof": null}, "directed": {"asked": [254, 128, 32, 215, 239, 237], "proof": null}}
+{"seed": 88, "kind": "xor", "initial": [2, 94], "before_audit": [2, 94], "random": {"asked": [], "proof": [2, 94]}, "directed": {"asked": [], "proof": [2, 94]}}
+{"seed": 89, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [23, 18, 105, 121, 21, 103], "proof": null}, "directed": {"asked": [254, 239, 111, 103, 231, 128], "proof": null}}
+{"seed": 89, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [23, 18, 105, 121, 21, 103], "proof": null}, "directed": {"asked": [254, 128, 34, 32, 64, 1], "proof": null}}
+{"seed": 89, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [23, 18, 105, 121, 21, 103], "proof": null}, "directed": {"asked": [254, 223, 248, 121, 89, 91], "proof": null}}
+{"seed": 89, "kind": "xor", "initial": [88, 218], "before_audit": [88, 218], "random": {"asked": [], "proof": [88, 218]}, "directed": {"asked": [], "proof": [88, 218]}}
+{"seed": 90, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [236, 197, 134, 46, 13, 232], "proof": null}, "directed": {"asked": [2, 0, 16, 146, 32, 134], "proof": null}}
+{"seed": 90, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [236, 197, 134, 46, 13, 232], "proof": null}, "directed": {"asked": [2, 0, 16, 66, 6, 146], "proof": null}}
+{"seed": 90, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [236, 197, 134, 46, 13, 232], "proof": null}, "directed": {"asked": [2, 0, 16, 66, 32, 134], "proof": null}}
+{"seed": 90, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [236, 197, 134, 46, 13, 232], "proof": null}, "directed": {"asked": [0, 251], "proof": [162, 251]}}
+{"seed": 91, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [139, 164, 77, 233, 142, 250], "proof": null}, "directed": {"asked": [250, 96, 72, 243, 210, 218], "proof": null}}
+{"seed": 91, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [139, 164, 77, 233, 142, 250], "proof": null}, "directed": {"asked": [96, 250, 100, 4, 68, 72], "proof": null}}
+{"seed": 91, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [139, 164, 77, 233, 142, 250], "proof": null}, "directed": {"asked": [250, 96, 218, 219, 222, 220], "proof": null}}
+{"seed": 91, "kind": "xor", "initial": [112, 242], "before_audit": [112, 242], "random": {"asked": [], "proof": [112, 242]}, "directed": {"asked": [], "proof": [112, 242]}}
+{"seed": 92, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [155, 157, 251, 186, 105, 123], "proof": null}, "directed": {"asked": [223, 251, 227, 231, 237, 250], "proof": null}}
+{"seed": 92, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [155, 157, 251, 186, 105, 123], "proof": null}, "directed": {"asked": [1, 140, 129, 9, 69, 73], "proof": null}}
+{"seed": 92, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [155, 157, 251, 186, 105, 123], "proof": null}, "directed": {"asked": [223, 237, 251, 252, 190, 250], "proof": null}}
+{"seed": 92, "kind": "xor", "initial": [224, 254], "before_audit": [224, 254], "random": {"asked": [], "proof": [224, 254]}, "directed": {"asked": [], "proof": [224, 254]}}
+{"seed": 93, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [123, 245, 151, 75, 152, 74], "proof": null}, "directed": {"asked": [0, 16, 36, 5, 1, 254], "proof": null}}
+{"seed": 93, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [123, 245, 151, 75, 152, 74], "proof": null}, "directed": {"asked": [0, 16, 36, 5, 1, 2], "proof": null}}
+{"seed": 93, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [123, 245, 151, 75, 152, 74], "proof": null}, "directed": {"asked": [254, 245, 16, 0, 127, 236], "proof": null}}
+{"seed": 93, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [123, 245, 151], "proof": [23, 151]}, "directed": {"asked": [36, 0, 127, 223], "proof": [29, 223]}}
+{"seed": 94, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [212, 40, 67, 33, 23, 170], "proof": null}, "directed": {"asked": [255, 254, 128, 239, 95, 238], "proof": null}}
+{"seed": 94, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [212, 40, 67, 33, 23, 170], "proof": null}, "directed": {"asked": [10, 128, 72, 76, 12, 146], "proof": null}}
+{"seed": 94, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [212, 40, 67, 33, 23, 170], "proof": null}, "directed": {"asked": [255, 251, 76, 12, 72, 10], "proof": null}}
+{"seed": 94, "kind": "xor", "initial": [110, 127], "before_audit": [110, 127], "random": {"asked": [], "proof": [110, 127]}, "directed": {"asked": [], "proof": [110, 127]}}
+{"seed": 95, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [101, 152, 64, 130, 168, 40], "proof": null}, "directed": {"asked": [1, 207, 129, 103, 231, 152], "proof": null}}
+{"seed": 95, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [101, 152, 64, 130, 168, 40], "proof": null}, "directed": {"asked": [1, 4, 64, 6, 129, 5], "proof": null}}
+{"seed": 95, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [101, 152, 64, 130, 168, 40], "proof": null}, "directed": {"asked": [253, 231, 207, 243, 151, 31], "proof": null}}
+{"seed": 95, "kind": "xor", "initial": [70, 206], "before_audit": [70, 206], "random": {"asked": [], "proof": [70, 206]}, "directed": {"asked": [], "proof": [70, 206]}}
+{"seed": 96, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [176, 214, 88, 135, 204, 131], "proof": null}, "directed": {"asked": [0, 64, 66, 192, 128, 16], "proof": null}}
+{"seed": 96, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [176, 214, 88, 135, 204, 131], "proof": null}, "directed": {"asked": [0, 64, 66, 192, 128, 16], "proof": null}}
+{"seed": 96, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [176, 214, 88, 135, 204, 131], "proof": null}, "directed": {"asked": [254, 0, 253, 234, 235, 250], "proof": null}}
+{"seed": 96, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [176, 214, 88, 135, 204], "proof": [204, 236]}, "directed": {"asked": [0, 64, 192, 128, 16, 66], "proof": null}}
+{"seed": 97, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [27, 60, 145, 139, 32, 16], "proof": null}, "directed": {"asked": [0, 191, 255, 223, 158, 222], "proof": null}}
+{"seed": 97, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [27, 60, 145, 139, 32, 16], "proof": null}, "directed": {"asked": [0, 2, 128, 16, 129, 3], "proof": null}}
+{"seed": 97, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [27, 60, 145, 139, 32, 16], "proof": null}, "directed": {"asked": [223, 255, 207, 239, 0, 2], "proof": null}}
+{"seed": 97, "kind": "xor", "initial": [10, 142], "before_audit": [10, 142], "random": {"asked": [], "proof": [10, 142]}, "directed": {"asked": [], "proof": [10, 142]}}
+{"seed": 98, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [85, 11, 164, 190, 178, 124], "proof": null}, "directed": {"asked": [251, 253, 254, 190, 249, 64], "proof": null}}
+{"seed": 98, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [85, 11, 164, 190, 178, 124], "proof": null}, "directed": {"asked": [253, 64, 251, 254, 11, 3], "proof": null}}
+{"seed": 98, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [85, 11, 164, 190, 178, 124], "proof": null}, "directed": {"asked": [251, 253, 249, 254, 190, 239], "proof": null}}
+{"seed": 98, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [85, 11, 164], "proof": [164, 180]}, "directed": {"asked": [48, 32], "proof": [32, 180]}}
+{"seed": 99, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [38, 118, 169, 45, 217, 145], "proof": null}, "directed": {"asked": [32, 18, 10, 50, 255, 223], "proof": null}}
+{"seed": 99, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [38, 118, 169, 45, 217, 145], "proof": null}, "directed": {"asked": [32, 18, 10, 50, 24, 20], "proof": null}}
+{"seed": 99, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [38, 118, 169, 45, 217, 145], "proof": null}, "directed": {"asked": [255, 191, 127, 246, 187, 223], "proof": null}}
+{"seed": 99, "kind": "xor", "initial": [64, 91], "before_audit": [64, 91], "random": {"asked": [], "proof": [64, 91]}, "directed": {"asked": [], "proof": [64, 91]}}
+{"seed": 100, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [104, 213, 53, 103, 118, 142], "proof": null}, "directed": {"asked": [1, 239, 245, 25, 9, 111], "proof": null}}
+{"seed": 100, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [104, 213, 53, 103, 118, 142], "proof": null}, "directed": {"asked": [1, 32, 144, 176, 25, 9], "proof": null}}
+{"seed": 100, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [104, 213, 53, 103, 118, 142], "proof": null}, "directed": {"asked": [239, 1, 144, 32, 176, 111], "proof": null}}
+{"seed": 100, "kind": "xor", "initial": [89, 255], "before_audit": [89, 255], "random": {"asked": [], "proof": [89, 255]}, "directed": {"asked": [], "proof": [89, 255]}}
+{"seed": 101, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [108, 53, 16, 110, 119, 77], "proof": null}, "directed": {"asked": [190, 189, 253, 250, 159, 223], "proof": null}}
+{"seed": 101, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [108, 53, 16, 110, 119, 77], "proof": null}, "directed": {"asked": [8, 136, 2, 170, 42, 130], "proof": null}}
+{"seed": 101, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [108, 53, 16, 110, 119, 77], "proof": null}, "directed": {"asked": [190, 127, 159, 223, 136, 8], "proof": null}}
+{"seed": 101, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [108, 53, 16], "proof": [16, 154]}, "directed": {"asked": [16], "proof": [16, 154]}}
+{"seed": 102, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [13, 176, 233, 250, 147, 229], "proof": null}, "directed": {"asked": [255, 2, 128, 34, 137, 136], "proof": null}}
+{"seed": 102, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [13, 176, 233, 250, 147, 229], "proof": null}, "directed": {"asked": [128, 137, 136, 255, 2, 34], "proof": null}}
+{"seed": 102, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [13, 176, 233, 250, 147, 229], "proof": null}, "directed": {"asked": [255, 128, 34, 2, 137, 136], "proof": null}}
+{"seed": 102, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [13, 176], "proof": [176, 183]}, "directed": {"asked": [255], "proof": [43, 255]}}
+{"seed": 103, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [104, 220, 187, 148, 185, 242], "proof": null}, "directed": {"asked": [2, 187, 10, 186, 254, 249], "proof": null}}
+{"seed": 103, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [104, 220, 187, 148, 185, 242], "proof": null}, "directed": {"asked": [2, 10, 16, 24, 249, 247], "proof": null}}
+{"seed": 103, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [104, 220, 187, 148, 185, 242], "proof": null}, "directed": {"asked": [16, 2, 239, 10, 24, 249], "proof": null}}
+{"seed": 103, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [104], "proof": [104, 233]}, "directed": {"asked": [16, 160, 5, 2, 9, 168], "proof": null}}
+{"seed": 104, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [104, 10, 119, 114, 137, 62], "proof": null}, "directed": {"asked": [64, 219, 96, 2, 48, 6], "proof": null}}
+{"seed": 104, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [104, 10, 119, 114, 137, 62], "proof": null}, "directed": {"asked": [64, 96, 2, 48, 6, 132], "proof": null}}
+{"seed": 104, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [104, 10, 119, 114, 137, 62], "proof": null}, "directed": {"asked": [64, 96, 247, 222, 219, 207], "proof": null}}
+{"seed": 104, "kind": "xor", "initial": [1, 209], "before_audit": [1, 209], "random": {"asked": [], "proof": [1, 209]}, "directed": {"asked": [], "proof": [1, 209]}}
+{"seed": 105, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [156, 254, 209, 253, 64, 15], "proof": null}, "directed": {"asked": [64, 2, 68, 8, 132, 69], "proof": null}}
+{"seed": 105, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [156, 254, 209, 253, 64, 15], "proof": null}, "directed": {"asked": [64, 2, 8, 68, 132, 69], "proof": null}}
+{"seed": 105, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [156, 254, 209, 253, 64, 15], "proof": null}, "directed": {"asked": [253, 125, 111, 2, 64, 185], "proof": null}}
+{"seed": 105, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [156, 254], "proof": [146, 254]}, "directed": {"asked": [64, 2, 253], "proof": [85, 253]}}
+{"seed": 106, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [226, 84, 208, 45, 231, 110], "proof": null}, "directed": {"asked": [255, 0, 239, 247, 64, 8], "proof": null}}
+{"seed": 106, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [226, 84, 208, 45, 231, 110], "proof": null}, "directed": {"asked": [0, 64, 196, 68, 132, 255], "proof": null}}
+{"seed": 106, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [226, 84, 208, 45, 231, 110], "proof": null}, "directed": {"asked": [255, 247, 246, 0, 188, 190], "proof": null}}
+{"seed": 106, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [226], "proof": [226, 243]}, "directed": {"asked": [0, 64, 255], "proof": [244, 255]}}
+{"seed": 107, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [29, 19, 41, 16, 126, 234], "proof": null}, "directed": {"asked": [255, 251, 127, 223, 0, 111], "proof": null}}
+{"seed": 107, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [29, 19, 41, 16, 126, 234], "proof": null}, "directed": {"asked": [0, 1, 3, 128, 76, 72], "proof": null}}
+{"seed": 107, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [29, 19, 41, 16, 126, 234], "proof": null}, "directed": {"asked": [255, 251, 127, 223, 253, 111], "proof": null}}
+{"seed": 107, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [29, 19], "proof": [19, 123]}, "directed": {"asked": [1, 0, 255], "proof": [79, 255]}}
+{"seed": 108, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [156, 165, 14, 190, 185, 144], "proof": null}, "directed": {"asked": [255, 254, 239, 253, 215, 144], "proof": null}}
+{"seed": 108, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [156, 165, 14, 190, 185, 144], "proof": null}, "directed": {"asked": [64, 8, 2, 128, 144, 34], "proof": null}}
+{"seed": 108, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [156, 165, 14, 190, 185, 144], "proof": null}, "directed": {"asked": [64, 8, 2, 144, 128, 34], "proof": null}}
+{"seed": 108, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [156, 165, 14, 190], "proof": [186, 190]}, "directed": {"asked": [255], "proof": [197, 255]}}
+{"seed": 109, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [133, 44, 160, 197, 2, 229], "proof": null}, "directed": {"asked": [4, 2, 6, 123, 251, 12], "proof": null}}
+{"seed": 109, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [133, 44, 160, 197, 2, 229], "proof": null}, "directed": {"asked": [4, 160, 2, 36, 6, 68], "proof": null}}
+{"seed": 109, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [133, 44, 160, 197, 2, 229], "proof": null}, "directed": {"asked": [159, 63, 160, 36, 4, 123], "proof": null}}
+{"seed": 109, "kind": "xor", "initial": [14, 127], "before_audit": [14, 127], "random": {"asked": [], "proof": [14, 127]}, "directed": {"asked": [], "proof": [14, 127]}}
+{"seed": 110, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [73, 92, 93, 129, 27, 104], "proof": null}, "directed": {"asked": [255, 0, 32, 2, 251, 254], "proof": null}}
+{"seed": 110, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [73, 92, 93, 129, 27, 104], "proof": null}, "directed": {"asked": [0, 32, 2, 8, 34, 48], "proof": null}}
+{"seed": 110, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [73, 92, 93, 129, 27, 104], "proof": null}, "directed": {"asked": [255, 0, 254, 2, 251, 32], "proof": null}}
+{"seed": 110, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [73, 92, 93, 129, 27, 104], "proof": null}, "directed": {"asked": [255], "proof": [126, 255]}}
+{"seed": 111, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [194, 174, 61, 145, 115, 104], "proof": null}, "directed": {"asked": [255, 0, 32, 223, 123, 65], "proof": null}}
+{"seed": 111, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [194, 174, 61, 145, 115, 104], "proof": null}, "directed": {"asked": [0, 32, 34, 223, 255, 3], "proof": null}}
+{"seed": 111, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [194, 174, 61, 145, 115, 104], "proof": null}, "directed": {"asked": [0, 32, 255, 34, 223, 189], "proof": null}}
+{"seed": 111, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [194, 174, 61, 145, 115, 104], "proof": null}, "directed": {"asked": [0, 128, 255], "proof": [101, 255]}}
+{"seed": 112, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [104, 156, 102, 65, 5, 16], "proof": null}, "directed": {"asked": [249, 1, 0, 239, 65, 3], "proof": null}}
+{"seed": 112, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [104, 156, 102, 65, 5, 16], "proof": null}, "directed": {"asked": [1, 0, 16, 17, 3, 129], "proof": null}}
+{"seed": 112, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [104, 156, 102, 65, 5, 16], "proof": null}, "directed": {"asked": [239, 249, 173, 111, 231, 185], "proof": null}}
+{"seed": 112, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [104, 156, 102], "proof": [102, 230]}, "directed": {"asked": [0, 249], "proof": [153, 249]}}
+{"seed": 113, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [194, 56, 155, 68, 165, 240], "proof": null}, "directed": {"asked": [8, 125, 239, 251, 56, 24], "proof": null}}
+{"seed": 113, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [194, 56, 155, 68, 165, 240], "proof": null}, "directed": {"asked": [8, 24, 16, 239, 64, 56], "proof": null}}
+{"seed": 113, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [194, 56, 155, 68, 165, 240], "proof": null}, "directed": {"asked": [251, 125, 239, 254, 8, 191], "proof": null}}
+{"seed": 113, "kind": "xor", "initial": [122, 255], "before_audit": [122, 255], "random": {"asked": [], "proof": [122, 255]}, "directed": {"asked": [], "proof": [122, 255]}}
+{"seed": 114, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [253, 77, 94, 134, 191, 245], "proof": null}, "directed": {"asked": [191, 175, 0, 238, 253, 34], "proof": null}}
+{"seed": 114, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [253, 77, 94, 134, 191, 245], "proof": null}, "directed": {"asked": [0, 128, 34, 8, 191, 130], "proof": null}}
+{"seed": 114, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [253, 77, 94, 134, 191, 245], "proof": null}, "directed": {"asked": [0, 128, 191, 8, 34, 130], "proof": null}}
+{"seed": 114, "kind": "xor", "initial": [12, 62], "before_audit": [12, 62], "random": {"asked": [], "proof": [12, 62]}, "directed": {"asked": [], "proof": [12, 62]}}
+{"seed": 115, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [37, 135, 55, 199, 238, 201], "proof": null}, "directed": {"asked": [128, 64, 12, 127, 37, 161], "proof": null}}
+{"seed": 115, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [37, 135, 55, 199, 238, 201], "proof": null}, "directed": {"asked": [64, 128, 65, 9, 12, 17], "proof": null}}
+{"seed": 115, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [37, 135, 55, 199, 238, 201], "proof": null}, "directed": {"asked": [239, 249, 191, 215, 127, 199], "proof": null}}
+{"seed": 115, "kind": "xor", "initial": [85, 223], "before_audit": [85, 223], "random": {"asked": [], "proof": [85, 223]}, "directed": {"asked": [], "proof": [85, 223]}}
+{"seed": 116, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [43, 175, 138, 93, 37, 125], "proof": null}, "directed": {"asked": [254, 190, 125, 245, 1, 246], "proof": null}}
+{"seed": 116, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [43, 175, 138, 93, 37, 125], "proof": null}, "directed": {"asked": [20, 4, 36, 144, 176, 40], "proof": null}}
+{"seed": 116, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [43, 175, 138, 93, 37, 125], "proof": null}, "directed": {"asked": [254, 125, 245, 190, 43, 175], "proof": null}}
+{"seed": 116, "kind": "xor", "initial": [33, 61], "before_audit": [33, 61], "random": {"asked": [], "proof": [33, 61]}, "directed": {"asked": [], "proof": [33, 61]}}
+{"seed": 117, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [163, 46, 151, 189, 162, 36], "proof": null}, "directed": {"asked": [239, 254, 123, 251, 190, 191], "proof": null}}
+{"seed": 117, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [163, 46, 151, 189, 162, 36], "proof": null}, "directed": {"asked": [159, 223, 191, 239, 66, 96], "proof": null}}
+{"seed": 117, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [163, 46, 151, 189, 162, 36], "proof": null}, "directed": {"asked": [239, 254, 223, 123, 251, 159], "proof": null}}
+{"seed": 117, "kind": "xor", "initial": [40, 107], "before_audit": [40, 107], "random": {"asked": [], "proof": [40, 107]}, "directed": {"asked": [], "proof": [40, 107]}}
+{"seed": 118, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [72, 193, 202, 16, 159, 217], "proof": null}, "directed": {"asked": [214, 222, 253, 207, 238, 111], "proof": null}}
+{"seed": 118, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [72, 193, 202, 16, 159, 217], "proof": null}, "directed": {"asked": [0, 64, 9, 8, 2, 72], "proof": null}}
+{"seed": 118, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [72, 193, 202, 16, 159, 217], "proof": null}, "directed": {"asked": [0, 253, 207, 111, 64, 2], "proof": null}}
+{"seed": 118, "kind": "xor", "initial": [4, 196], "before_audit": [4, 196], "random": {"asked": [], "proof": [4, 196]}, "directed": {"asked": [], "proof": [4, 196]}}
+{"seed": 119, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [244, 133, 132, 185, 126, 106], "proof": null}, "directed": {"asked": [255, 254, 1, 0, 32, 126], "proof": null}}
+{"seed": 119, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [244, 133, 132, 185, 126, 106], "proof": null}, "directed": {"asked": [0, 1, 255, 5, 68, 32], "proof": null}}
+{"seed": 119, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [244, 133, 132, 185, 126, 106], "proof": null}, "directed": {"asked": [255, 247, 254, 16, 0, 133], "proof": null}}
+{"seed": 119, "kind": "xor", "initial": [20, 246], "before_audit": [20, 246], "random": {"asked": [], "proof": [20, 246]}, "directed": {"asked": [], "proof": [20, 246]}}
+{"seed": 120, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [51, 179, 7, 24, 1, 114], "proof": null}, "directed": {"asked": [251, 22, 20, 239, 7, 1], "proof": null}}
+{"seed": 120, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [51, 179, 7, 24, 1, 114], "proof": null}, "directed": {"asked": [1, 22, 20, 251, 36, 7], "proof": null}}
+{"seed": 120, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [51, 179, 7, 24, 1, 114], "proof": null}, "directed": {"asked": [251, 239, 63, 7, 1, 5], "proof": null}}
+{"seed": 120, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [51, 179, 7, 24], "proof": [24, 219]}, "directed": {"asked": [63], "proof": [23, 63]}}
+{"seed": 121, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [150, 58, 38, 88, 46, 233], "proof": null}, "directed": {"asked": [0, 4, 12, 5, 1, 136], "proof": null}}
+{"seed": 121, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [150, 58, 38, 88, 46, 233], "proof": null}, "directed": {"asked": [0, 4, 12, 5, 1, 136], "proof": null}}
+{"seed": 121, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [150, 58, 38, 88, 46, 233], "proof": null}, "directed": {"asked": [0, 4, 5, 1, 253, 12], "proof": null}}
+{"seed": 121, "kind": "xor", "initial": [160, 234], "before_audit": [160, 234], "random": {"asked": [], "proof": [160, 234]}, "directed": {"asked": [], "proof": [160, 234]}}
+{"seed": 122, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [30, 133, 163, 241, 158, 20], "proof": null}, "directed": {"asked": [0, 253, 64, 20, 80, 21], "proof": null}}
+{"seed": 122, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [30, 133, 163, 241, 158, 20], "proof": null}, "directed": {"asked": [0, 253, 64, 20, 80, 21], "proof": null}}
+{"seed": 122, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [30, 133, 163, 241, 158, 20], "proof": null}, "directed": {"asked": [253, 191, 126, 124, 252, 63], "proof": null}}
+{"seed": 122, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [30, 133, 163, 241], "proof": [241, 249]}, "directed": {"asked": [0, 64, 128, 152, 136], "proof": [136, 186]}}
+{"seed": 123, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [80, 187, 114, 26, 11, 23], "proof": null}, "directed": {"asked": [255, 123, 251, 192, 128, 4], "proof": null}}
+{"seed": 123, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [80, 187, 114, 26, 11, 23], "proof": null}, "directed": {"asked": [192, 128, 4, 2, 80, 32], "proof": null}}
+{"seed": 123, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [80, 187, 114, 26, 11, 23], "proof": null}, "directed": {"asked": [255, 247, 8, 26, 18, 2], "proof": null}}
+{"seed": 123, "kind": "xor", "initial": [68, 223], "before_audit": [68, 223], "random": {"asked": [], "proof": [68, 223]}, "directed": {"asked": [], "proof": [68, 223]}}
+{"seed": 124, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [166, 91, 137, 75, 193, 102], "proof": null}, "directed": {"asked": [255, 64, 254, 9, 7, 91], "proof": null}}
+{"seed": 124, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [166, 91, 137, 75, 193, 102], "proof": null}, "directed": {"asked": [64, 9, 255, 16, 7, 137], "proof": null}}
+{"seed": 124, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [166, 91, 137, 75, 193, 102], "proof": null}, "directed": {"asked": [255, 111, 64, 253, 98, 191], "proof": null}}
+{"seed": 124, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [166], "proof": [166, 247]}, "directed": {"asked": [64, 98, 255], "proof": [90, 255]}}
+{"seed": 125, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [71, 243, 249, 246, 136, 217], "proof": null}, "directed": {"asked": [255, 254, 190, 159, 95, 253], "proof": null}}
+{"seed": 125, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [71, 243, 249, 246, 136, 217], "proof": null}, "directed": {"asked": [255, 16, 254, 8, 159, 190], "proof": null}}
+{"seed": 125, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [71, 243, 249, 246, 136, 217], "proof": null}, "directed": {"asked": [255, 254, 159, 190, 253, 249], "proof": null}}
+{"seed": 125, "kind": "xor", "initial": [38, 46], "before_audit": [38, 46], "random": {"asked": [], "proof": [38, 46]}, "directed": {"asked": [], "proof": [38, 46]}}
+{"seed": 126, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [132, 0, 202, 161, 16, 77], "proof": null}, "directed": {"asked": [255, 0, 237, 16, 235, 247], "proof": null}}
+{"seed": 126, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [132, 0, 202, 161, 16, 77], "proof": null}, "directed": {"asked": [0, 161, 1, 96, 16, 255], "proof": null}}
+{"seed": 126, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [132, 0, 202, 161, 16, 77], "proof": null}, "directed": {"asked": [255, 0, 235, 237, 132, 161], "proof": null}}
+{"seed": 126, "kind": "xor", "initial": [120, 121], "before_audit": [120, 121], "random": {"asked": [], "proof": [120, 121]}, "directed": {"asked": [], "proof": [120, 121]}}
+{"seed": 127, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [121, 45, 187, 155, 182, 95], "proof": null}, "directed": {"asked": [0, 64, 183, 191, 255, 8], "proof": null}}
+{"seed": 127, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [121, 45, 187, 155, 182, 95], "proof": null}, "directed": {"asked": [0, 64, 8, 40, 187, 191], "proof": null}}
+{"seed": 127, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [121, 45, 187, 155, 182, 95], "proof": null}, "directed": {"asked": [255, 0, 251, 243, 109, 237], "proof": null}}
+{"seed": 127, "kind": "xor", "initial": [50, 51], "before_audit": [50, 51], "random": {"asked": [], "proof": [50, 51]}, "directed": {"asked": [], "proof": [50, 51]}}
+{"seed": 128, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [215, 120, 83, 126, 82, 134], "proof": null}, "directed": {"asked": [0, 1, 251, 250, 5, 187], "proof": null}}
+{"seed": 128, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [215, 120, 83, 126, 82, 134], "proof": null}, "directed": {"asked": [0, 1, 65, 16, 250, 251], "proof": null}}
+{"seed": 128, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [215, 120, 83, 126, 82, 134], "proof": null}, "directed": {"asked": [0, 251, 1, 250, 5, 187], "proof": null}}
+{"seed": 128, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [215, 120, 83, 126, 82, 134], "proof": null}, "directed": {"asked": [0, 1, 16, 128], "proof": [128, 186]}}
+{"seed": 129, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [233, 23, 108, 10, 61, 148], "proof": null}, "directed": {"asked": [255, 61, 128, 0, 93, 95], "proof": null}}
+{"seed": 129, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [233, 23, 108, 10, 61, 148], "proof": null}, "directed": {"asked": [0, 255, 64, 128, 68, 61], "proof": null}}
+{"seed": 129, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [233, 23, 108, 10, 61, 148], "proof": null}, "directed": {"asked": [255, 0, 64, 185, 245, 68], "proof": null}}
+{"seed": 129, "kind": "xor", "initial": [84, 221], "before_audit": [84, 221], "random": {"asked": [], "proof": [84, 221]}, "directed": {"asked": [], "proof": [84, 221]}}
+{"seed": 130, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [127, 221, 108, 87, 125, 185], "proof": null}, "directed": {"asked": [127, 247, 20, 33, 36, 128], "proof": null}}
+{"seed": 130, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [127, 221, 108, 87, 125, 185], "proof": null}, "directed": {"asked": [33, 128, 127, 20, 65, 161], "proof": null}}
+{"seed": 130, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [127, 221, 108, 87, 125, 185], "proof": null}, "directed": {"asked": [247, 127, 245, 125, 191, 87], "proof": null}}
+{"seed": 130, "kind": "xor", "initial": [5, 117], "before_audit": [5, 117], "random": {"asked": [], "proof": [5, 117]}, "directed": {"asked": [], "proof": [5, 117]}}
+{"seed": 131, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [201, 188, 52, 164, 111, 208], "proof": null}, "directed": {"asked": [0, 111, 127, 1, 231, 2], "proof": null}}
+{"seed": 131, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [201, 188, 52, 164, 111, 208], "proof": null}, "directed": {"asked": [0, 1, 2, 111, 127, 67], "proof": null}}
+{"seed": 131, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [201, 188, 52, 164, 111, 208], "proof": null}, "directed": {"asked": [0, 127, 1, 111, 2, 67], "proof": null}}
+{"seed": 131, "kind": "xor", "initial": [4, 44], "before_audit": [4, 44], "random": {"asked": [], "proof": [4, 44]}, "directed": {"asked": [], "proof": [4, 44]}}
+{"seed": 132, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [158, 237, 136, 200, 209, 159], "proof": null}, "directed": {"asked": [2, 237, 95, 16, 251, 23], "proof": null}}
+{"seed": 132, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [158, 237, 136, 200, 209, 159], "proof": null}, "directed": {"asked": [2, 16, 17, 65, 33, 32], "proof": null}}
+{"seed": 132, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [158, 237, 136, 200, 209, 159], "proof": null}, "directed": {"asked": [95, 251, 191, 159, 171, 235], "proof": null}}
+{"seed": 132, "kind": "xor", "initial": [31, 255], "before_audit": [31, 255], "random": {"asked": [], "proof": [31, 255]}, "directed": {"asked": [], "proof": [31, 255]}}
+{"seed": 133, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [232, 254, 104, 82, 167, 144], "proof": null}, "directed": {"asked": [239, 229, 237, 247, 207, 221], "proof": null}}
+{"seed": 133, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [232, 254, 104, 82, 167, 144], "proof": null}, "directed": {"asked": [239, 229, 237, 247, 207, 221], "proof": null}}
+{"seed": 133, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [232, 254, 104, 82, 167, 144], "proof": null}, "directed": {"asked": [239, 207, 229, 237, 247, 221], "proof": null}}
+{"seed": 133, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [232, 254], "proof": [86, 254]}, "directed": {"asked": [4], "proof": [4, 165]}}
+{"seed": 134, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [225, 171, 184, 97, 178, 182], "proof": null}, "directed": {"asked": [0, 255, 12, 16, 24, 2], "proof": null}}
+{"seed": 134, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [225, 171, 184, 97, 178, 182], "proof": null}, "directed": {"asked": [0, 2, 1, 66, 36, 128], "proof": null}}
+{"seed": 134, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [225, 171, 184, 97, 178, 182], "proof": null}, "directed": {"asked": [255, 239, 0, 12, 16, 24], "proof": null}}
+{"seed": 134, "kind": "xor", "initial": [167, 247], "before_audit": [167, 247], "random": {"asked": [], "proof": [167, 247]}, "directed": {"asked": [], "proof": [167, 247]}}
+{"seed": 135, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [64, 133, 20, 253, 241, 184], "proof": null}, "directed": {"asked": [64, 255, 253, 252, 4, 133], "proof": null}}
+{"seed": 135, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [64, 133, 20, 253, 241, 184], "proof": null}, "directed": {"asked": [64, 4, 20, 48, 3, 28], "proof": null}}
+{"seed": 135, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [64, 133, 20, 253, 241, 184], "proof": null}, "directed": {"asked": [255, 251, 253, 123, 252, 219], "proof": null}}
+{"seed": 135, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [64, 133, 20, 253], "proof": [141, 253]}, "directed": {"asked": [255], "proof": [141, 255]}}
+{"seed": 136, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [253, 183, 66, 139, 223, 194], "proof": null}, "directed": {"asked": [255, 2, 32, 253, 223, 16], "proof": null}}
+{"seed": 136, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [253, 183, 66, 139, 223, 194], "proof": null}, "directed": {"asked": [2, 32, 130, 64, 255, 16], "proof": null}}
+{"seed": 136, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [253, 183, 66, 139, 223, 194], "proof": null}, "directed": {"asked": [255, 251, 247, 32, 243, 183], "proof": null}}
+{"seed": 136, "kind": "xor", "initial": [108, 126], "before_audit": [108, 126], "random": {"asked": [], "proof": [108, 126]}, "directed": {"asked": [], "proof": [108, 126]}}
+{"seed": 137, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [250, 203, 62, 220, 251, 98], "proof": null}, "directed": {"asked": [17, 16, 251, 81, 9, 25], "proof": null}}
+{"seed": 137, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [250, 203, 62, 220, 251, 98], "proof": null}, "directed": {"asked": [17, 16, 9, 25, 24, 81], "proof": null}}
+{"seed": 137, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [250, 203, 62, 220, 251, 98], "proof": null}, "directed": {"asked": [251, 123, 254, 250, 183, 249], "proof": null}}
+{"seed": 137, "kind": "xor", "initial": [2, 166], "before_audit": [2, 166], "random": {"asked": [], "proof": [2, 166]}, "directed": {"asked": [], "proof": [2, 166]}}
+{"seed": 138, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [243, 163, 94, 59, 13, 227], "proof": null}, "directed": {"asked": [16, 128, 253, 239, 17, 68], "proof": null}}
+{"seed": 138, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [243, 163, 94, 59, 13, 227], "proof": null}, "directed": {"asked": [13, 9, 16, 2, 7, 39], "proof": null}}
+{"seed": 138, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [243, 163, 94, 59, 13, 227], "proof": null}, "directed": {"asked": [13, 9, 16, 2, 7, 253], "proof": null}}
+{"seed": 138, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [243, 163, 94, 59, 13, 227], "proof": null}, "directed": {"asked": [16, 128], "proof": [128, 154]}}
+{"seed": 139, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [135, 47, 81, 136, 92, 16], "proof": null}, "directed": {"asked": [0, 2, 251, 6, 160, 98], "proof": null}}
+{"seed": 139, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [135, 47, 81, 136, 92, 16], "proof": null}, "directed": {"asked": [0, 2, 136, 6, 160, 98], "proof": null}}
+{"seed": 139, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [135, 47, 81, 136, 92, 16], "proof": null}, "directed": {"asked": [0, 2, 6, 160, 98, 66], "proof": null}}
+{"seed": 139, "kind": "xor", "initial": [155, 191], "before_audit": [155, 191], "random": {"asked": [], "proof": [155, 191]}, "directed": {"asked": [], "proof": [155, 191]}}
+{"seed": 140, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [101, 51, 125, 252, 181, 229], "proof": null}, "directed": {"asked": [0, 168, 160, 191, 251, 4], "proof": null}}
+{"seed": 140, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [101, 51, 125, 252, 181, 229], "proof": null}, "directed": {"asked": [0, 168, 160, 191, 251, 4], "proof": null}}
+{"seed": 140, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [101, 51, 125, 252, 181, 229], "proof": null}, "directed": {"asked": [191, 0, 143, 207, 223, 127], "proof": null}}
+{"seed": 140, "kind": "xor", "initial": [9, 187], "before_audit": [9, 187], "random": {"asked": [], "proof": [9, 187]}, "directed": {"asked": [], "proof": [9, 187]}}
+{"seed": 141, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [138, 65, 121, 223, 120, 66], "proof": null}, "directed": {"asked": [4, 18, 160, 66, 132, 162], "proof": null}}
+{"seed": 141, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [138, 65, 121, 223, 120, 66], "proof": null}, "directed": {"asked": [4, 18, 160, 66, 132, 162], "proof": null}}
+{"seed": 141, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [138, 65, 121, 223, 120, 66], "proof": null}, "directed": {"asked": [4, 18, 162, 160, 254, 6], "proof": null}}
+{"seed": 141, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [138, 65, 121], "proof": [65, 121]}, "directed": {"asked": [254, 4, 250, 246, 247], "proof": [146, 247]}}
+{"seed": 142, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [197, 30, 68, 34, 182, 1], "proof": null}, "directed": {"asked": [1, 251, 219, 182, 183, 191], "proof": null}}
+{"seed": 142, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [197, 30, 68, 34, 182, 1], "proof": null}, "directed": {"asked": [1, 251, 219, 197, 68, 5], "proof": null}}
+{"seed": 142, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [197, 30, 68, 34, 182, 1], "proof": null}, "directed": {"asked": [251, 219, 221, 89, 125, 191], "proof": null}}
+{"seed": 142, "kind": "xor", "initial": [67, 203], "before_audit": [67, 203], "random": {"asked": [], "proof": [67, 203]}, "directed": {"asked": [], "proof": [67, 203]}}
+{"seed": 143, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [40, 109, 77, 23, 63, 236], "proof": null}, "directed": {"asked": [0, 40, 63, 254, 9, 48], "proof": null}}
+{"seed": 143, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [40, 109, 77, 23, 63, 236], "proof": null}, "directed": {"asked": [0, 40, 16, 48, 4, 50], "proof": null}}
+{"seed": 143, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [40, 109, 77, 23, 63, 236], "proof": null}, "directed": {"asked": [0, 40, 63, 4, 253, 125], "proof": null}}
+{"seed": 143, "kind": "xor", "initial": [36, 126], "before_audit": [36, 126], "random": {"asked": [], "proof": [36, 126]}, "directed": {"asked": [], "proof": [36, 126]}}
+{"seed": 144, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [135, 88, 52, 159, 230, 182], "proof": null}, "directed": {"asked": [0, 249, 33, 248, 223, 187], "proof": null}}
+{"seed": 144, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [135, 88, 52, 159, 230, 182], "proof": null}, "directed": {"asked": [0, 33, 152, 24, 64, 88], "proof": null}}
+{"seed": 144, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [135, 88, 52, 159, 230, 182], "proof": null}, "directed": {"asked": [249, 187, 191, 248, 0, 111], "proof": null}}
+{"seed": 144, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [135, 88, 52, 159, 230, 182], "proof": null}, "directed": {"asked": [187], "proof": [41, 187]}}
+{"seed": 145, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [190, 252, 1, 131, 125, 9], "proof": null}, "directed": {"asked": [2, 1, 9, 255, 41, 131], "proof": null}}
+{"seed": 145, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [190, 252, 1, 131, 125, 9], "proof": null}, "directed": {"asked": [1, 2, 9, 131, 3, 138], "proof": null}}
+{"seed": 145, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [190, 252, 1, 131, 125, 9], "proof": null}, "directed": {"asked": [255, 191, 253, 237, 2, 249], "proof": null}}
+{"seed": 145, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [190, 252, 1, 131, 125, 9], "proof": null}, "directed": {"asked": [2, 255], "proof": [225, 255]}}
+{"seed": 146, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [185, 112, 198, 153, 49, 119], "proof": null}, "directed": {"asked": [253, 32, 231, 245, 215, 254], "proof": null}}
+{"seed": 146, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [185, 112, 198, 153, 49, 119], "proof": null}, "directed": {"asked": [32, 68, 192, 129, 193, 160], "proof": null}}
+{"seed": 146, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [185, 112, 198, 153, 49, 119], "proof": null}, "directed": {"asked": [254, 32, 222, 185, 253, 191], "proof": null}}
+{"seed": 146, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [185, 112, 198, 153, 49, 119], "proof": null}, "directed": {"asked": [253, 32, 231], "proof": [197, 231]}}
+{"seed": 147, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [199, 116, 33, 128, 19, 76], "proof": null}, "directed": {"asked": [128, 192, 32, 190, 96, 8], "proof": null}}
+{"seed": 147, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [199, 116, 33, 128, 19, 76], "proof": null}, "directed": {"asked": [128, 192, 32, 96, 190, 33], "proof": null}}
+{"seed": 147, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [199, 116, 33, 128, 19, 76], "proof": null}, "directed": {"asked": [251, 231, 247, 250, 190, 246], "proof": null}}
+{"seed": 147, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [199, 116, 33, 128, 19, 76], "proof": null}, "directed": {"asked": [128, 32, 192, 8], "proof": [8, 46]}}
+{"seed": 148, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [209, 225, 84, 151, 244, 144], "proof": null}, "directed": {"asked": [221, 253, 111, 239, 93, 109], "proof": null}}
+{"seed": 148, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [209, 225, 84, 151, 244, 144], "proof": null}, "directed": {"asked": [0, 68, 9, 12, 140, 80], "proof": null}}
+{"seed": 148, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [209, 225, 84, 151, 244, 144], "proof": null}, "directed": {"asked": [0, 239, 253, 18, 2, 68], "proof": null}}
+{"seed": 148, "kind": "xor", "initial": [72, 250], "before_audit": [72, 250], "random": {"asked": [], "proof": [72, 250]}, "directed": {"asked": [], "proof": [72, 250]}}
+{"seed": 149, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [37, 135, 72, 7, 92, 173], "proof": null}, "directed": {"asked": [0, 183, 247, 63, 127, 187], "proof": null}}
+{"seed": 149, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [37, 135, 72, 7, 92, 173], "proof": null}, "directed": {"asked": [0, 4, 32, 183, 247, 9], "proof": null}}
+{"seed": 149, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [37, 135, 72, 7, 92, 173], "proof": null}, "directed": {"asked": [223, 63, 127, 183, 247, 159], "proof": null}}
+{"seed": 149, "kind": "xor", "initial": [34, 35], "before_audit": [34, 35], "random": {"asked": [], "proof": [34, 35]}, "directed": {"asked": [], "proof": [34, 35]}}
+{"seed": 150, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [123, 88, 32, 3, 14, 27], "proof": null}, "directed": {"asked": [255, 123, 4, 111, 3, 69], "proof": null}}
+{"seed": 150, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [123, 88, 32, 3, 14, 27], "proof": null}, "directed": {"asked": [4, 123, 255, 68, 32, 3], "proof": null}}
+{"seed": 150, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [123, 88, 32, 3, 14, 27], "proof": null}, "directed": {"asked": [255, 123, 4, 32, 36, 68], "proof": null}}
+{"seed": 150, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [123, 88], "proof": [88, 122]}, "directed": {"asked": [255], "proof": [116, 255]}}
+{"seed": 151, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [227, 86, 107, 15, 225, 133], "proof": null}, "directed": {"asked": [251, 126, 254, 127, 107, 238], "proof": null}}
+{"seed": 151, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [227, 86, 107, 15, 225, 133], "proof": null}, "directed": {"asked": [0, 8, 16, 64, 2, 26], "proof": null}}
+{"seed": 151, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [227, 86, 107, 15, 225, 133], "proof": null}, "directed": {"asked": [0, 8, 16, 251, 2, 64], "proof": null}}
+{"seed": 151, "kind": "xor", "initial": [104, 249], "before_audit": [104, 249], "random": {"asked": [], "proof": [104, 249]}, "directed": {"asked": [], "proof": [104, 249]}}
+{"seed": 152, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [192, 255, 82, 237, 83, 67], "proof": null}, "directed": {"asked": [255, 16, 2, 239, 251, 247], "proof": null}}
+{"seed": 152, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [192, 255, 82, 237, 83, 67], "proof": null}, "directed": {"asked": [2, 16, 3, 192, 255, 131], "proof": null}}
+{"seed": 152, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [192, 255, 82, 237, 83, 67], "proof": null}, "directed": {"asked": [255, 247, 251, 191, 223, 55], "proof": null}}
+{"seed": 152, "kind": "xor", "initial": [195, 231], "before_audit": [195, 231], "random": {"asked": [], "proof": [195, 231]}, "directed": {"asked": [], "proof": [195, 231]}}
+{"seed": 153, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [154, 145, 18, 167, 245, 64], "proof": null}, "directed": {"asked": [253, 245, 183, 189, 221, 215], "proof": null}}
+{"seed": 153, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [154, 145, 18, 167, 245, 64], "proof": null}, "directed": {"asked": [253, 0, 245, 221, 64, 215], "proof": null}}
+{"seed": 153, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [154, 145, 18, 167, 245, 64], "proof": null}, "directed": {"asked": [253, 245, 221, 215, 250, 254], "proof": null}}
+{"seed": 153, "kind": "xor", "initial": [144, 217], "before_audit": [144, 217], "random": {"asked": [], "proof": [144, 217]}, "directed": {"asked": [], "proof": [144, 217]}}
+{"seed": 154, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [248, 119, 152, 18, 67, 218], "proof": null}, "directed": {"asked": [64, 32, 2, 33, 80, 192], "proof": null}}
+{"seed": 154, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [248, 119, 152, 18, 67, 218], "proof": null}, "directed": {"asked": [64, 32, 2, 33, 80, 192], "proof": null}}
+{"seed": 154, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [248, 119, 152, 18, 67, 218], "proof": null}, "directed": {"asked": [255, 254, 251, 246, 33, 32], "proof": null}}
+{"seed": 154, "kind": "xor", "initial": [113, 249], "before_audit": [113, 249], "random": {"asked": [], "proof": [113, 249]}, "directed": {"asked": [], "proof": [113, 249]}}
+{"seed": 155, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [124, 53, 245, 130, 149, 163], "proof": null}, "directed": {"asked": [0, 245, 253, 73, 1, 129], "proof": null}}
+{"seed": 155, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [124, 53, 245, 130, 149, 163], "proof": null}, "directed": {"asked": [0, 4, 192, 73, 1, 129], "proof": null}}
+{"seed": 155, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [124, 53, 245, 130, 149, 163], "proof": null}, "directed": {"asked": [239, 4, 0, 253, 53, 245], "proof": null}}
+{"seed": 155, "kind": "xor", "initial": [235, 251], "before_audit": [235, 251], "random": {"asked": [], "proof": [235, 251]}, "directed": {"asked": [], "proof": [235, 251]}}
+{"seed": 156, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [89, 27, 75, 201, 92, 12], "proof": null}, "directed": {"asked": [32, 16, 64, 6, 4, 10], "proof": null}}
+{"seed": 156, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [89, 27, 75, 201, 92, 12], "proof": null}, "directed": {"asked": [32, 64, 16, 4, 17, 1], "proof": null}}
+{"seed": 156, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [89, 27, 75, 201, 92, 12], "proof": null}, "directed": {"asked": [127, 63, 64, 111, 62, 190], "proof": null}}
+{"seed": 156, "kind": "xor", "initial": [196, 222], "before_audit": [196, 222], "random": {"asked": [], "proof": [196, 222]}, "directed": {"asked": [], "proof": [196, 222]}}
+{"seed": 157, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [6, 165, 187, 186, 241, 84], "proof": null}, "directed": {"asked": [0, 16, 17, 2, 32, 72], "proof": null}}
+{"seed": 157, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [6, 165, 187, 186, 241, 84], "proof": null}, "directed": {"asked": [0, 16, 17, 2, 32, 72], "proof": null}}
+{"seed": 157, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [6, 165, 187, 186, 241, 84], "proof": null}, "directed": {"asked": [0, 249, 95, 127, 123, 2], "proof": null}}
+{"seed": 157, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [6, 165, 187], "proof": [59, 187]}, "directed": {"asked": [0, 247], "proof": [7, 247]}}
+{"seed": 158, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [120, 168, 60, 22, 99, 80], "proof": null}, "directed": {"asked": [64, 2, 80, 32, 190, 254], "proof": null}}
+{"seed": 158, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [120, 168, 60, 22, 99, 80], "proof": null}, "directed": {"asked": [64, 2, 80, 32, 22, 251], "proof": null}}
+{"seed": 158, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [120, 168, 60, 22, 99, 80], "proof": null}, "directed": {"asked": [2, 64, 80, 32, 22, 251], "proof": null}}
+{"seed": 158, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [120, 168, 60, 22, 99], "proof": [99, 107]}, "directed": {"asked": [254], "proof": [30, 254]}}
+{"seed": 159, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [102, 127, 237, 162, 15, 23], "proof": null}, "directed": {"asked": [4, 16, 1, 20, 128, 24], "proof": null}}
+{"seed": 159, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [102, 127, 237, 162, 15, 23], "proof": null}, "directed": {"asked": [4, 16, 1, 128, 129, 20], "proof": null}}
+{"seed": 159, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [102, 127, 237, 162, 15, 23], "proof": null}, "directed": {"asked": [255, 247, 127, 63, 4, 128], "proof": null}}
+{"seed": 159, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [102, 127], "proof": [62, 127]}, "directed": {"asked": [255], "proof": [229, 255]}}
+{"seed": 160, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [206, 78, 191, 174, 51, 5], "proof": null}, "directed": {"asked": [0, 255, 191, 246, 254, 5], "proof": null}}
+{"seed": 160, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [206, 78, 191, 174, 51, 5], "proof": null}, "directed": {"asked": [0, 129, 191, 255, 224, 73], "proof": null}}
+{"seed": 160, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [206, 78, 191, 174, 51, 5], "proof": null}, "directed": {"asked": [255, 191, 254, 0, 221, 224], "proof": null}}
+{"seed": 160, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [206, 78, 191, 174], "proof": [174, 191]}, "directed": {"asked": [0, 255], "proof": [235, 255]}}
+{"seed": 161, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [199, 66, 134, 70, 165, 173], "proof": null}, "directed": {"asked": [0, 130, 32, 4, 16, 34], "proof": null}}
+{"seed": 161, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [199, 66, 134, 70, 165, 173], "proof": null}, "directed": {"asked": [0, 32, 4, 130, 68, 5], "proof": null}}
+{"seed": 161, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [199, 66, 134, 70, 165, 173], "proof": null}, "directed": {"asked": [247, 0, 191, 239, 97, 32], "proof": null}}
+{"seed": 161, "kind": "xor", "initial": [8, 122], "before_audit": [8, 122], "random": {"asked": [], "proof": [8, 122]}, "directed": {"asked": [], "proof": [8, 122]}}
+{"seed": 162, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [234, 203, 10, 0, 55, 167], "proof": null}, "directed": {"asked": [255, 0, 251, 239, 55, 63], "proof": null}}
+{"seed": 162, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [234, 203, 10, 0, 55, 167], "proof": null}, "directed": {"asked": [0, 255, 64, 251, 55, 63], "proof": null}}
+{"seed": 162, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [234, 203, 10, 0, 55, 167], "proof": null}, "directed": {"asked": [255, 251, 239, 0, 235, 233], "proof": null}}
+{"seed": 162, "kind": "xor", "initial": [104, 105], "before_audit": [104, 105], "random": {"asked": [], "proof": [104, 105]}, "directed": {"asked": [], "proof": [104, 105]}}
+{"seed": 163, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [40, 247, 134, 161, 168, 255], "proof": null}, "directed": {"asked": [255, 16, 32, 64, 8, 254], "proof": null}}
+{"seed": 163, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [40, 247, 134, 161, 168, 255], "proof": null}, "directed": {"asked": [64, 16, 32, 8, 4, 255], "proof": null}}
+{"seed": 163, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [40, 247, 134, 161, 168, 255], "proof": null}, "directed": {"asked": [255, 254, 223, 222, 32, 64], "proof": null}}
+{"seed": 163, "kind": "xor", "initial": [52, 252], "before_audit": [52, 252], "random": {"asked": [], "proof": [52, 252]}, "directed": {"asked": [], "proof": [52, 252]}}
+{"seed": 164, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [196, 197, 15, 72, 179, 8], "proof": null}, "directed": {"asked": [255, 251, 238, 239, 223, 219], "proof": null}}
+{"seed": 164, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [196, 197, 15, 72, 179, 8], "proof": null}, "directed": {"asked": [8, 20, 255, 10, 251, 238], "proof": null}}
+{"seed": 164, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [196, 197, 15, 72, 179, 8], "proof": null}, "directed": {"asked": [255, 119, 31, 223, 95, 251], "proof": null}}
+{"seed": 164, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [196, 197, 15, 72, 179], "proof": [130, 179]}, "directed": {"asked": [255], "proof": [130, 255]}}
+{"seed": 165, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [161, 62, 26, 122, 227, 181], "proof": null}, "directed": {"asked": [0, 16, 128, 255, 48, 224], "proof": null}}
+{"seed": 165, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [161, 62, 26, 122, 227, 181], "proof": null}, "directed": {"asked": [0, 16, 12, 48, 100, 76], "proof": null}}
+{"seed": 165, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [161, 62, 26, 122, 227, 181], "proof": null}, "directed": {"asked": [255, 254, 247, 16, 0, 191], "proof": null}}
+{"seed": 165, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [161, 62, 26, 122, 227, 181], "proof": null}, "directed": {"asked": [255], "proof": [220, 255]}}
+{"seed": 166, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [55, 249, 154, 130, 40, 81], "proof": null}, "directed": {"asked": [80, 1, 254, 192, 81, 17], "proof": null}}
+{"seed": 166, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [55, 249, 154, 130, 40, 81], "proof": null}, "directed": {"asked": [80, 1, 254, 192, 81, 17], "proof": null}}
+{"seed": 166, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [55, 249, 154, 130, 40, 81], "proof": null}, "directed": {"asked": [254, 219, 249, 211, 247, 243], "proof": null}}
+{"seed": 166, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [55, 249, 154, 130, 40], "proof": [40, 109]}, "directed": {"asked": [80, 40], "proof": [40, 109]}}
+{"seed": 167, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [174, 73, 42, 19, 217, 18], "proof": null}, "directed": {"asked": [253, 18, 2, 128, 187, 4], "proof": null}}
+{"seed": 167, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [174, 73, 42, 19, 217, 18], "proof": null}, "directed": {"asked": [128, 4, 48, 144, 40, 176], "proof": null}}
+{"seed": 167, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [174, 73, 42, 19, 217, 18], "proof": null}, "directed": {"asked": [128, 253, 40, 18, 2, 4], "proof": null}}
+{"seed": 167, "kind": "xor", "initial": [196, 221], "before_audit": [196, 221], "random": {"asked": [], "proof": [196, 221]}, "directed": {"asked": [], "proof": [196, 221]}}
+{"seed": 168, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [211, 65, 116, 7, 1, 53], "proof": null}, "directed": {"asked": [255, 0, 251, 239, 8, 191], "proof": null}}
+{"seed": 168, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [211, 65, 116, 7, 1, 53], "proof": null}, "directed": {"asked": [0, 8, 1, 16, 4, 137], "proof": null}}
+{"seed": 168, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [211, 65, 116, 7, 1, 53], "proof": null}, "directed": {"asked": [0, 8, 255, 63, 191, 16], "proof": null}}
+{"seed": 168, "kind": "xor", "initial": [48, 50], "before_audit": [48, 50], "random": {"asked": [], "proof": [48, 50]}, "directed": {"asked": [], "proof": [48, 50]}}
+{"seed": 169, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [143, 233, 110, 43, 146, 48], "proof": null}, "directed": {"asked": [128, 2, 95, 134, 252, 123], "proof": null}}
+{"seed": 169, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [143, 233, 110, 43, 146, 48], "proof": null}, "directed": {"asked": [8, 2, 128, 16, 14, 134], "proof": null}}
+{"seed": 169, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [143, 233, 110, 43, 146, 48], "proof": null}, "directed": {"asked": [2, 128, 222, 14, 8, 134], "proof": null}}
+{"seed": 169, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [143, 233, 110, 43, 146], "proof": [130, 146]}, "directed": {"asked": [207, 222], "proof": [142, 222]}}
+{"seed": 170, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [226, 171, 44, 82, 0, 197], "proof": null}, "directed": {"asked": [0, 16, 17, 18, 20, 191], "proof": null}}
+{"seed": 170, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [226, 171, 44, 82, 0, 197], "proof": null}, "directed": {"asked": [0, 16, 18, 20, 17, 6], "proof": null}}
+{"seed": 170, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [226, 171, 44, 82, 0, 197], "proof": null}, "directed": {"asked": [191, 215, 247, 95, 87, 0], "proof": null}}
+{"seed": 170, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [226, 171, 44, 82, 0, 197], "proof": null}, "directed": {"asked": [247], "proof": [163, 247]}}
+{"seed": 171, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [21, 148, 84, 217, 101, 200], "proof": null}, "directed": {"asked": [32, 0, 40, 4, 12, 122], "proof": null}}
+{"seed": 171, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [21, 148, 84, 217, 101, 200], "proof": null}, "directed": {"asked": [0, 32, 40, 4, 12, 33], "proof": null}}
+{"seed": 171, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [21, 148, 84, 217, 101, 200], "proof": null}, "directed": {"asked": [0, 32, 111, 253, 175, 40], "proof": null}}
+{"seed": 171, "kind": "xor", "initial": [173, 255], "before_audit": [173, 255], "random": {"asked": [], "proof": [173, 255]}, "directed": {"asked": [], "proof": [173, 255]}}
+{"seed": 172, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [246, 69, 88, 86, 31, 63], "proof": null}, "directed": {"asked": [246, 88, 64, 1, 128, 152], "proof": null}}
+{"seed": 172, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [246, 69, 88, 86, 31, 63], "proof": null}, "directed": {"asked": [64, 128, 1, 152, 88, 200], "proof": null}}
+{"seed": 172, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [246, 69, 88, 86, 31, 63], "proof": null}, "directed": {"asked": [246, 219, 1, 128, 152, 119], "proof": null}}
+{"seed": 172, "kind": "xor", "initial": [100, 118], "before_audit": [100, 118], "random": {"asked": [], "proof": [100, 118]}, "directed": {"asked": [], "proof": [100, 118]}}
+{"seed": 173, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [198, 225, 234, 78, 30, 70], "proof": null}, "directed": {"asked": [251, 190, 126, 234, 238, 120], "proof": null}}
+{"seed": 173, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [198, 225, 234, 78, 30, 70], "proof": null}, "directed": {"asked": [251, 128, 20, 16, 32, 126], "proof": null}}
+{"seed": 173, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [198, 225, 234, 78, 30, 70], "proof": null}, "directed": {"asked": [251, 190, 126, 234, 238, 120], "proof": null}}
+{"seed": 173, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [198, 225, 234, 78, 30], "proof": [30, 62]}, "directed": {"asked": [32], "proof": [32, 187]}}
+{"seed": 174, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [140, 180, 15, 73, 113, 127], "proof": null}, "directed": {"asked": [255, 127, 68, 64, 12, 16], "proof": null}}
+{"seed": 174, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [140, 180, 15, 73, 113, 127], "proof": null}, "directed": {"asked": [68, 64, 16, 127, 255, 12], "proof": null}}
+{"seed": 174, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [140, 180, 15, 73, 113, 127], "proof": null}, "directed": {"asked": [255, 127, 16, 223, 59, 68], "proof": null}}
+{"seed": 174, "kind": "xor", "initial": [17, 57], "before_audit": [17, 57], "random": {"asked": [], "proof": [17, 57]}, "directed": {"asked": [], "proof": [17, 57]}}
+{"seed": 175, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [53, 228, 88, 153, 221, 120], "proof": null}, "directed": {"asked": [255, 0, 64, 219, 187, 98], "proof": null}}
+{"seed": 175, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [53, 228, 88, 153, 221, 120], "proof": null}, "directed": {"asked": [0, 64, 17, 32, 53, 49], "proof": null}}
+{"seed": 175, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [53, 228, 88, 153, 221, 120], "proof": null}, "directed": {"asked": [255, 243, 219, 235, 183, 187], "proof": null}}
+{"seed": 175, "kind": "xor", "initial": [152, 223], "before_audit": [152, 223], "random": {"asked": [], "proof": [152, 223]}, "directed": {"asked": [], "proof": [152, 223]}}
+{"seed": 176, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [213, 164, 176, 231, 3, 223], "proof": null}, "directed": {"asked": [0, 34, 253, 64, 245, 16], "proof": null}}
+{"seed": 176, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [213, 164, 176, 231, 3, 223], "proof": null}, "directed": {"asked": [0, 64, 16, 34, 130, 132], "proof": null}}
+{"seed": 176, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [213, 164, 176, 231, 3, 223], "proof": null}, "directed": {"asked": [231, 239, 0, 16, 254, 250], "proof": null}}
+{"seed": 176, "kind": "xor", "initial": [160, 229], "before_audit": [160, 229], "random": {"asked": [], "proof": [160, 229]}, "directed": {"asked": [], "proof": [160, 229]}}
+{"seed": 177, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [94, 140, 117, 230, 201, 251], "proof": null}, "directed": {"asked": [0, 239, 4, 64, 251, 144], "proof": null}}
+{"seed": 177, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [94, 140, 117, 230, 201, 251], "proof": null}, "directed": {"asked": [0, 4, 64, 33, 2, 36], "proof": null}}
+{"seed": 177, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [94, 140, 117, 230, 201, 251], "proof": null}, "directed": {"asked": [239, 247, 127, 254, 251, 0], "proof": null}}
+{"seed": 177, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [94, 140, 117, 230, 201, 251], "proof": [11, 251]}, "directed": {"asked": [0, 64, 2, 200, 192], "proof": [192, 249]}}
+{"seed": 178, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [190, 205, 30, 67, 238, 103], "proof": null}, "directed": {"asked": [247, 64, 0, 190, 65, 95], "proof": null}}
+{"seed": 178, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [190, 205, 30, 67, 238, 103], "proof": null}, "directed": {"asked": [64, 0, 65, 247, 192, 128], "proof": null}}
+{"seed": 178, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [190, 205, 30, 67, 238, 103], "proof": null}, "directed": {"asked": [95, 247, 94, 239, 190, 205], "proof": null}}
+{"seed": 178, "kind": "xor", "initial": [235, 255], "before_audit": [235, 255], "random": {"asked": [], "proof": [235, 255]}, "directed": {"asked": [], "proof": [235, 255]}}
+{"seed": 179, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [20, 252, 7, 196, 15, 195], "proof": null}, "directed": {"asked": [255, 0, 253, 64, 31, 4], "proof": null}}
+{"seed": 179, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [20, 252, 7, 196, 15, 195], "proof": null}, "directed": {"asked": [0, 255, 4, 64, 253, 17], "proof": null}}
+{"seed": 179, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [20, 252, 7, 196, 15, 195], "proof": null}, "directed": {"asked": [255, 253, 4, 0, 243, 241], "proof": null}}
+{"seed": 179, "kind": "xor", "initial": [12, 29], "before_audit": [12, 29], "random": {"asked": [], "proof": [12, 29]}, "directed": {"asked": [], "proof": [12, 29]}}
+{"seed": 180, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [200, 59, 15, 215, 224, 103], "proof": null}, "directed": {"asked": [255, 215, 247, 183, 95, 15], "proof": null}}
+{"seed": 180, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [200, 59, 15, 215, 224, 103], "proof": null}, "directed": {"asked": [255, 215, 247, 183, 16, 18], "proof": null}}
+{"seed": 180, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [200, 59, 15, 215, 224, 103], "proof": null}, "directed": {"asked": [255, 247, 215, 183, 95, 128], "proof": null}}
+{"seed": 180, "kind": "xor", "initial": [129, 151], "before_audit": [129, 151], "random": {"asked": [], "proof": [129, 151]}, "directed": {"asked": [], "proof": [129, 151]}}
+{"seed": 181, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [9, 117, 220, 141, 189, 187], "proof": null}, "directed": {"asked": [64, 1, 32, 84, 20, 80], "proof": null}}
+{"seed": 181, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [9, 117, 220, 141, 189, 187], "proof": null}, "directed": {"asked": [64, 1, 32, 84, 20, 80], "proof": null}}
+{"seed": 181, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [9, 117, 220, 141, 189, 187], "proof": null}, "directed": {"asked": [253, 127, 247, 95, 117, 119], "proof": null}}
+{"seed": 181, "kind": "xor", "initial": [49, 59], "before_audit": [49, 59], "random": {"asked": [], "proof": [49, 59]}, "directed": {"asked": [], "proof": [49, 59]}}
+{"seed": 182, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [140, 57, 136, 169, 212, 205], "proof": null}, "directed": {"asked": [1, 64, 237, 3, 205, 221], "proof": null}}
+{"seed": 182, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [140, 57, 136, 169, 212, 205], "proof": null}, "directed": {"asked": [64, 1, 3, 136, 128, 33], "proof": null}}
+{"seed": 182, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [140, 57, 136, 169, 212, 205], "proof": null}, "directed": {"asked": [64, 247, 1, 136, 128, 95], "proof": null}}
+{"seed": 182, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [140, 57, 136], "proof": [136, 140]}, "directed": {"asked": [1, 64, 205], "proof": [200, 205]}}
+{"seed": 183, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [228, 185, 195, 105, 97, 12], "proof": null}, "directed": {"asked": [255, 208, 80, 192, 254, 251], "proof": null}}
+{"seed": 183, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [228, 185, 195, 105, 97, 12], "proof": null}, "directed": {"asked": [192, 208, 80, 72, 32, 12], "proof": null}}
+{"seed": 183, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [228, 185, 195, 105, 97, 12], "proof": null}, "directed": {"asked": [251, 255, 253, 254, 72, 249], "proof": null}}
+{"seed": 183, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [228, 185, 195, 105, 97, 12], "proof": null}, "directed": {"asked": [255], "proof": [77, 255]}}
+{"seed": 184, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [26, 196, 138, 18, 128, 222], "proof": null}, "directed": {"asked": [128, 4, 196, 197, 1, 69], "proof": null}}
+{"seed": 184, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [26, 196, 138, 18, 128, 222], "proof": null}, "directed": {"asked": [4, 128, 6, 196, 197, 1], "proof": null}}
+{"seed": 184, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [26, 196, 138, 18, 128, 222], "proof": null}, "directed": {"asked": [223, 239, 221, 127, 215, 119], "proof": null}}
+{"seed": 184, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [26, 196, 138, 18, 128, 222], "proof": null}, "directed": {"asked": [128, 81, 1], "proof": [1, 85]}}
+{"seed": 185, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [47, 182, 143, 230, 88, 207], "proof": null}, "directed": {"asked": [24, 88, 72, 12, 32, 128], "proof": null}}
+{"seed": 185, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [47, 182, 143, 230, 88, 207], "proof": null}, "directed": {"asked": [32, 24, 88, 72, 12, 96], "proof": null}}
+{"seed": 185, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [47, 182, 143, 230, 88, 207], "proof": null}, "directed": {"asked": [127, 254, 223, 126, 247, 230], "proof": null}}
+{"seed": 185, "kind": "xor", "initial": [152, 190], "before_audit": [152, 190], "random": {"asked": [], "proof": [152, 190]}, "directed": {"asked": [], "proof": [152, 190]}}
+{"seed": 186, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [185, 28, 222, 128, 180, 163], "proof": null}, "directed": {"asked": [255, 253, 249, 18, 28, 9], "proof": null}}
+{"seed": 186, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [185, 28, 222, 128, 180, 163], "proof": null}, "directed": {"asked": [255, 9, 17, 253, 18, 28], "proof": null}}
+{"seed": 186, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [185, 28, 222, 128, 180, 163], "proof": null}, "directed": {"asked": [255, 191, 253, 249, 159, 222], "proof": null}}
+{"seed": 186, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [185, 28, 222], "proof": [222, 254]}, "directed": {"asked": [128], "proof": [128, 229]}}
+{"seed": 187, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [18, 238, 171, 132, 130, 100], "proof": null}, "directed": {"asked": [132, 133, 129, 68, 204, 74], "proof": null}}
+{"seed": 187, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [18, 238, 171, 132, 130, 100], "proof": null}, "directed": {"asked": [132, 133, 129, 68, 14, 10], "proof": null}}
+{"seed": 187, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [18, 238, 171, 132, 130, 100], "proof": null}, "directed": {"asked": [239, 238, 132, 127, 191, 221], "proof": null}}
+{"seed": 187, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [18, 238], "proof": [78, 238]}, "directed": {"asked": [132, 127], "proof": [78, 127]}}
+{"seed": 188, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [151, 254, 50, 12, 45, 214], "proof": null}, "directed": {"asked": [0, 64, 66, 255, 1, 3], "proof": null}}
+{"seed": 188, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [151, 254, 50, 12, 45, 214], "proof": null}, "directed": {"asked": [0, 64, 1, 66, 3, 48], "proof": null}}
+{"seed": 188, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [151, 254, 50, 12, 45, 214], "proof": null}, "directed": {"asked": [0, 255, 251, 64, 95, 223], "proof": null}}
+{"seed": 188, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [151, 254], "proof": [68, 254]}, "directed": {"asked": [255], "proof": [123, 255]}}
+{"seed": 189, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [165, 57, 50, 161, 40, 110], "proof": null}, "directed": {"asked": [4, 191, 223, 189, 32, 179], "proof": null}}
+{"seed": 189, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [165, 57, 50, 161, 40, 110], "proof": null}, "directed": {"asked": [4, 12, 32, 24, 132, 144], "proof": null}}
+{"seed": 189, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [165, 57, 50, 161, 40, 110], "proof": null}, "directed": {"asked": [4, 119, 12, 231, 189, 191], "proof": null}}
+{"seed": 189, "kind": "xor", "initial": [140, 255], "before_audit": [140, 255], "random": {"asked": [], "proof": [140, 255]}, "directed": {"asked": [], "proof": [140, 255]}}
+{"seed": 190, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [254, 98, 177, 237, 114, 123], "proof": null}, "directed": {"asked": [0, 96, 40, 49, 33, 144], "proof": null}}
+{"seed": 190, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [254, 98, 177, 237, 114, 123], "proof": null}, "directed": {"asked": [0, 33, 96, 40, 49, 144], "proof": null}}
+{"seed": 190, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [254, 98, 177, 237, 114, 123], "proof": null}, "directed": {"asked": [255, 245, 0, 119, 254, 40], "proof": null}}
+{"seed": 190, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [254], "proof": [244, 254]}, "directed": {"asked": [0, 255], "proof": [189, 255]}}
+{"seed": 191, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [232, 197, 202, 203, 243, 172], "proof": null}, "directed": {"asked": [159, 191, 253, 127, 63, 111], "proof": null}}
+{"seed": 191, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [232, 197, 202, 203, 243, 172], "proof": null}, "directed": {"asked": [16, 24, 5, 21, 2, 28], "proof": null}}
+{"seed": 191, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [232, 197, 202, 203, 243, 172], "proof": null}, "directed": {"asked": [127, 159, 191, 253, 63, 111], "proof": null}}
+{"seed": 191, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [232, 197, 202, 203, 243, 172], "proof": null}, "directed": {"asked": [159, 191, 127], "proof": [14, 127]}}
+{"seed": 192, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [161, 60, 218, 162, 58, 64], "proof": null}, "directed": {"asked": [255, 253, 111, 64, 252, 254], "proof": null}}
+{"seed": 192, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [161, 60, 218, 162, 58, 64], "proof": null}, "directed": {"asked": [255, 253, 64, 8, 111, 40], "proof": null}}
+{"seed": 192, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [161, 60, 218, 162, 58, 64], "proof": null}, "directed": {"asked": [255, 253, 111, 254, 238, 252], "proof": null}}
+{"seed": 192, "kind": "xor", "initial": [44, 108], "before_audit": [44, 108], "random": {"asked": [], "proof": [44, 108]}, "directed": {"asked": [], "proof": [44, 108]}}
+{"seed": 193, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [186, 241, 66, 182, 46, 72], "proof": null}, "directed": {"asked": [255, 207, 247, 5, 175, 143], "proof": null}}
+{"seed": 193, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [186, 241, 66, 182, 46, 72], "proof": null}, "directed": {"asked": [5, 16, 132, 66, 72, 247], "proof": null}}
+{"seed": 193, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [186, 241, 66, 182, 46, 72], "proof": null}, "directed": {"asked": [255, 207, 247, 175, 143, 182], "proof": null}}
+{"seed": 193, "kind": "xor", "initial": [69, 231], "before_audit": [69, 231], "random": {"asked": [], "proof": [69, 231]}, "directed": {"asked": [], "proof": [69, 231]}}
+{"seed": 194, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [206, 90, 119, 70, 22, 54], "proof": null}, "directed": {"asked": [128, 48, 160, 176, 56, 40], "proof": null}}
+{"seed": 194, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [206, 90, 119, 70, 22, 54], "proof": null}, "directed": {"asked": [128, 136, 67, 3, 40, 48], "proof": null}}
+{"seed": 194, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [206, 90, 119, 70, 22, 54], "proof": null}, "directed": {"asked": [191, 98, 67, 3, 247, 223], "proof": null}}
+{"seed": 194, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [206, 90, 119], "proof": [99, 119]}, "directed": {"asked": [191], "proof": [180, 191]}}
+{"seed": 195, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [133, 210, 206, 14, 204, 13], "proof": null}, "directed": {"asked": [4, 0, 253, 247, 127, 119], "proof": null}}
+{"seed": 195, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [133, 210, 206, 14, 204, 13], "proof": null}, "directed": {"asked": [4, 0, 32, 8, 64, 253], "proof": null}}
+{"seed": 195, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [133, 210, 206, 14, 204, 13], "proof": null}, "directed": {"asked": [253, 247, 127, 119, 4, 0], "proof": null}}
+{"seed": 195, "kind": "xor", "initial": [102, 231], "before_audit": [102, 231], "random": {"asked": [], "proof": [102, 231]}, "directed": {"asked": [], "proof": [102, 231]}}
+{"seed": 196, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [186, 243, 43, 14, 176, 159], "proof": null}, "directed": {"asked": [136, 4, 72, 192, 12, 183], "proof": null}}
+{"seed": 196, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [186, 243, 43, 14, 176, 159], "proof": null}, "directed": {"asked": [4, 136, 72, 192, 12, 161], "proof": null}}
+{"seed": 196, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [186, 243, 43, 14, 176, 159], "proof": null}, "directed": {"asked": [4, 136, 72, 12, 192, 243], "proof": null}}
+{"seed": 196, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [186, 243], "proof": [80, 243]}, "directed": {"asked": [255], "proof": [216, 255]}}
+{"seed": 197, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [183, 19, 62, 241, 61, 121], "proof": null}, "directed": {"asked": [0, 16, 32, 12, 128, 2], "proof": null}}
+{"seed": 197, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [183, 19, 62, 241, 61, 121], "proof": null}, "directed": {"asked": [0, 16, 32, 128, 12, 2], "proof": null}}
+{"seed": 197, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [183, 19, 62, 241, 61, 121], "proof": null}, "directed": {"asked": [0, 16, 128, 32, 2, 253], "proof": null}}
+{"seed": 197, "kind": "xor", "initial": [10, 255], "before_audit": [10, 255], "random": {"asked": [], "proof": [10, 255]}, "directed": {"asked": [], "proof": [10, 255]}}
+{"seed": 198, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [14, 152, 174, 56, 100, 139], "proof": null}, "directed": {"asked": [32, 16, 96, 223, 80, 175], "proof": null}}
+{"seed": 198, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [14, 152, 174, 56, 100, 139], "proof": null}, "directed": {"asked": [32, 16, 8, 96, 10, 160], "proof": null}}
+{"seed": 198, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [14, 152, 174, 56, 100, 139], "proof": null}, "directed": {"asked": [127, 251, 126, 247, 187, 129], "proof": null}}
+{"seed": 198, "kind": "xor", "initial": null, "before_audit": null, "random": {"asked": [14, 152, 174, 56, 100, 139], "proof": null}, "directed": {"asked": [175, 127], "proof": [122, 127]}}
+{"seed": 199, "kind": "single", "initial": null, "before_audit": null, "random": {"asked": [237, 80, 239, 214, 188, 81], "proof": null}, "directed": {"asked": [255, 191, 254, 4, 5, 13], "proof": null}}
+{"seed": 199, "kind": "pair", "initial": null, "before_audit": null, "random": {"asked": [237, 80, 239, 214, 188, 81], "proof": null}, "directed": {"asked": [191, 255, 8, 4, 5, 13], "proof": null}}
+{"seed": 199, "kind": "nested", "initial": null, "before_audit": null, "random": {"asked": [237, 80, 239, 214, 188, 81], "proof": null}, "directed": {"asked": [255, 191, 239, 254, 207, 190], "proof": null}}
+{"seed": 199, "kind": "xor", "initial": [130, 170], "before_audit": [130, 170], "random": {"asked": [], "proof": [130, 170]}, "directed": {"asked": [], "proof": [130, 170]}}
