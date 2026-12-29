@@ -210,7 +210,10 @@ def main():
         with (third / "trace.jsonl").open(encoding="utf-8") as f:
             verify_stock(third, f, earlier)
         verify_choice()
-        print("v0.3: all outputs reproduced")
+        print("v0.3 pattern stock: all outputs reproduced", flush=True)
+
+    subprocess.run([sys.executable, str(ROOT / "v03_operator_synthesis" / "verify.py")],
+                   check=True)
 
 
 if __name__ == "__main__":

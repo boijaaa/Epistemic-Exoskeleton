@@ -1,0 +1,188 @@
+{
+  "audits": [
+    {
+      "file": "trials.csv",
+      "rows": 8200,
+      "counts": [
+        {
+          "status": "induced",
+          "minimum_table": "0",
+          "rows": 1
+        },
+        {
+          "status": "induced",
+          "minimum_table": "10",
+          "rows": 5961
+        },
+        {
+          "status": "no_failure",
+          "minimum_table": "none",
+          "rows": 2238
+        }
+      ]
+    }
+  ],
+  "two_input_xor": [
+    {
+      "extra": null,
+      "table_bits": 0,
+      "tree_gates": null,
+      "circuit_gates": null,
+      "example_tree": null
+    },
+    {
+      "extra": "0",
+      "table_bits": 1,
+      "tree_gates": null,
+      "circuit_gates": null,
+      "example_tree": null
+    },
+    {
+      "extra": "1",
+      "table_bits": 1,
+      "tree_gates": null,
+      "circuit_gates": null,
+      "example_tree": null
+    },
+    {
+      "extra": "00",
+      "table_bits": 2,
+      "tree_gates": null,
+      "circuit_gates": null,
+      "example_tree": null
+    },
+    {
+      "extra": "01",
+      "table_bits": 2,
+      "tree_gates": null,
+      "circuit_gates": null,
+      "example_tree": null
+    },
+    {
+      "extra": "10",
+      "table_bits": 2,
+      "tree_gates": 4,
+      "circuit_gates": 4,
+      "example_tree": "and(or(x,y),g(and(x,y)))"
+    },
+    {
+      "extra": "11",
+      "table_bits": 2,
+      "tree_gates": null,
+      "circuit_gates": null,
+      "example_tree": null
+    },
+    {
+      "extra": "0000",
+      "table_bits": 4,
+      "tree_gates": null,
+      "circuit_gates": null,
+      "example_tree": null
+    },
+    {
+      "extra": "0001",
+      "table_bits": 4,
+      "tree_gates": null,
+      "circuit_gates": null,
+      "example_tree": null
+    },
+    {
+      "extra": "0010",
+      "table_bits": 4,
+      "tree_gates": 3,
+      "circuit_gates": 3,
+      "example_tree": "g(or(x,y),and(x,y))"
+    },
+    {
+      "extra": "0011",
+      "table_bits": 4,
+      "tree_gates": null,
+      "circuit_gates": null,
+      "example_tree": null
+    },
+    {
+      "extra": "0100",
+      "table_bits": 4,
+      "tree_gates": 3,
+      "circuit_gates": 3,
+      "example_tree": "g(and(x,y),or(x,y))"
+    },
+    {
+      "extra": "0101",
+      "table_bits": 4,
+      "tree_gates": null,
+      "circuit_gates": null,
+      "example_tree": null
+    },
+    {
+      "extra": "0110",
+      "table_bits": 4,
+      "tree_gates": 1,
+      "circuit_gates": 1,
+      "example_tree": "g(x,y)"
+    },
+    {
+      "extra": "0111",
+      "table_bits": 4,
+      "tree_gates": null,
+      "circuit_gates": null,
+      "example_tree": null
+    },
+    {
+      "extra": "1000",
+      "table_bits": 4,
+      "tree_gates": 3,
+      "circuit_gates": 3,
+      "example_tree": "g(g(x,y),and(x,y))"
+    },
+    {
+      "extra": "1001",
+      "table_bits": 4,
+      "tree_gates": null,
+      "circuit_gates": null,
+      "example_tree": null
+    },
+    {
+      "extra": "1010",
+      "table_bits": 4,
+      "tree_gates": 4,
+      "circuit_gates": 4,
+      "example_tree": "and(or(x,y),g(x,and(x,y)))"
+    },
+    {
+      "extra": "1011",
+      "table_bits": 4,
+      "tree_gates": null,
+      "circuit_gates": null,
+      "example_tree": null
+    },
+    {
+      "extra": "1100",
+      "table_bits": 4,
+      "tree_gates": 4,
+      "circuit_gates": 4,
+      "example_tree": "and(or(x,y),g(and(x,y),x))"
+    },
+    {
+      "extra": "1101",
+      "table_bits": 4,
+      "tree_gates": null,
+      "circuit_gates": null,
+      "example_tree": null
+    },
+    {
+      "extra": "1110",
+      "table_bits": 4,
+      "tree_gates": 3,
+      "circuit_gates": 3,
+      "example_tree": "and(or(x,y),g(x,y))"
+    },
+    {
+      "extra": "1111",
+      "table_bits": 4,
+      "tree_gates": null,
+      "circuit_gates": null,
+      "example_tree": null
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "noisy_pair": {
+    "induced": 127,
+    "no_nullary_tables": {
+      "10": 127,
+      "none": 73
+    },
+    "stable": 0
+  },
+  "question": {
+    "exact256": 200,
+    "questions": 4,
+    "size_distribution": {
+      "1": 199,
+      "9": 1
+    }
+  },
+  "xor": {
+    "induced": 200,
+    "no_nullary_tables": {
+      "10": 200
+    },
+    "stable": 198
+  }
+}
