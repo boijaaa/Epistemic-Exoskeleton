@@ -1,0 +1,1312 @@
+{
+  "census": {
+    "agree_wrong": 64,
+    "agree_right": 112,
+    "split": 49
+  },
+  "tests": {
+    "ascending": {
+      "initial": 46,
+      "extra": 16,
+      "history": [
+        {
+          "rule": "ascending",
+          "n": 17,
+          "row": 39,
+          "negative": 0,
+          "before": 46,
+          "votes_negative": 46,
+          "left": 0,
+          "induced": "10",
+          "refit": 4
+        },
+        {
+          "rule": "ascending",
+          "n": 18,
+          "row": 43,
+          "negative": 0,
+          "before": 4,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 19,
+          "row": 46,
+          "negative": 1,
+          "before": 2,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 20,
+          "row": 51,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 0,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 21,
+          "row": 54,
+          "negative": 1,
+          "before": 2,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 22,
+          "row": 58,
+          "negative": 1,
+          "before": 2,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 23,
+          "row": 63,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 0,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 24,
+          "row": 35,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 0,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 25,
+          "row": 38,
+          "negative": 1,
+          "before": 2,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 26,
+          "row": 42,
+          "negative": 1,
+          "before": 2,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 27,
+          "row": 47,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 0,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 28,
+          "row": 50,
+          "negative": 1,
+          "before": 2,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 29,
+          "row": 55,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 0,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 30,
+          "row": 59,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 0,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 31,
+          "row": 62,
+          "negative": 1,
+          "before": 2,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 33,
+          "row": 71,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 1,
+          "left": 1
+        }
+      ],
+      "table": "10",
+      "expression": "((x0|x1)&g((x0&x1)))",
+      "errors": 0,
+      "verified": true
+    },
+    "balance": {
+      "initial": 46,
+      "extra": 6,
+      "history": [
+        {
+          "rule": "choose",
+          "n": 51,
+          "row": 108,
+          "negative": 0,
+          "before": 46,
+          "votes_negative": 20,
+          "left": 26
+        },
+        {
+          "rule": "choose",
+          "n": 85,
+          "row": 180,
+          "negative": 0,
+          "before": 26,
+          "votes_negative": 13,
+          "left": 13
+        },
+        {
+          "rule": "choose",
+          "n": 102,
+          "row": 216,
+          "negative": 0,
+          "before": 13,
+          "votes_negative": 6,
+          "left": 7
+        },
+        {
+          "rule": "choose",
+          "n": 63,
+          "row": 124,
+          "negative": 0,
+          "before": 7,
+          "votes_negative": 3,
+          "left": 4
+        },
+        {
+          "rule": "choose",
+          "n": 83,
+          "row": 172,
+          "negative": 0,
+          "before": 4,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "choose",
+          "n": 99,
+          "row": 204,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 1,
+          "left": 1
+        }
+      ],
+      "table": "",
+      "expression": "(x0|x1)",
+      "errors": 64,
+      "verified": false
+    },
+    "audit_frozen": {
+      "initial": 46,
+      "extra": 1,
+      "history": [
+        {
+          "rule": "score",
+          "n": 119,
+          "row": 255,
+          "negative": 0,
+          "before": 46,
+          "votes_negative": 46,
+          "left": 0,
+          "score": 16,
+          "ties": 1
+        }
+      ],
+      "table": "",
+      "expression": null,
+      "errors": null,
+      "verified": false
+    },
+    "audit_ascending": {
+      "initial": 46,
+      "extra": 17,
+      "history": [
+        {
+          "rule": "score",
+          "n": 119,
+          "row": 255,
+          "negative": 0,
+          "before": 46,
+          "votes_negative": 46,
+          "left": 0,
+          "score": 16,
+          "ties": 1,
+          "induced": "10",
+          "refit": 16
+        },
+        {
+          "rule": "ascending",
+          "n": 17,
+          "row": 39,
+          "negative": 0,
+          "before": 16,
+          "votes_negative": 12,
+          "left": 4
+        },
+        {
+          "rule": "ascending",
+          "n": 18,
+          "row": 43,
+          "negative": 0,
+          "before": 4,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 19,
+          "row": 46,
+          "negative": 1,
+          "before": 2,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 20,
+          "row": 51,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 0,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 21,
+          "row": 54,
+          "negative": 1,
+          "before": 2,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 22,
+          "row": 58,
+          "negative": 1,
+          "before": 2,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 23,
+          "row": 63,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 0,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 24,
+          "row": 35,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 0,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 25,
+          "row": 38,
+          "negative": 1,
+          "before": 2,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 26,
+          "row": 42,
+          "negative": 1,
+          "before": 2,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 27,
+          "row": 47,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 0,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 28,
+          "row": 50,
+          "negative": 1,
+          "before": 2,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 29,
+          "row": 55,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 0,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 30,
+          "row": 59,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 0,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 31,
+          "row": 62,
+          "negative": 1,
+          "before": 2,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "ascending",
+          "n": 33,
+          "row": 71,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 1,
+          "left": 1
+        }
+      ],
+      "table": "10",
+      "expression": "((x0|x1)&g((x0&x1)))",
+      "errors": 0,
+      "verified": true
+    },
+    "audit_balance": {
+      "initial": 46,
+      "extra": 5,
+      "history": [
+        {
+          "rule": "score",
+          "n": 119,
+          "row": 255,
+          "negative": 0,
+          "before": 46,
+          "votes_negative": 46,
+          "left": 0,
+          "score": 16,
+          "ties": 1,
+          "induced": "10",
+          "refit": 16
+        },
+        {
+          "rule": "choose",
+          "n": 23,
+          "row": 63,
+          "negative": 0,
+          "before": 16,
+          "votes_negative": 8,
+          "left": 8
+        },
+        {
+          "rule": "choose",
+          "n": 17,
+          "row": 39,
+          "negative": 0,
+          "before": 8,
+          "votes_negative": 4,
+          "left": 4
+        },
+        {
+          "rule": "choose",
+          "n": 18,
+          "row": 43,
+          "negative": 0,
+          "before": 4,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "choose",
+          "n": 33,
+          "row": 71,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 1,
+          "left": 1
+        }
+      ],
+      "table": "10",
+      "expression": "((x0|x1)&g((x0&x1)))",
+      "errors": 0,
+      "verified": true
+    }
+  },
+  "delays": [
+    {
+      "initial": 46,
+      "extra": 5,
+      "history": [
+        {
+          "rule": "score",
+          "n": 119,
+          "row": 255,
+          "negative": 0,
+          "before": 46,
+          "votes_negative": 46,
+          "left": 0,
+          "score": 16,
+          "ties": 1,
+          "induced": "10",
+          "refit": 16
+        },
+        {
+          "rule": "choose",
+          "n": 23,
+          "row": 63,
+          "negative": 0,
+          "before": 16,
+          "votes_negative": 8,
+          "left": 8
+        },
+        {
+          "rule": "choose",
+          "n": 17,
+          "row": 39,
+          "negative": 0,
+          "before": 8,
+          "votes_negative": 4,
+          "left": 4
+        },
+        {
+          "rule": "choose",
+          "n": 18,
+          "row": 43,
+          "negative": 0,
+          "before": 4,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "choose",
+          "n": 33,
+          "row": 71,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 1,
+          "left": 1
+        }
+      ],
+      "table": "10",
+      "expression": "((x0|x1)&g((x0&x1)))",
+      "errors": 0,
+      "verified": true
+    },
+    {
+      "initial": 46,
+      "extra": 6,
+      "history": [
+        {
+          "rule": "choose",
+          "n": 51,
+          "row": 108,
+          "negative": 0,
+          "before": 46,
+          "votes_negative": 20,
+          "left": 26
+        },
+        {
+          "rule": "score",
+          "n": 119,
+          "row": 255,
+          "negative": 0,
+          "before": 26,
+          "votes_negative": 26,
+          "left": 0,
+          "score": 16,
+          "ties": 1,
+          "induced": "10",
+          "refit": 16
+        },
+        {
+          "rule": "choose",
+          "n": 23,
+          "row": 63,
+          "negative": 0,
+          "before": 16,
+          "votes_negative": 8,
+          "left": 8
+        },
+        {
+          "rule": "choose",
+          "n": 17,
+          "row": 39,
+          "negative": 0,
+          "before": 8,
+          "votes_negative": 4,
+          "left": 4
+        },
+        {
+          "rule": "choose",
+          "n": 18,
+          "row": 43,
+          "negative": 0,
+          "before": 4,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "choose",
+          "n": 33,
+          "row": 71,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 1,
+          "left": 1
+        }
+      ],
+      "table": "10",
+      "expression": "((x0|x1)&g((x0&x1)))",
+      "errors": 0,
+      "verified": true
+    },
+    {
+      "initial": 46,
+      "extra": 7,
+      "history": [
+        {
+          "rule": "choose",
+          "n": 51,
+          "row": 108,
+          "negative": 0,
+          "before": 46,
+          "votes_negative": 20,
+          "left": 26
+        },
+        {
+          "rule": "choose",
+          "n": 85,
+          "row": 180,
+          "negative": 0,
+          "before": 26,
+          "votes_negative": 13,
+          "left": 13
+        },
+        {
+          "rule": "score",
+          "n": 119,
+          "row": 255,
+          "negative": 0,
+          "before": 13,
+          "votes_negative": 13,
+          "left": 0,
+          "score": 16,
+          "ties": 1,
+          "induced": "10",
+          "refit": 16
+        },
+        {
+          "rule": "choose",
+          "n": 23,
+          "row": 63,
+          "negative": 0,
+          "before": 16,
+          "votes_negative": 8,
+          "left": 8
+        },
+        {
+          "rule": "choose",
+          "n": 17,
+          "row": 39,
+          "negative": 0,
+          "before": 8,
+          "votes_negative": 4,
+          "left": 4
+        },
+        {
+          "rule": "choose",
+          "n": 18,
+          "row": 43,
+          "negative": 0,
+          "before": 4,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "choose",
+          "n": 33,
+          "row": 71,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 1,
+          "left": 1
+        }
+      ],
+      "table": "10",
+      "expression": "((x0|x1)&g((x0&x1)))",
+      "errors": 0,
+      "verified": true
+    },
+    {
+      "initial": 46,
+      "extra": 8,
+      "history": [
+        {
+          "rule": "choose",
+          "n": 51,
+          "row": 108,
+          "negative": 0,
+          "before": 46,
+          "votes_negative": 20,
+          "left": 26
+        },
+        {
+          "rule": "choose",
+          "n": 85,
+          "row": 180,
+          "negative": 0,
+          "before": 26,
+          "votes_negative": 13,
+          "left": 13
+        },
+        {
+          "rule": "choose",
+          "n": 102,
+          "row": 216,
+          "negative": 0,
+          "before": 13,
+          "votes_negative": 6,
+          "left": 7
+        },
+        {
+          "rule": "score",
+          "n": 119,
+          "row": 255,
+          "negative": 0,
+          "before": 7,
+          "votes_negative": 7,
+          "left": 0,
+          "score": 16,
+          "ties": 1,
+          "induced": "10",
+          "refit": 16
+        },
+        {
+          "rule": "choose",
+          "n": 23,
+          "row": 63,
+          "negative": 0,
+          "before": 16,
+          "votes_negative": 8,
+          "left": 8
+        },
+        {
+          "rule": "choose",
+          "n": 17,
+          "row": 39,
+          "negative": 0,
+          "before": 8,
+          "votes_negative": 4,
+          "left": 4
+        },
+        {
+          "rule": "choose",
+          "n": 18,
+          "row": 43,
+          "negative": 0,
+          "before": 4,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "choose",
+          "n": 33,
+          "row": 71,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 1,
+          "left": 1
+        }
+      ],
+      "table": "10",
+      "expression": "((x0|x1)&g((x0&x1)))",
+      "errors": 0,
+      "verified": true
+    },
+    {
+      "initial": 46,
+      "extra": 9,
+      "history": [
+        {
+          "rule": "choose",
+          "n": 51,
+          "row": 108,
+          "negative": 0,
+          "before": 46,
+          "votes_negative": 20,
+          "left": 26
+        },
+        {
+          "rule": "choose",
+          "n": 85,
+          "row": 180,
+          "negative": 0,
+          "before": 26,
+          "votes_negative": 13,
+          "left": 13
+        },
+        {
+          "rule": "choose",
+          "n": 102,
+          "row": 216,
+          "negative": 0,
+          "before": 13,
+          "votes_negative": 6,
+          "left": 7
+        },
+        {
+          "rule": "choose",
+          "n": 63,
+          "row": 124,
+          "negative": 0,
+          "before": 7,
+          "votes_negative": 3,
+          "left": 4
+        },
+        {
+          "rule": "score",
+          "n": 119,
+          "row": 255,
+          "negative": 0,
+          "before": 4,
+          "votes_negative": 4,
+          "left": 0,
+          "score": 16,
+          "ties": 1,
+          "induced": "10",
+          "refit": 16
+        },
+        {
+          "rule": "choose",
+          "n": 23,
+          "row": 63,
+          "negative": 0,
+          "before": 16,
+          "votes_negative": 8,
+          "left": 8
+        },
+        {
+          "rule": "choose",
+          "n": 17,
+          "row": 39,
+          "negative": 0,
+          "before": 8,
+          "votes_negative": 4,
+          "left": 4
+        },
+        {
+          "rule": "choose",
+          "n": 18,
+          "row": 43,
+          "negative": 0,
+          "before": 4,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "choose",
+          "n": 33,
+          "row": 71,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 1,
+          "left": 1
+        }
+      ],
+      "table": "10",
+      "expression": "((x0|x1)&g((x0&x1)))",
+      "errors": 0,
+      "verified": true
+    },
+    {
+      "initial": 46,
+      "extra": 10,
+      "history": [
+        {
+          "rule": "choose",
+          "n": 51,
+          "row": 108,
+          "negative": 0,
+          "before": 46,
+          "votes_negative": 20,
+          "left": 26
+        },
+        {
+          "rule": "choose",
+          "n": 85,
+          "row": 180,
+          "negative": 0,
+          "before": 26,
+          "votes_negative": 13,
+          "left": 13
+        },
+        {
+          "rule": "choose",
+          "n": 102,
+          "row": 216,
+          "negative": 0,
+          "before": 13,
+          "votes_negative": 6,
+          "left": 7
+        },
+        {
+          "rule": "choose",
+          "n": 63,
+          "row": 124,
+          "negative": 0,
+          "before": 7,
+          "votes_negative": 3,
+          "left": 4
+        },
+        {
+          "rule": "choose",
+          "n": 83,
+          "row": 172,
+          "negative": 0,
+          "before": 4,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "score",
+          "n": 119,
+          "row": 255,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 2,
+          "left": 0,
+          "score": 16,
+          "ties": 1,
+          "induced": "10",
+          "refit": 16
+        },
+        {
+          "rule": "choose",
+          "n": 23,
+          "row": 63,
+          "negative": 0,
+          "before": 16,
+          "votes_negative": 8,
+          "left": 8
+        },
+        {
+          "rule": "choose",
+          "n": 17,
+          "row": 39,
+          "negative": 0,
+          "before": 8,
+          "votes_negative": 4,
+          "left": 4
+        },
+        {
+          "rule": "choose",
+          "n": 18,
+          "row": 43,
+          "negative": 0,
+          "before": 4,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "choose",
+          "n": 33,
+          "row": 71,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 1,
+          "left": 1
+        }
+      ],
+      "table": "10",
+      "expression": "((x0|x1)&g((x0&x1)))",
+      "errors": 0,
+      "verified": true
+    },
+    {
+      "initial": 46,
+      "extra": 11,
+      "history": [
+        {
+          "rule": "choose",
+          "n": 51,
+          "row": 108,
+          "negative": 0,
+          "before": 46,
+          "votes_negative": 20,
+          "left": 26
+        },
+        {
+          "rule": "choose",
+          "n": 85,
+          "row": 180,
+          "negative": 0,
+          "before": 26,
+          "votes_negative": 13,
+          "left": 13
+        },
+        {
+          "rule": "choose",
+          "n": 102,
+          "row": 216,
+          "negative": 0,
+          "before": 13,
+          "votes_negative": 6,
+          "left": 7
+        },
+        {
+          "rule": "choose",
+          "n": 63,
+          "row": 124,
+          "negative": 0,
+          "before": 7,
+          "votes_negative": 3,
+          "left": 4
+        },
+        {
+          "rule": "choose",
+          "n": 83,
+          "row": 172,
+          "negative": 0,
+          "before": 4,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "choose",
+          "n": 99,
+          "row": 204,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 1,
+          "left": 1
+        },
+        {
+          "rule": "score",
+          "n": 119,
+          "row": 255,
+          "negative": 0,
+          "before": 1,
+          "votes_negative": 1,
+          "left": 0,
+          "score": 16,
+          "ties": 1,
+          "induced": "10",
+          "refit": 16
+        },
+        {
+          "rule": "choose",
+          "n": 23,
+          "row": 63,
+          "negative": 0,
+          "before": 16,
+          "votes_negative": 8,
+          "left": 8
+        },
+        {
+          "rule": "choose",
+          "n": 17,
+          "row": 39,
+          "negative": 0,
+          "before": 8,
+          "votes_negative": 4,
+          "left": 4
+        },
+        {
+          "rule": "choose",
+          "n": 18,
+          "row": 43,
+          "negative": 0,
+          "before": 4,
+          "votes_negative": 2,
+          "left": 2
+        },
+        {
+          "rule": "choose",
+          "n": 33,
+          "row": 71,
+          "negative": 0,
+          "before": 2,
+          "votes_negative": 1,
+          "left": 1
+        }
+      ],
+      "table": "10",
+      "expression": "((x0|x1)&g((x0&x1)))",
+      "errors": 0,
+      "verified": true
+    }
+  ],
+  "random": {
+    "trials": 500,
+    "verified": 490,
+    "median_extra_if_verified": 7.0,
+    "failed": 10
+  },
+  "mutated_255": {
+    "initial": 46,
+    "extra": 5,
+    "history": [
+      {
+        "rule": "score",
+        "n": 119,
+        "row": 255,
+        "negative": 0,
+        "before": 46,
+        "votes_negative": 46,
+        "left": 0,
+        "score": 16,
+        "ties": 1,
+        "induced": "10",
+        "refit": 16
+      },
+      {
+        "rule": "choose",
+        "n": 23,
+        "row": 63,
+        "negative": 0,
+        "before": 16,
+        "votes_negative": 8,
+        "left": 8
+      },
+      {
+        "rule": "choose",
+        "n": 17,
+        "row": 39,
+        "negative": 0,
+        "before": 8,
+        "votes_negative": 4,
+        "left": 4
+      },
+      {
+        "rule": "choose",
+        "n": 18,
+        "row": 43,
+        "negative": 0,
+        "before": 4,
+        "votes_negative": 2,
+        "left": 2
+      },
+      {
+        "rule": "choose",
+        "n": 33,
+        "row": 71,
+        "negative": 0,
+        "before": 2,
+        "votes_negative": 1,
+        "left": 1
+      }
+    ],
+    "table": "10",
+    "expression": "((x0|x1)&g((x0&x1)))",
+    "errors": 1,
+    "verified": false
+  },
+  "proof": {
+    "rule": [
+      1,
+      -1,
+      -1,
+      1
+    ],
+    "blocks": [
+      [
+        256,
+        1,
+        16
+      ],
+      [
+        16,
+        1,
+        4
+      ],
+      [
+        4,
+        1,
+        2
+      ],
+      [
+        4,
+        4,
+        2
+      ],
+      [
+        16,
+        16,
+        4
+      ],
+      [
+        4,
+        16,
+        2
+      ],
+      [
+        4,
+        64,
+        2
+      ]
+    ],
+    "factors": [
+      [
+        1,
+        -1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        4,
+        -1
+      ],
+      [
+        8,
+        -1
+      ],
+      [
+        16,
+        -1
+      ],
+      [
+        32,
+        -1
+      ],
+      [
+        64,
+        -1
+      ],
+      [
+        128,
+        -1
+      ]
+    ],
+    "exact": true,
+    "moments": [
+      [
+        0,
+        128,
+        128,
+        0
+      ],
+      [
+        1,
+        16320,
+        16320,
+        0
+      ],
+      [
+        2,
+        2779840,
+        2779840,
+        0
+      ],
+      [
+        3,
+        532684800,
+        532684800,
+        0
+      ],
+      [
+        4,
+        108880217152,
+        108880217152,
+        0
+      ],
+      [
+        5,
+        23182264934400,
+        23182264934400,
+        0
+      ],
+      [
+        6,
+        5076877135040320,
+        5076877135040320,
+        0
+      ],
+      [
+        7,
+        1134989202339225600,
+        1134989202339225600,
+        0
+      ],
+      [
+        8,
+        257766031827451266112,
+        257766021004133680192,
+        10823317585920
+      ]
+    ]
+  },
+  "enumeration": {
+    "counts": {
+      "0": 26333,
+      "1": 6172,
+      "2": 256,
+      "3": 6,
+      "4": 1
+    },
+    "maximum": 4,
+    "winners": 1,
+    "example": [
+      1,
+      -1,
+      -1,
+      1,
+      -1,
+      1,
+      1,
+      -1,
+      -1,
+      1,
+      1,
+      -1,
+      1,
+      -1,
+      -1,
+      1
+    ],
+    "max_product": 8,
+    "ordered_pairs_at_max": 1
+  }
+}

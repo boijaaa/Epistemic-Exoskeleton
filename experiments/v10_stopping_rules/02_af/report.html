@@ -1,0 +1,40 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>質問を止めるのはいつか ｜ Aion × Epistemic</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#152f39;font:16px/1.85 system-ui,"Yu Gothic",sans-serif}main{margin:32px auto 80px;width:min(92%,880px)}header{padding-top:12px;border-top:5px solid #133747}small{color:#176c68;font:bold 13px/1.5 system-ui;letter-spacing:.07em}h1,h2,h3{line-height:1.45}h1{font-size:clamp(28px,5vw,43px);margin:15px 0}h2{margin:7px 0 15px;font-size:clamp(21px,3vw,26px)}h3{font-size:18px}p{margin:.6em 0 1em}section{margin-top:30px;padding-top:21px;border-top:1px solid #b5c6c0}.pair{display:grid;gap:12px;grid-template-columns:1fr 1fr}.panel{border-radius:9px;padding:18px;background:#e3eee7}.bad{background:#f4e4dc;color:#8a371b}.num{font:600 34px/1.4 system-ui;display:block}table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{text-align:right;padding:8px;border-bottom:1px solid #cad5cf}td:first-child,th:first-child{text-align:left}th{color:#285f60}.wrap{overflow:auto}b{color:#155e5b}summary{font-weight:bold;cursor:pointer}details{padding:14px 0;border-bottom:1px solid #d8d9cf}a{color:#176c68}.hint{font-size:14px;color:#48616a}.path{background:white;border-left:4px solid #236168;padding:14px 18px;margin:10px 0}progress{width:100%;height:12px;accent-color:#22746a}footer{font-size:14px} @media(max-width:550px){.pair{grid-template-columns:1fr}.panel{padding:13px}}@media print{.panel,.wrap,details{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><small>AION–KAIROS × EPISTEMIC EXOSKELETON　 /　A–F</small>
+<h1>質問を止めるのはいつか</h1>
+<p>観測を疑い、演算を追加し、回答を保留する時点を、8手以内の決定木に学習させました。学習に使わなかった24種類の規則で、同じ判断履歴から最後に探索を続けるかどうかだけを変えました。</p>
+<div class="pair"><div class="panel bad">学習した時点で回答<span class="num">0 / 24</span>正解　平均4.50手<br>候補が2〜16個残っていました。</div><div class="panel">二分する質問を追加<span class="num">24 / 24</span>正解　平均7.21手<br>全件で候補が一つになりました。</div></div>
+<p class="hint">失敗の観察後に追加した比較です。固定手順の「先に監査、必要なら演算追加、その後二分」も24件すべてに正解し、平均6.54手でした。学習の優位性は示せません。</p></header>
+<section><small>01　 /　実験設計</small><h2>最初の31点からは条件を区別できない</h2>
+<p>全条件で同じ31点を公開し、残り225点は質問したときだけ観測できます。正解は全256点で隠れた最終規則と一致した場合です。問題は前回の符号多項式を基にした合成課題です。A〜Fの名前、誤報位置、変更時刻は決定木に伝えません。</p>
+<p>人が行動の種類と選択可能な条件を用意しました。訓練165件で各条件の合計重みをそろえ、正答 +1、誤答 −2、保留 0、1手につき −0.025 の合計を最大化しました。条件を当てる訓練はしていません。訓練時にはシミュレータで分岐を試し、最終規則に基づく報酬を計算します。評価中は方針を固定します。</p>
+<div class="wrap"><table><tr><th>基本比較</th><th>正答</th><th>誤答</th><th>保留</th><th>平均手数</th></tr>
+<tr><td>A　既存の演算で表現可能</td><td>10</td><td>0</td><td>0</td><td>4.70</td></tr><tr><td>B　否定が必要</td><td>1</td><td>0</td><td>0</td><td>3.00</td></tr><tr><td>C　誤報1点</td><td>30</td><td>0</td><td>0</td><td>4.70</td></tr><tr><td>D　誤報2点</td><td>100</td><td>0</td><td>0</td><td>4.91</td></tr><tr><td>E　途中で規則が変化</td><td>1</td><td>1</td><td>0</td><td>5.00</td></tr><tr><td>F　違いが出る全点が欠測</td><td>0</td><td>0</td><td>2</td><td>1.00</td></tr></table></div>
+<p><b>合計142正答、1誤答、2保留。</b> A・B・Fの13件は訓練時と同じ対照です。C・Dは誤報配置、Eは変更時刻だけが新しく、規則自体は訓練に登場しています。145件は独立した未知問題の標本ではありません。</p>
+<p>候補を分ける質問481回、全員一致点の質問145回、独立経路での再測定66回、演算追加2回、初期化0回。保留2回はどちらも木が実際に選択し、訓練時に存在しなかった枝への自動保留はありません。</p>
+</section>
+<section><small>02　 /　具体的な判断</small><h2>同じ119番をもう一度見る</h2>
+<p>119番は最初の46候補がすべて1と予測します。符号が負なら1、正なら0です。どの条件でも学習器はまずこの係数を調べました。番号自体は Epistemic の比較得点で決まります。</p>
+<div class="path"><b>最初が0、別経路でも0</b><br>否定を生成。16候補を残したまま最短式の XOR を回答しました。Bでは正解です。</div>
+<div class="path"><b>最初が0、別経路は1</b><br>最初の観測を置き換え、元の演算で46候補に戻り、Aionで意見が割れる場所に進みました。</div>
+<div class="path"><b>最初が1、51番と85番が両方0</b><br>4手目に119番を再測定。2手後に規則が変わった例では変化を捉えました。4手後に変わった例では一手早く、最終的に64点を誤りました。</div>
+<p>独立経路の再測定を禁止して再学習すると、いったん追加観測を捨て、6手目に元の経路で119番を再び調べました。Eの2件とも正解しました。訓練に5手後の変化を加えた場合も再測定が6手目に移動し、2件とも正解しました。時点の違いに敏感な結果です。</p></section>
+<section><small>03　 /　誤報の検査</small><h2>全問正解でも、誤報を見たとは限らない</h2>
+<p>Cの30件では一度も誤報を読みませんでした。Dでは70件が誤報を読まず、30件は1個だけ読み、2個とも読んだ例は0件でした。</p>
+<h3>最初の2点を固定した追試</h3>
+<p>119番と123番の誤報を必ず読ませ、残り6手を再学習しました。2点とも0になると、木は次に125番を選びました。125番が1なら追加観測を捨てて探索をやり直し、0なら否定を加えました。下表ではこの木を凍結し、両方の観測元が同じ誤報を返す範囲を増やしています。</p>
+<div class="wrap"><table><tr><th>両経路の誤報</th><th>正答</th><th>誤答</th><th>保留</th></tr>
+<tr><td>119・123</td><td>10</td><td>0</td><td>0</td></tr><tr><td>さらに125</td><td>0</td><td>10</td><td>0</td></tr><tr><td>さらに126</td><td>0</td><td>10</td><td>0</td></tr></table></div>
+<p>この訓練では誤報は最大2個。3個目を疑う必要のある例はありませんでした。誤報が2個ならどんな配置でも見破れる、という結論は出せません。</p></section>
+<section><small>04　 /　範囲を外した試験</small><h2>探索を延ばして直る失敗と、残る失敗</h2>
+<div class="wrap"><table><tr><th>追加課題</th><th>学習時の停止</th><th>二分を続行</th><th>最初に監査する固定手順</th></tr>
+<tr><td>初見の単調な式</td><td>0/18</td><td>18/18</td><td>18/18</td></tr><tr><td>初見の否定が必要な式</td><td>0/6</td><td>6/6</td><td>6/6</td></tr><tr><td>両経路に共通の誤報</td><td>0/10</td><td>0/10</td><td>0/10</td></tr><tr><td>5〜7手後に変化</td><td>0/3</td><td>0/3</td><td>0/3</td></tr><tr><td>逆方向に変化</td><td>1/7</td><td>1/7</td><td>0/7</td></tr><tr><th>合計正答</th><th>1/44</th><th>25/44</th><th>24/44</th></tr></table></div>
+<p>続行条件は、学習した木が回答するまでの全行動を保存し、残り手数で候補の意見が割れる点を質問します。上限は両条件とも8手です。初見24規則では計65手を追加しました。共有誤報では別経路を信用して真の規則を候補から外しており、残りの候補だけを比べても回復できませんでした。</p>
+<details open><summary>見分けられない二つの世界</summary><p>OR と XOR が違う64点をすべて欠測にすると両方で保留しました。同じ64点で両経路とも OR の値を返すようにすると、同じ木は両方で OR を回答し、片方を誤りました。この場合、全入力・全時刻・両経路の返答が同じです。最初の履歴が等しく、同じ行動には同じ返答があるので、帰納的にどの時点でも履歴は一致します。両方で確実に正解する識別法はありません。</p>
+<p>欠測なしの双子を訓練に含めると両方を保留しましたが、基本比較のAでも10件中1件を保留しました。保留には正しい回答を見送る費用もあります。</p></details></section>
+<section><small>05　 /　解釈と検算</small><h2>どこまで自律的だったか</h2><p>事前に用意した行動から、どれをいつ選ぶかは訓練から決まりました。二分、反例検査、再測定、演算生成の仕組み、終了時に選ぶ式の順序、8手の制限、報酬は設計者が指定しました。言語モデルや外部APIを使いません。数式の普遍的な証明能力や新たな行動の発明を評価する課題ではありません。</p>
+<footer>GitHub の Aion–Kairos v0.6 と Epistemic Exoskeleton v0.2・v0.3・v0.8 を使用。コード一式に各版の参照先、全履歴、方針木、式の独立検算を収録しました。4,768件の記録は複数方針による再評価を含みます。</footer></section>
+</main></body></html>

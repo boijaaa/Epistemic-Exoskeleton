@@ -1,0 +1,43 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>初案をあとから採点する規則は生まれるか</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#18303d;font:16px/1.85 system-ui,"Yu Gothic",sans-serif}main{width:min(91%,900px);margin:32px auto 70px;border-top:5px solid #173944;padding-top:12px}small{font:bold 12px/1.6 system-ui;letter-spacing:.08em;color:#176959}h1,h2{line-height:1.45;margin:10px 0}h1{font-size:clamp(27px,4.6vw,42px)}h2{font-size:clamp(20px,3vw,26px)}p{margin:10px 0 15px}section{border-top:1px solid #b5c7c1;margin-top:28px;padding-top:18px}b{color:#066653}.box{padding:16px 19px;background:#dfeee6;border-radius:8px}.wrap{overflow:auto}table{white-space:nowrap;border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px 10px;border-bottom:1px solid #d2dad2;text-align:right}td:first-child,th:first-child{text-align:left}th{color:#215e58}tr.hit{background:#dfeee6}.hint{font-size:14px;color:#46616a}.panels{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{padding:15px 18px;background:white;border-radius:10px}.panel strong{display:block;font-size:26px;line-height:1.5;font-variant-numeric:tabular-nums}.warn{color:#9d4027}details{padding:12px 0}summary{cursor:pointer;font-weight:bold}.bar{height:11px;background:#e6e9e5;border-radius:4px;margin:7px 0}.bar div{height:100%;background:#1b7866;border-radius:4px}.bar div.old{background:#b45332} @media(max-width:580px){.panels{grid-template-columns:1fr}} @media print{.wrap,.panels,details{break-inside:avoid}}
+</style>
+<main><small>AION–KAIROS　×　EPISTEMIC EXOSKELETON　 /　SHANTI から着想した転用試験</small>
+<h1>初案をあとから採点する規則は生まれるか</h1>
+<p>前回の再採点処理を外し、記録を読む位置、比較する値、学習結果を書き込む場所を組み合わせました。追加更新なしを含む649候補から、観測との一致と質問費用で選抜しました。</p>
+<div class="box"><b>元の費用では初案の再採点は選ばれませんでした。</b> 質問1回の費用を0.025から0.05に変えて同じ候補を採点し直すと、後から届いた観測で最初の案を採点する式が単独首位になりました。別の12系列でも同じ式が選ばれました。</div>
+<section><small>01　 /　主試験</small><h2>行動や学習方法の自由度を増やした結果</h2>
+<p>既知の11規則と、ほかの93規則も混ざる期間を交互に与えました。環境の切り替え時刻は非公開です。採点に使うのは、各問題の回答後に届く8点の予測結果です。下の正解率は別に全256点で答えを確認した値です。</p>
+<div class="wrap"><table><tr><th>条件</th><th>全期間の正解率</th><th>混合期の正解率</th><th>復帰後の再質問率</th></tr>
+<tr><td>A　標準の学習</td><td>67.95%</td><td>20.09%</td><td>65.87%</td></tr>
+<tr><td>B　記録を保存</td><td>67.95%</td><td>20.09%</td><td>65.87%</td></tr>
+<tr><td>C　全履歴の同じ判断を平均</td><td>64.68%</td><td>11.92%</td><td>30.17%</td></tr>
+<tr><td>D　更新方法と係数を選択</td><td>70.72%</td><td>26.99%</td><td>85.96%</td></tr>
+<tr class="hit"><td>E　更新式を合成</td><td>72.94%</td><td>32.53%</td><td>99.61%</td></tr>
+<tr><td>F　合成した式を破棄可能</td><td>72.94%</td><td>32.53%</td><td>99.61%</td></tr>
+<tr><td>比較　毎回最後まで質問</td><td>74.70%</td><td>36.92%</td><td>100%</td></tr></table></div>
+<p>Eは初案と途中の案が一致したとき、追加質問の価値を1に、不一致なら0に近づけました。これが首位の2候補のうち、列挙順で先の式です。別系列では9位でした。Fでは維持を含む55方針を比較し、破棄による改善はなく、同点時に維持が選ばれました。</p>
+<p class="hint">32系列、計20,557件の集計。乱数で順番と照合点を変えて同じ規則群を繰り返しています。Rの66規則は前回の候補絞り込みの時点で正解が消えており、質問を続けるだけでは回復できません。</p></section>
+<section><small>02　 /　質問費用を変えた追試</small><h2>いつ初案を見直す式が選ばれたか</h2>
+<div class="wrap"><table><tr><th>1問の費用</th><th>選ばれた比較</th><th>更新先</th></tr>
+<tr><td>0、0.025</td><td>途中の案と初案</td><td>追加質問の価値</td></tr>
+<tr class="hit"><td>0.05、0.075</td><td>初案と後の観測</td><td>最初に止める価値</td></tr>
+<tr><td>0.10、0.15</td><td>初案と最終案</td><td>最初に止める価値</td></tr>
+<tr><td>0.20、0.30、0.40</td><td>初案で停止する24候補が同点</td><td>追加質問なし</td></tr></table></div>
+<p>初回12系列では、費用が約0.03769を超えて0.09537未満のとき、規則255が単独首位でした。訓練済みの候補の得点を費用ごとに計算し直した結果です。この範囲がほかの課題でも成立する保証はありません。</p>
+<div class="box"><b>規則255が行う操作</b><br>回答後の8点で初案を照合します。すべて一致すれば +1、一つでも異なれば −2。最初に回答を確定する価値を、元の値の60%とこの得点の40%の和で上書きします。</div>
+<p>最終回答を同じ誤答に固定し、初案だけが当たる場合と外れる場合を比べました。停止価値の初期値を0にすると、初案が当たれば +0.4、外れれば −0.8 になりました。最終回答の点数だけでは区別できない二つの履歴を区別しています。</p></section>
+<section><small>03　 /　過去への書き込みだけを外す</small><h2>再確認を減らすと、正答を逃すこともある</h2>
+<div class="wrap"><table><tr><th>対象</th><th>過去への更新</th><th>復帰後の再質問率</th><th>難しい期間の正解率</th><th>追加質問 / 件</th></tr>
+<tr><td>元の論理課題</td><td>なし</td><td>95.81%</td><td>29.67%</td><td>1.83</td></tr>
+<tr class="hit"><td>元の論理課題</td><td>あり</td><td>6.64%</td><td>20.48%</td><td>0.67</td></tr>
+<tr><td>未見24規則</td><td>なし</td><td>100%</td><td>92.00%</td><td>1.96</td></tr>
+<tr class="hit"><td>未見24規則</td><td>あり</td><td>8.86%</td><td>64.50%</td><td>0.78</td></tr>
+<tr><td>数列の外挿</td><td>なし</td><td>100%</td><td>98.44%</td><td>3.19</td></tr>
+<tr class="hit"><td>数列の外挿</td><td>あり</td><td>2.30%</td><td>98.05%</td><td>1.60</td></tr></table></div>
+<p>初案で即答したときにも同じ追加更新が入るため、対照では実際に追加質問をした場合の書き戻しだけを遮断しました。未見の論理規則では、質問を節約する代わりに正解を逃しました。元の論理課題、未見の論理課題、数列の外挿の順に、1件当たりの費用込み得点は0.485→0.499、0.869→0.830、0.822→0.897でした。</p></section>
+<section><small>04　 /　規則だけを別課題に渡す</small><h2>数列の続きは、何項見れば予測できるか</h2><p>元の得点と記録を消し、更新方法だけを渡しました。一次式の期間と、二次以上の項を含む期間を交互に与えます。最初の2項は公開し、最大4項を追加で見られます。</p>
+<div class="panels"><div class="panel">過去への更新なし<strong class="warn">3.19問　99.38%</strong><div class="bar"><div class="old" style="width:79.69%"></div></div>1件の平均追加質問数と全期間の正解率</div><div class="panel">過去への更新あり<strong>1.60問　99.23%</strong><div class="bar"><div style="width:40.09%"></div></div>追加質問は約49.7%減少</div></div>
+<p>規則255を使ったときの再質問率は、期間ごとに <b>0% → 99.22% → 2.27% → 99.22% → 2.33%</b> でした。難しい期間から始める追試でも、簡単な期間の再質問率は2.32%でした。数列の設計上、照合は論理課題より容易です。</p>
+<details open><summary>今回「自発的」と呼べる範囲</summary><p>比較対象・更新先・係数の組み合わせを、訓練の成績から選びました。人が読み出し、比較、書き込みの仕組み、報酬、候補の範囲を指定しました。過去を採点せよという命令は入れていませんが、初案と後の観測を比較できるように設計しています。自由なプログラムの発明や、環境に応じて費用を自分で変える能力は確認していません。</p></details>
+<p class="hint">前回の Aion–Kairos と Epistemic Exoskeleton の探索経路を再使用。Shanti の Yada-Relay から、元の環境を切り離した転用試験の着想を得ました。生成の全候補、選抜結果、削除対照と独立検算は同梱のコードで再現できます。</p></section></main></html>

@@ -139,6 +139,14 @@ AND の観測ラベルを1個だけ誤らせると、127/200回で不要な否�
 
 7規則の式は、数列の百科事典 OEIS に「Empirical」(経験則)とだけ書かれていたもので、2026年12月29日の時点で、調べた範囲では証明が見当たらなかった。規則3と規則22を合わせた15項目の式を証明し、[Lean](experiments/v09_walk_this_way/oeis_empirical_15.lean) で検査した。周期的な模様を帰納法で証明する方法は以前からあり、新しい理論ではない。
 
+## v0.10　答えを出す前に、もう一問聞くか
+
+[4実験の概要・コード・再現用ZIP](experiments/v10_stopping_rules/) では、符号多項式の因数分解を出発点に、候補の選び方、回答を確定する時点、学習方法の変更を調べた。
+
+初めて見る24規則で、学習した方針は **0問正解**。回答を決めるまでの履歴を保ち、残りの手数で候補が割れる質問を続けると **24問すべてに正解** した。二つの観測元が同じ誤報を返す10件は、続けても全問誤答だった。
+
+[更新式の合成](experiments/v10_stopping_rules/04_relearn/) では、質問費用を0.025から0.05に変えた追試で、後から届いた観測で初案を採点する式が649候補の単独首位になった。数列の外挿では、過去への書き込みを有効にすると平均追加質問数が3.19問から1.60問に減った。一方、未見24規則を出す期間の正解率は92.0%から64.5%に下がった。
+
 ## 再現と検算
 
 ### v0.1〜v0.3
@@ -201,4 +209,12 @@ python experiments/v08_impostor_line/check.py
 ```sh
 python experiments/v09_walk_this_way/search_rows.py --check
 lean experiments/v09_walk_this_way/oeis_empirical_15.lean
+```
+
+### v0.10
+
+Python 3.12 の標準ライブラリで、4実験の配布物と保存結果、実験間で受け渡すデータをまとめて検算できる。全試行の再実行は[各実験の手順](experiments/v10_stopping_rules/#run)を参照。
+
+```sh
+python -B experiments/v10_stopping_rules/verify_series.py
 ```
