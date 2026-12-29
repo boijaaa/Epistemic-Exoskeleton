@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Epistemic Exoskeleton v0.5　例題のどこから解き方が分かるか</title>
+<style>
+:root{--ink:#142d32;--teal:#006b60;--muted:#465f66;--line:#d2dedc;--paper:#f6f6f0;--dark:#14383e;--accent:#ccf186}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.85 system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header{background:var(--dark);border-top:6px solid var(--accent);color:white}header>div,main,footer{max-width:870px;margin:0 auto;padding:0 26px}header>div{padding-block:34px 36px}header p{max-width:680px;margin-bottom:0;color:#e0edeb}small,.tag{font-size:.78rem;font-weight:730;letter-spacing:.07em}.tag,a,strong{color:var(--teal)}header small{color:var(--accent)}h1{font-size:clamp(1.8rem,5vw,2.8rem);margin:13px 0 16px;line-height:1.36;letter-spacing:-.04em}h2{font-size:clamp(1.32rem,3vw,1.75rem);line-height:1.45;margin:6px 0 16px;letter-spacing:-.03em}h3{font-size:1.04rem;line-height:1.55;margin:16px 0 6px}p{margin:8px 0 14px}section{padding:29px 0;border-bottom:1px solid var(--line)}.sub,footer,details{font-size:.9rem;color:var(--muted)}.intro{margin:19px 0 0}
+.panel{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff;margin:18px 0}.panel h3:first-child{margin-top:0}table{width:100%;border-collapse:collapse;margin:12px 0 16px;line-height:1.6;font-size:.95rem}td,th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right}th{font-size:.87em;color:var(--muted)}td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}.call{padding:13px 17px;border-left:4px solid var(--teal);background:#e4efe8;margin-top:17px}summary{cursor:pointer;color:var(--teal);font-weight:660;padding:7px 0}code{font:1em ui-monospace,Consolas,monospace;letter-spacing:.03em}.pick{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:15px 0}button{color:var(--ink);background:#f0f4f0;font:600 1rem system-ui;border:1px solid #b7c9c6;border-radius:9px;min-height:46px;cursor:pointer}button[aria-pressed=true]{color:#fff;background:var(--teal);border-color:var(--teal)}button:focus-visible,summary:focus-visible{outline:3px solid #dd8e49;outline-offset:3px}.panel .output{background:var(--dark);border-radius:12px;color:#e9f0ea;padding:17px 19px;line-height:1.5}.output strong{color:var(--accent);font-size:1.5rem}.output code{color:white;letter-spacing:.09em}#tiles{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:10px 0}#tiles i{height:11px;background:#45676c;border-radius:2px}#tiles i.on{background:var(--accent)}.bar{display:grid;grid-template-columns:1.3fr 1.9fr 4.2em;gap:12px;align-items:center;font-size:.97rem;margin-block:12px}.bar span{height:12px;background:#e3eae8;border-radius:5px}.bar b{display:block;height:12px;background:#528781;border-radius:5px}.bar em{text-align:right;font-weight:bold;font-style:normal}.bar:last-child b{background:var(--teal)}.bar:last-child em{color:var(--teal)}
+footer{padding-block:26px 44px}footer p{margin:5px 0}a{text-underline-offset:3px}
+@media(max-width:540px){body{font-size:15px}main,footer,header>div{padding-inline:16px}.panel{padding:14px}.pick{grid-template-columns:repeat(3,1fr)}.bar{grid-template-columns:1.4fr 1fr 3.7em;font-size:.88rem;gap:5px}td,th{padding:8px 3px;font-size:.85rem}.panel .output{padding:13px}td:first-child{max-width:10em}.sub,details{font-size:.87rem}h1{font-size:1.75rem}}
+@media print{header,body{background:#fff;color:black}header p,header small{color:var(--ink)}.panel,table{break-inside:avoid}h2,h3{break-after:avoid}.pick{display:none}}
+</style></head>
+<body><header><div><small>Epistemic Exoskeleton　v0.5　／　統合実験</small><h1>同じ3問でも、どの答えを<br>見たかで結果が変わる</h1>
+<p>基礎計算機工学の論理回路と2進演算を題材に、v0.3の失敗検出とv0.4の更新式を接続しました。途中式は与えず、最終答案だけから次の問題を解きます。</p></div></header>
+<main><p class="sub intro">元の試験問題や配点を復元する実験ではありません。論理回路では、残った候補が答えの全行で一致する割合を「確定率」と呼びます。加減算では、候補を1つ選んで実際に出した答えの正答率を測ります。</p>
+<section><div class="tag">01　失敗の使い方</div><h2>途中で見つけた操作を残すと、何が変わるか</h2>
+<p>v0.3で、ANDとORをどれだけ組み合わせても正解を出せない観測例を探します。v0.4で以前に選ばれた更新式を使い、観測例の予測を外すたびに、入力1つの演算を作り直します。</p>
+<p>例として、ある入力が <code>0 → 1</code> と変わったとき、必要な出力が <code>1 → 0</code> に変わる2行があります。このような失敗から生じた候補を、ほかの失敗も解消できるかどうかで検査しました。</p>
+<table><thead><tr><th>同じ更新式の使い方</th><th>否定の獲得</th><th>新問の確定率</th></tr></thead><tbody>
+<tr><td>最後の状態だけを採用</td><td>479 / 2,100</td><td>11.9%</td></tr>
+<tr><td>途中でも全失敗に照らして候補を保存</td><td><strong>2,100 / 2,100</strong></td><td><strong>51.4%</strong></td></tr>
+<tr><td>失敗ごとに初期化して検査</td><td>2,100 / 2,100</td><td>51.4%</td></tr>
+<tr><td>参考　v0.3の穴埋め方式</td><td>2,100 / 2,100</td><td>51.4%</td></tr>
+</tbody></table>
+<p>更新途中に有効な候補が現れても、その後の更新で消える場合がありました。問題の順を6通り、入力行を正順・逆順にしても、途中で検査する方法は全12条件で成功しました。最後だけを見ると479〜780セットでした。</p>
+<details><summary>初期設定と対照実験</summary><p>主条件はv0.4の進化探索で元の学習成績が最良だったseed 22です。24本の進化探索由来の式のうち、失敗ごとの初期化で全セットの否定を得たのは2本でした。無作為探索由来は1本、未学習と成績の対応を崩した探索は各0本です。系統探索で得た別の式は失敗ペアを1周すると0件、2周すると全件でした。</p><p>生成器には1入力演算を試す仕組み、重み、予測誤り、候補の照合、配線の探索を与えました。否定があるとANDとORの組み合わせで、2入力の全16関数まで作れます。v0.3と同じ点数になったことから、今回の合流による精度向上は確認できません。</p></details>
+</section>
+<section><div class="tag">02　論理回路の模擬課題</div><h2>3問目を選べる場合の違い</h2>
+<p>例題3問に計4種類の記号が登場します。各例題は、ゲートを2個つないだ回路と、その最終出力8行です。本番の24問は、同じ4記号から異なる3個を選んで別の形に配線し、各問16行の出力を求めます。</p>
+<div class="panel"><h3>例題3問だけを使ったときの確定率</h3>
+<div class="bar">3問を均等に抽出<span><b style="width:51.38%"></b></span><em>51.4%</em></div>
+<div class="bar">配線の役割で選ぶ<span><b style="width:70.38%"></b></span><em>70.4%</em></div>
+<div class="bar">予測が分かれる問題を選ぶ<span><b style="width:97.51%"></b></span><em>97.5%</em></div></div>
+<p>最初の2問と使える4記号をそろえ、まだ3問目の答えを見ていない段階で選択します。配線だけを見る条件では、前段と後段の両方に現れる記号を増やしました。最後の条件では、候補同士が異なる答えを出しやすい問題を選びました。</p>
+<div class="panel"><h3>実例　3問目を入れ替える</h3>
+<p class="sub">初めの2問は P → T と Q → P。矢印はゲートを通る順番です。4記号の意味は32通り残ります。3問目に次のどれかを選んでください。</p>
+<div class="pick" id="buttons" aria-label="3問目の選択" role="group"><button data-q="PR" aria-pressed="false">P → R</button><button data-q="QR" aria-pressed="false">Q → R</button><button data-q="RP" aria-pressed="true">R → P</button><button data-q="RQ" aria-pressed="false">R → Q</button><button data-q="RT" aria-pressed="false">R → T</button><button data-q="TR" aria-pressed="false">T → R</button></div>
+<div class="output" aria-live="polite"><div id="evidence">R → P　出力 10101001</div><div id="tiles" aria-hidden="true"></div><strong id="nfixed">0 / 24 問が確定</strong><div id="survive">2通りの解釈が残ります。</div></div>
+<p class="sub">この例では R → Q を選ぶと、候補32通りがすべて異なる出力列を予測するため、答えを1列見れば解釈を特定できます。R → P では2通りが残ります。</p></div>
+<p class="call"><strong>例題が3問とも固定されていると、確定率は51.38%です。</strong> 97.5%は、複数の例題からどれを観測するか選択できる場合の値です。固定の3問を読む順序だけでは、答えのあいまいさは消えません。</p>
+<details><summary>前回の95.1%との差</summary><p>前回は演算6種類をあらかじめ教え、各記号に重複なく割り当てました。今回、生成した16種類から自由に選ぶと51.4%。「入力2つを交換しても答えが変わらない」という制約を人が追加した場合は93.6%です。事前知識の影響を分けるために設けた別条件です。</p></details>
+</section>
+<section><div class="tag">03　追加質問を許す追試</div><h2>残る2つの解釈を、1ビットで分ける</h2>
+<p>固定の3問に戻し、まだ見ていない2段回路の特定の入力について、最終出力が0か1かだけ教えてもらえるとします。新問24問の答えは使いません。</p>
+<table><thead><tr><th>追加の観測</th><th>新問の確定率</th><th>24問すべて確定</th></tr></thead><tbody>
+<tr><td>なし</td><td>51.38%</td><td>1,056 / 2,100</td></tr>
+<tr><td>ランダムに1ビット</td><td>71.02%</td><td>70.65%（期待値）</td></tr>
+<tr><td>選んで最大1ビット</td><td><strong>99.48%</strong></td><td>2,088 / 2,100</td></tr>
+<tr><td>選んで最大2ビット</td><td>100%</td><td>2,100 / 2,100</td></tr>
+</tbody></table>
+<p>1,032セットには候補が2個、12セットには4個残っていました。質問には候補をできるだけ均等に分ける行を選びました。表の1ビットは、回路の種類と入力を指定したうえで受け取る回答の長さです。</p>
+</section>
+<section><div class="tag">04　8ビットの加減算と2の補数</div><h2>例題4問を一度ずつ見て、8割に届くか</h2>
+<p>各課題で256セットを作りました。内部状態は1ビットと仮定し、右端または左端から読む仮説のうち、観測と矛盾しないものを1つ選びます。繰り上がりや借りの正解は与えません。</p>
+<table><thead><tr><th>課題</th><th>最初の一手</th><th>全8桁</th><th>局所表の記憶<br>全8桁</th></tr></thead><tbody>
+<tr><td>加算</td><td>97.9%</td><td><strong>84.1%</strong></td><td>87.5%</td></tr>
+<tr><td>減算</td><td>99.6%</td><td><strong>84.4%</strong></td><td>87.1%</td></tr>
+<tr><td>2の補数</td><td>100%</td><td><strong>99.2%</strong></td><td>99.2%</td></tr>
+</tbody></table>
+<p>全8桁の正答率が8割以上のセットは加算185、減算181、2の補数252でした。合流版ではv0.3が否定を作った時点で、局所入力の組み合わせを1つずつ区別する特徴に切り替え、v0.4の系統探索で得た式で重みを更新しました。</p>
+<p class="call"><strong>高得点だけでは、どの仕組みで解いたかを区別できません。</strong> 同じ走査方向と状態遷移を選び、各桁の入力・内部状態と出力の対応だけを記憶する条件も高得点でした。初見の問題を解けたことと、規則を説明できることの関係は別に検証する必要があります。</p>
+</section>
+<footer><b>適用範囲</b><p>基礎計算機工学と論理回路を題材にした合成課題です。実際の試験成績や個人の理解度は測定していません。例題の選択、追加質問、途中候補の保存は実験者が設計しました。</p>
+</footer></main>
+<script>
+const rows={"PR": {"answer": "11101011", "n": 2, "final": 0}, "QR": {"answer": "11101010", "n": 2, "final": 0}, "RP": {"answer": "10101001", "n": 2, "final": 0}, "RQ": {"answer": "11111101", "n": 1, "final": 24}, "RT": {"answer": "01010110", "n": 2, "final": 0}, "TR": {"answer": "10111110", "n": 2, "final": 0}};
+const byId=k=>document.getElementById(k);
+const choices=Array.from(byId('buttons').querySelectorAll('button'));
+function selectQuestion(q){
+ const d=rows[q];
+ choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.q===q)));
+ byId('evidence').textContent=q[0]+' → '+q[1]+'　出力 '+d.answer;
+ byId('tiles').innerHTML=Array.from({length:24},(_,i)=>i<d.final?'<i class="on"></i>':'<i></i>').join('');
+ byId('nfixed').textContent=d.final+' / 24 問が確定';
+ byId('survive').textContent=d.n===1?'記号の意味が1通りに決まります。':d.n+'通りの解釈が残ります。';
+}
+choices.forEach(b=>b.addEventListener('click',()=>selectQuestion(b.dataset.q)));
+selectQuestion('RP');
+</script></body></html>

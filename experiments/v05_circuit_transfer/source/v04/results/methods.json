@@ -1,0 +1,194 @@
+[
+  {
+    "evolve": "-*+*pwx*+xp++wee1",
+    "initial_best": "-*1++x1x*-*pp-ewe",
+    "permuted": "1",
+    "random_search": "-e*+*ex+x1**xx-ep",
+    "seed": 0,
+    "untrained": "**w1*1w"
+  },
+  {
+    "evolve": "+-e1+-x1++p-xe+we",
+    "initial_best": "-+11*ew",
+    "permuted": "x",
+    "random_search": "-*+*wep*+xw+1ee",
+    "seed": 1,
+    "untrained": "w"
+  },
+  {
+    "evolve": "-*+++w1+*wx1+p1e--xwp",
+    "initial_best": "-x*we",
+    "permuted": "*+1x-1*+w1*xw",
+    "random_search": "-+ew-xp",
+    "seed": 2,
+    "untrained": "1"
+  },
+  {
+    "evolve": "+-+-*pxxp*we*+-pxpe",
+    "initial_best": "+-px*1e",
+    "permuted": "e",
+    "random_search": "+-+*w1*ep-*11+epe",
+    "seed": 3,
+    "untrained": "x"
+  },
+  {
+    "evolve": "++*pw-+p-exe+p-ex",
+    "initial_best": "-e-1-1-+1we",
+    "permuted": "-p-w1",
+    "random_search": "-*w+*wx*pw-+epw",
+    "seed": 4,
+    "untrained": "e"
+  },
+  {
+    "evolve": "+--exw++pp++ew+w*wx",
+    "initial_best": "-x+e-*ee+x1",
+    "permuted": "e",
+    "random_search": "+w+-+pw-xe-1+1w",
+    "seed": 5,
+    "untrained": "+ep"
+  },
+  {
+    "evolve": "+-**xpw-*e+xxpe",
+    "initial_best": "--x-ep-1x",
+    "permuted": "--p-ex+e*xx",
+    "random_search": "++*11-ex+w-p1",
+    "seed": 6,
+    "untrained": "1"
+  },
+  {
+    "evolve": "+**p+1w-+pwe--*e1xx",
+    "initial_best": "-+xpe",
+    "permuted": "e",
+    "random_search": "++wp-ex",
+    "seed": 7,
+    "untrained": "+--ex+1x*wp"
+  },
+  {
+    "evolve": "+++-pxp*e+p-+-pxpwp",
+    "initial_best": "+-+xx*1e+-x1-ex",
+    "permuted": "1",
+    "random_search": "-e-*x1+wp",
+    "seed": 8,
+    "untrained": "--1w*xp"
+  },
+  {
+    "evolve": "*+e**pww--1-xw-x**pww",
+    "initial_best": "1",
+    "permuted": "*wp",
+    "random_search": "++p-exw",
+    "seed": 9,
+    "untrained": "w"
+  },
+  {
+    "evolve": "-*-*xpx-e*-eww*w--x1w",
+    "initial_best": "1",
+    "permuted": "1",
+    "random_search": "++w+*xe*p1+x-*wx1",
+    "seed": 10,
+    "untrained": "+-xe1"
+  },
+  {
+    "evolve": "+-ex-*+1wp-xp",
+    "initial_best": "-ew",
+    "permuted": "1",
+    "random_search": "+-p-*11e+**xw+1pe",
+    "seed": 11,
+    "untrained": "-*pp*ep"
+  },
+  {
+    "evolve": "+*-x1e-+p*-+w1x+e+eee",
+    "initial_best": "+**-ep-1p1+-*pe+w11",
+    "permuted": "x",
+    "random_search": "*++x*1wx-*+expe",
+    "seed": 12,
+    "untrained": "*1p"
+  },
+  {
+    "evolve": "+*-px-1w+w+ee",
+    "initial_best": "*-ew+p1",
+    "permuted": "1",
+    "random_search": "++p-exw",
+    "seed": 13,
+    "untrained": "***pe-pp1"
+  },
+  {
+    "evolve": "+w-*ep*+p+xw*-1we",
+    "initial_best": "+w*-xe+px",
+    "permuted": "--+-xxpep",
+    "random_search": "+e+p-wx",
+    "seed": 14,
+    "untrained": "p"
+  },
+  {
+    "evolve": "--x*-xp+11*e-p**w1+wx",
+    "initial_best": "--1*wp*ex",
+    "permuted": "x",
+    "random_search": "-+p++ee*1w1",
+    "seed": 15,
+    "untrained": "*-px-ww"
+  },
+  {
+    "evolve": "-+*+1wep*+eex",
+    "initial_best": "*+*p1-ex++xe1",
+    "permuted": "e",
+    "random_search": "-+wp-xe",
+    "seed": 16,
+    "untrained": "*p*++1we--xx-e1"
+  },
+  {
+    "evolve": "+++pw-ex+*-px+ew+pp",
+    "initial_best": "1",
+    "permuted": "*pw",
+    "random_search": "-+pe-xw",
+    "seed": 17,
+    "untrained": "1"
+  },
+  {
+    "evolve": "-*x+ep--+xx-w1++1p+ep",
+    "initial_best": "-*1e*1w",
+    "permuted": "p",
+    "random_search": "-+e+wpx",
+    "seed": 18,
+    "untrained": "+p+1e"
+  },
+  {
+    "evolve": "+-+++pewe*x-1wp",
+    "initial_best": "-+-1e+1x+p*ew",
+    "permuted": "**xp1",
+    "random_search": "-+pw-xe",
+    "seed": 19,
+    "untrained": "-+-1e+1x+p*ew"
+  },
+  {
+    "evolve": "*--e+*p*wpx+xx-ew",
+    "initial_best": "+--ew+1x-*pe*ex",
+    "permuted": "+11",
+    "random_search": "+++ex-px-+wp+xp",
+    "seed": 20,
+    "untrained": "x"
+  },
+  {
+    "evolve": "+-*-wew**wxe-we",
+    "initial_best": "+-*-we+pw+*ew1*pe",
+    "permuted": "*11",
+    "random_search": "+++w*xp-e-xpp",
+    "seed": 21,
+    "untrained": "-w1"
+  },
+  {
+    "evolve": "-w*e*+-p1+-p*pxp+x-x1",
+    "initial_best": "+-w*+-px*ex-*we+wxe",
+    "permuted": "++pp1",
+    "random_search": "*-*wp*ee++ww*ee",
+    "seed": 22,
+    "untrained": "---x*11-+pw*ppx"
+  },
+  {
+    "evolve": "-+ep*-1-*wpe*ex",
+    "initial_best": "++-x+1p+*xxw*+-ppwp",
+    "permuted": "-+xx+px",
+    "random_search": "*-+wp-xe1",
+    "seed": 23,
+    "untrained": "--x1+1p"
+  }
+]

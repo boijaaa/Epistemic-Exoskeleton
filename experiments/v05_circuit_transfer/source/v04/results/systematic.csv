@@ -1,0 +1,7 @@
+arithmetic_ops,new_unsaturated,new_programs,cumulative,prefix,program,loss
+0,5,5,5,1,1,1006
+1,43,43,48,-ew,(e-w),982
+2,305,305,353,*x-ew,(x*(e-w)),943
+3,2519,2519,2872,+p-e-xw,(p+(e-(x-w))),863
+4,22634,22629,25501,-p*e-x*ww,(p-(e*(x-(w*w)))),840
+5,205535,205267,230768,-w*e*x+p-pe,(w-(e*(x*(p+(p-e))))),501

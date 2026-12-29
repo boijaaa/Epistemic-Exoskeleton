@@ -1,0 +1,130 @@
+{
+  "methods": {
+    "gp22": "-w*e*+-p1+-p*pxp+x-x1",
+    "systematic": "-w*e*x+p-pe"
+  },
+  "examples": [
+    {
+      "examples": "PQ PT RP",
+      "models": [
+        {
+          "P": "0110",
+          "Q": "0111",
+          "R": "1110",
+          "T": "1001"
+        },
+        {
+          "P": "1001",
+          "Q": "1101",
+          "R": "0001",
+          "T": "0110"
+        }
+      ],
+      "request": [
+        {
+          "examples": "PQ PT RP",
+          "budget": 0,
+          "n": 2,
+          "first": 0,
+          "final": 0,
+          "next_pair": "PR",
+          "row": 0,
+          "observed": 1
+        },
+        {
+          "examples": "PQ PT RP",
+          "budget": 1,
+          "n": 1,
+          "first": 24,
+          "final": 24,
+          "next_pair": "",
+          "row": "",
+          "observed": ""
+        },
+        {
+          "examples": "PQ PT RP",
+          "budget": 2,
+          "n": 1,
+          "first": 24,
+          "final": 24,
+          "next_pair": "",
+          "row": "",
+          "observed": ""
+        }
+      ]
+    },
+    {
+      "examples": "PT QP RP",
+      "models": [
+        {
+          "P": "0110",
+          "Q": "0111",
+          "R": "1110",
+          "T": "1001"
+        },
+        {
+          "P": "1001",
+          "Q": "1000",
+          "R": "0001",
+          "T": "0110"
+        }
+      ],
+      "request": [
+        {
+          "examples": "PT QP RP",
+          "budget": 0,
+          "n": 2,
+          "first": 0,
+          "final": 0,
+          "next_pair": "PQ",
+          "row": 1,
+          "observed": 1
+        },
+        {
+          "examples": "PT QP RP",
+          "budget": 1,
+          "n": 1,
+          "first": 24,
+          "final": 24,
+          "next_pair": "",
+          "row": "",
+          "observed": ""
+        },
+        {
+          "examples": "PT QP RP",
+          "budget": 2,
+          "n": 1,
+          "first": 24,
+          "final": 24,
+          "next_pair": "",
+          "row": "",
+          "observed": ""
+        }
+      ]
+    }
+  ],
+  "and_or": [
+    "0001",
+    "0011",
+    "0101",
+    "0111"
+  ],
+  "generated": [
+    "0000",
+    "0001",
+    "0010",
+    "0011",
+    "0100",
+    "0101",
+    "0110",
+    "0111",
+    "1000",
+    "1001",
+    "1010",
+    "1011",
+    "1100",
+    "1101",
+    "1110",
+    "1111"
+  ]
+}

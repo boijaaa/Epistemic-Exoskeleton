@@ -1,0 +1,80 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Epistemic Exoskeleton v0.6　途中式を1回見たら解けるか</title>
+<style>
+:root{--ink:#102f33;--teal:#00695b;--dark:#123a3e;--line:#d0dddb;--sub:#445f63;--paper:#f5f5ef;--accent:#d6f78f}*{box-sizing:border-box}body{margin:0;font:16px/1.82 system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}header{background:var(--dark);color:white;border-top:6px solid var(--accent)}header>div,main,footer{max-width:870px;margin:auto;padding:0 24px}header>div{padding-block:34px 31px}header small,.label{font-size:.8rem;font-weight:710;letter-spacing:.05em}header small{color:var(--accent)}h1{font-size:clamp(1.85rem,5vw,2.8rem);line-height:1.35;letter-spacing:-.04em;margin:14px 0}h2{font-size:clamp(1.34rem,3.2vw,1.75rem);line-height:1.45;margin:5px 0 13px;letter-spacing:-.03em}h3{font-size:1.07rem;margin:16px 0 5px}p{margin:8px 0 15px}header p{max-width:680px;color:#e5f0eb;margin-bottom:0}section{padding:28px 0;border-bottom:1px solid var(--line)}a,.label,strong,summary{color:var(--teal)}.sub,details,footer{font-size:.91rem;color:var(--sub)}table{width:100%;border-collapse:collapse;margin:15px 0;font-size:.95rem;line-height:1.5}td,th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}th{font-size:.88em;color:var(--sub)}.note{border-left:4px solid var(--teal);background:#e1eee6;margin:16px 0 4px;padding:12px 15px}.box{background:#fff;border:1px solid var(--line);border-radius:17px;padding:21px;margin:14px 0}code{font:1em ui-monospace,Consolas,monospace;letter-spacing:.045em}.controls,.presets,.inputs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:15px}button,input{color:var(--ink);border:1px solid #aac1b9;border-radius:9px;padding:8px 13px;min-height:44px;background:#f7faf6;font:inherit;line-height:1.3}button{cursor:pointer;font-weight:650}button[aria-pressed=true]{background:var(--teal);color:#fff}.inputs{font-weight:750}.inputs input{width:5.1em;text-align:center;background:white}.inputs output{font-size:1.18em}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d3854b;outline-offset:3px}input:disabled{background:#ecefe9}.presets{gap:5px}.presets button{font-size:.83rem;padding:4px 9px}.panel{background:var(--dark);border-radius:12px;padding:17px;color:white;display:grid;grid-template-columns:1fr 1.4fr;gap:10px;line-height:1.6}.panel strong{color:var(--accent);display:block;font-size:1.42rem}.panel span{font-size:.83rem}#bits{font-size:.95rem}.trace{font-size:.91rem}.trace td{padding-block:7px}.trace td:nth-child(2){font-family:ui-monospace,Consolas,monospace}.seen{color:#718080}.new{color:var(--teal);font-weight:bold}summary{font-weight:650;cursor:pointer;padding:8px 0}footer{padding-block:26px 48px} a{text-underline-offset:3px}
+@media(max-width:530px){body{font-size:15px}header>div,main,footer{padding-inline:16px}.box{padding:13px}.sub,details,footer{font-size:.88rem}td,th{font-size:.83rem;padding:9px 4px}.trace td,.trace th{font-size:.78rem}button{font-size:.9rem;padding-inline:9px}.inputs{gap:5px}.inputs input{width:4.3em;padding-inline:5px}.panel{padding:13px}.panel strong{font-size:1.2rem}.panel span{font-size:.77rem}#bits{font-size:.86rem}.presets button{font-size:.78rem;padding-inline:7px}.controls button{flex:1}.note{padding:10px 12px}}
+@media print{header,body{background:white;color:black}header small,header p{color:var(--ink)}table,.box{break-inside:avoid}h2{break-after:avoid}.presets{display:none}}
+</style></head><body>
+<header><div><small>Epistemic Exoskeleton　v0.6　／　基礎計算機工学</small><h1>途中式を一度見たら、<br>別の問題も解けるか</h1><p>例題1問を1回だけ示し、別の数値でテストしました。2進加算の全65,536通りのうち、必要な8種類の組み合わせが1問でそろう例題は144通りでした。</p></div></header>
+<main>
+<section><div class="label">01　例題による違い</div><h2>86＋15 の筆算から何が分かるか</h2>
+<p>同じ計算を右端から1桁ずつ繰り返し、次の桁に渡す数は0か1と仮定します。加算では「上の数の1桁、下の数の1桁、前の桁からの繰り上がり」の組み合わせが8種類あります。</p>
+<div class="box">
+<div class="controls" id="ops" role="group" aria-label="演算"><button data-op="add" aria-pressed="true">加算</button><button data-op="sub" aria-pressed="false">減算</button><button data-op="neg" aria-pressed="false">2の補数</button></div>
+<div class="inputs"><input aria-label="左の数" type="number" min="0" max="255" inputmode="numeric" id="a" value="86"><span id="op">＋</span><input aria-label="右の数" type="number" min="0" max="255" inputmode="numeric" id="b" value="15"><span>＝</span><output id="ans">101</output></div>
+<p id="bits"><code>01010110 ＋ 00001111 ＝ 01100101</code></p>
+<div class="presets" id="samples"><button data-p="add,86,15">86＋15</button><button data-p="add,1,1">1＋1</button><button data-p="sub,101,15">101−15</button><button data-p="neg,0,6">0−6</button></div>
+<div class="panel" aria-live="polite"><div><span>出現した組み合わせ</span><strong id="count">8 / 8 種</strong></div><div><span>答えを確定できる未見問題</span><strong id="fixed">65,535 / 65,535</strong></div></div>
+<table class="trace"><thead><tr><th>右から</th><th>桁の計算</th><th>書く値</th><th>次へ渡す値</th><th>入力の組</th></tr></thead><tbody id="trace">__DEFAULT__</tbody></table>
+<p class="sub" id="describe">各入力の組み合わせが1回ずつ登場します。</p>
+<p class="sub">0〜255の整数を指定できます。答えは下位8桁です。減算と2の補数は次の桁へ渡す借りを1で表します。たとえば、桁の計算が−1ならその桁に1を書き、次の桁から1を借ります。</p>
+</div>
+<p class="note"><strong>画面の「確定」は例題の情報量を測ります。</strong> 途中式と矛盾しないすべての手続きが同じ答案を返す場合だけを数えました。学習器がその情報を使い切れるかは、次の実験で検査します。</p>
+</section>
+<section><div class="label">02　同じ1問、同じテスト</div><h2>途中式の効果と、記録を残す効果</h2>
+<p>各課題で256回、毎回モデルを初期化しました。1問の入力と答えだけを示す条件に対し、途中式つきでは右から進む順序と8桁それぞれの繰り上がり・借りを示しました。途中式は数字で渡し、一般公式は与えません。全8桁の完全一致を採点します。</p>
+<table><thead><tr><th>課題</th><th>v0.5<br>答えのみ</th><th>v0.5<br>途中式あり</th><th>記録を継承<br>答えのみ</th><th>記録を継承<br>途中式あり</th></tr></thead><tbody>__MODEL__</tbody></table>
+<p>v0.5では、失敗から新しい操作を得ると、前に見た桁を引き継がずに学習用の重みをゼロから作っていました。2の補数では途中式を示しても、256回のうち見本自体を再現できたのは1回でした。</p>
+<p>v0.6では切り替え時に、それまでの観測記録から新しい重みを初期化しました。追加の例題も読み直しもありません。2の補数で見本を再現できた回数は247回に増え、未見問題の平均正答率は80.9%でした。</p>
+<p class="sub">加減算は各回256問、2の補数は248問で評価しました。未見問題で8割以上を得た回数は、記録を引き継ぎ途中式を見せたとき、順に7回、15回、177回でした。正答率の平均と、8割を取れた試行の割合は異なります。</p>
+<details><summary>再試験と比較条件</summary><p>例題の抽選を変え、加減算で各1,024問を1問ずつ独立に試しました。2の補数は全256問について、候補が複数ある際の選び方を各16通り変えました。記録を引き継ぎ途中式を見せると、全8桁の正答率は加算21.3%、減算25.9%、2の補数81.4%でした。</p><p>同じ内部状態の仮説を選び、見た桁の対応を最初から直接記憶する対照は、最初の256試行で21.1%、29.2%、81.8%でした。記録を引き継ぐ操作は、表現が切り替わった後にはこの直接記憶と同じ働きをします。</p></details>
+</section>
+<section><div class="label">03　1問で全パターンがそろう場合</div><h2>どの例題なら1回で全問を解けるか</h2>
+<table><thead><tr><th>課題</th><th>全種類が出る<br>例題の数</th><th>そのうち全問正解<br>v0.5</th><th>全問正解<br>記録を継承</th></tr></thead><tbody>
+<tr><td>加算</td><td>144 / 65,536</td><td>0</td><td><strong>144</strong></td></tr>
+<tr><td>減算</td><td>144 / 65,536</td><td>48</td><td><strong>144</strong></td></tr>
+<tr><td>2の補数</td><td>114 / 256</td><td>0</td><td><strong>114</strong></td></tr>
+</tbody></table>
+<p>例題 <b>86＋15</b> のとき、v0.5は右から2桁目で表現を切り替え、最初に見た「0＋1＋0」の結果を失いました。この組み合わせは残り7桁に再登場しません。正解は未見65,535問中21,250問。記録を引き継ぐと65,535問すべてに正解しました。</p>
+<p>この例は全例題を調べた後で選んだ実例です。加減算で全種類が出る例題はそれぞれ約0.22%です。最終答案だけで残りの全問の答えが確定する例題は、加算・減算では各0例、2の補数では256例中91例でした。</p>
+</section>
+<section><div class="label">04　基礎計算機工学の別課題</div><h2>途中の値で分かること、式から分かること</h2>
+<h3>命令の実行</h3>
+<p>4種類の演算は分かり、命令記号との対応だけが不明な場合です。短いプログラム1本を一度見せました。4命令の重複を許す4,096例題では、最終値だけの期待正答率は57.1%、各命令の後の値を示すと81.8%、演算を明記すると86.4%です。</p>
+<p class="sub">例題の初期値2から、2 → 3 → 2 → 13 → 10 と変化する例があります。最終値だけだと7通りの命令対応が残り、途中の値を見せると1通りになります。テストは4演算を1回ずつ使う別の問題です。残った候補の最多票で答え、同票は均等に選びます。</p>
+<h3>2進数から10進数への変換</h3>
+<p>8桁の重みの集合を知り、どの桁に対応するかを学ぶ課題です。最終値だけの期待正答率は8.6%。1桁ごとの累計を示すと36.5%。0の桁も含め全桁の重みを式に書くと、対応をすべて開示するため100%になります。</p>
+<p class="sub">この課題では整合する対応を均等に選びます。命令実行と基数変換は独立した推定モデルによる補助実験です。v0.5の得点と合算していません。</p></section>
+<footer><p>基礎計算機工学の合成課題として、命令実行、基数変換、負数表現、加減算を選びました。実際の試験問題や個人の答案は使っていません。人間が覚える量や主観的な理解は測定していません。</p></footer></main>
+<script>
+const counts=__COUNTS__;
+const get=k=>document.getElementById(k),binary=n=>n.toString(2).padStart(8,'0');
+let mode='add';
+function draw(){
+ const a=get('a').valueAsNumber,b=get('b').valueAsNumber;
+ const plus=mode==='add',neg=mode==='neg',sym=plus?'＋':'−';
+ get('op').textContent=sym;
+ if(![a,b].every(x=>Number.isInteger(x)&&x>=0&&x<=255)){get('ans').textContent='—';get('count').textContent='—';get('fixed').textContent='—';get('bits').textContent='0〜255の整数を入力してください。';get('trace').innerHTML='';get('describe').textContent='';return}
+ const out=(plus?a+b:a-b)&255;
+ get('ans').textContent=String(out);
+ get('bits').innerHTML='<code>'+binary(a)+' '+sym+' '+binary(b)+' ＝ '+binary(out)+'</code>';
+ let carry=0,mask=0,seen=0,rows='';
+ for(let i=0;i<8;i++){
+ const u=(a>>i)&1,v=(b>>i)&1,x=plus?u+v+carry:u-v-carry;
+ const after=Number(x<0||x>1),bit=x&1,id=neg?2*carry+v:4*carry+2*u+v,now=!(mask&(1<<id));
+ seen+=Number(now);mask|=1<<id;
+ rows+='<tr><td>'+(i+1)+'桁目</td><td>'+u+sym+v+sym+carry+'＝'+(x<0?'−'+(-x):x)+'</td><td>'+bit+'</td><td>'+after+'</td><td class="'+(now?'new':'seen')+'">'+(now?'初出':'再登場')+'</td></tr>';
+ carry=after;
+ }
+ const max=neg?4:8,total=neg?255:65535,hits=counts[mode][mask];
+ get('trace').innerHTML=rows;
+ get('count').textContent=seen+' / '+max+' 種';
+ get('fixed').textContent=hits.toLocaleString('ja-JP')+' / '+total.toLocaleString('ja-JP');
+ get('describe').textContent=(neg?'0から引く場合は、引く桁と借りの組み合わせが4種類です。':'')+(seen===max?'すべての組み合わせが現れました。':'現れない組み合わせが'+(max-seen)+'種類あります。')+' 未見問題の確定率は'+(100*hits/total).toFixed(2)+'%です。';
+}
+const buttons=Array.from(get('ops').querySelectorAll('button'));
+function change(op,a,b){mode=op;get('a').disabled=op==='neg';get('a').value=op==='neg'?0:a;get('b').value=b;buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.op===op)));draw()}
+buttons.forEach(t=>t.addEventListener('click',()=>change(t.dataset.op,get('a').value,get('b').value)));
+get('samples').querySelectorAll('button').forEach(t=>t.addEventListener('click',()=>change(...t.dataset.p.split(','))));
+['a','b'].forEach(k=>get(k).addEventListener('input',draw));draw()
+</script></body></html>
