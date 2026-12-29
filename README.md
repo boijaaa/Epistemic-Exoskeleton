@@ -166,7 +166,9 @@ v0.9 の README は、37規則を入れ子22、不規則15と分けていた。�
 
 **規則73は、真ん中から 4t/7 マスより外側では、どのマスも3段前と同じ色になることを証明した**（t は段の数）。両端は写しの型になる。真ん中の部分にくり返しがあるかは分からない。
 
-縮める見方と写しを探すやり方は、Claude が先に与えた。別の型が要ると、プログラムが自分で気づいたわけではない。入れ子の規則が24個あることと、規則110が約2780段で落ち着くことは、Wolfram の本に前から書かれている。規則73の外側が3段ごとにくり返すことも、観察としては書かれている。規則30に足す型がないことは、Jen（1990）の結果からも出る。
+**残る9規則は、どれも正四面体の角を1つ動かした規則だった。** 上の段の3マスの並び8通りを立方体の角に置くと、黒の数が奇数の4つの角と偶数の4つの角が、それぞれ正四面体になる。8規則は、その角を1つ隣へずらした形、規則73は1つ削った形。規則73では、黒1マスから始めると同じ色のかたまりがどの段でも奇数の長さになり、こわれない壁（白・黒・黒・白）がいつまでもできないことを証明した（[Lean](experiments/v11_you_know_my_name/tetrahedron.lean)）。真ん中を壁で部屋に分けて解く道は、これで閉じた。
+
+縮める見方と写しを探すやり方は、Claude が先に与えた。別の型が要ると、プログラムが自分で気づいたわけではない。入れ子の規則が24個あることと、規則110が約2780段で落ち着くことは、Wolfram の本に前から書かれている。規則73の外側が3段ごとにくり返すことも、観察としては書かれている。黒のかたまりが奇数の幅でしか現れないことも、Wolfram の本の注にある。規則30に足す型がないことは、Jen（1990）の結果からも出る。
 
 ## 再現と検算
 
@@ -247,7 +249,9 @@ python -B experiments/v10_stopping_rules/verify_series.py
 ```sh
 python experiments/v11_you_know_my_name/search_pictures.py --check
 python experiments/v11_you_know_my_name/diagonal_periods.py --check
+python experiments/v11_you_know_my_name/tetrahedron.py --check
 lean experiments/v11_you_know_my_name/remaining_28.lean
 lean experiments/v11_you_know_my_name/no_walk_8.lean
 lean experiments/v11_you_know_my_name/last_9.lean
+lean experiments/v11_you_know_my_name/tetrahedron.lean
 ```
