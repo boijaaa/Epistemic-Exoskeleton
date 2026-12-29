@@ -1,0 +1,31 @@
+{
+  "cost_crossover": 4.295402298850575,
+  "blind": {
+    "local": {
+      "correct": 6144,
+      "n": 12288,
+      "use": 0
+    },
+    "echo": {
+      "correct": 6144,
+      "n": 12288,
+      "use": 0
+    },
+    "independent": {
+      "correct": 12288,
+      "n": 12288,
+      "use": 24
+    }
+  },
+  "matched": {
+    "joint": 5189,
+    "n": 5189
+  },
+  "gap_pp": 7.7772352430555545,
+  "gap_median": 5.76171875,
+  "paired_bootstrap": [
+    5.501302083333333,
+    10.992092556423607
+  ],
+  "wins": 24
+}

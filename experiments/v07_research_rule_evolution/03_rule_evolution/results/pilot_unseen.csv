@@ -1,0 +1,13 @@
+actor,turn,split,n,bad,miss,false_alarm,err
+r,4,test,384,132,8,39,47
+r,4,transfer,384,138,0,50,50
+r,8,test,384,172,8,15,23
+r,8,transfer,384,172,6,10,16
+r,12,test,384,141,4,46,50
+r,12,transfer,384,150,0,43,43
+s,4,test,384,132,0,54,54
+s,4,transfer,384,138,0,50,50
+s,8,test,384,172,7,17,24
+s,8,transfer,384,172,4,11,15
+s,12,test,384,141,2,44,46
+s,12,transfer,384,150,0,43,43

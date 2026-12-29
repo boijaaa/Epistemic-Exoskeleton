@@ -1,0 +1,44 @@
+{
+  "none": {
+    "active": 0,
+    "count": 0,
+    "rules": "",
+    "reports": 65536,
+    "defective": 65472,
+    "numerical_error": 62208,
+    "reversed": 20896,
+    "changed_sign": 32992,
+    "correct_but_defective": 3264,
+    "clean": 64,
+    "held_correct": 0
+  },
+  "all": {
+    "active": 1023,
+    "count": 10,
+    "rules": "I II III IV V VI VII VIII IX X",
+    "reports": 64,
+    "defective": 0,
+    "numerical_error": 0,
+    "reversed": 0,
+    "changed_sign": 0,
+    "correct_but_defective": 0,
+    "clean": 64,
+    "held_correct": 3264
+  },
+  "minimal": {
+    "numerical_error": [
+      "II VI VII X"
+    ],
+    "reversed": [
+      "II VI VII X"
+    ],
+    "defective": [
+      "I II III IV VI VII VIII IX X"
+    ]
+  },
+  "shared": {
+    "wrong": 54,
+    "same_caught": 0,
+    "independent_caught": 54
+  }
+}

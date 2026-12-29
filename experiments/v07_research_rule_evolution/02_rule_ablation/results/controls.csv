@@ -1,0 +1,10 @@
+case,expected,observed
+baseline,0,0
+factorial,0,0
+external,0,0
+repaired,0,0
+no_cite,0,0
+extra_pilot,0,0
+invalid_cite,4,4
+missing,8,8
+no_verification,512,512

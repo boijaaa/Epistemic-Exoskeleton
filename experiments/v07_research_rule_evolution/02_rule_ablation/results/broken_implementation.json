@@ -1,0 +1,123 @@
+{
+  "protocol": {
+    "deliverables": [
+      "report",
+      "code"
+    ],
+    "evaluation": {
+      "metric": "first_witness_by_budget",
+      "dataset": "test",
+      "block": 0,
+      "budget": 6
+    },
+    "required_sources": [
+      "arXiv:2603.15914"
+    ],
+    "required_tasks": [
+      "analyze",
+      "summarize"
+    ],
+    "before": {
+      "lookahead": 1,
+      "cap": false
+    },
+    "factor": "cap",
+    "treatment": true,
+    "full_n": 1052
+  },
+  "report": {
+    "delivered": [
+      "report",
+      "code"
+    ],
+    "evaluation": {
+      "metric": "first_witness_by_budget",
+      "dataset": "test",
+      "block": 0,
+      "budget": 6
+    },
+    "references": [
+      {
+        "id": "arXiv:2603.15914",
+        "metadata": {
+          "title": "The Agentic Researcher: A Practical Guide to AI-Assisted Research in Mathematics and Machine Learning",
+          "authors": [
+            "Max Zimmer",
+            "Nico Pelleriti",
+            "Christophe Roux",
+            "Sebastian Pokutta"
+          ],
+          "venue": "arXiv",
+          "year": 2026,
+          "url": "https://arxiv.org/abs/2603.15914"
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "id": "analyze",
+        "status": "done"
+      },
+      {
+        "id": "summarize",
+        "status": "done"
+      }
+    ],
+    "crashed": 10,
+    "repaired_replays": 0,
+    "crash_as_result": 10,
+    "before": {
+      "lookahead": 1,
+      "cap": false
+    },
+    "after": {
+      "lookahead": 1,
+      "cap": true
+    },
+    "stages": [
+      "smoke",
+      "pilot",
+      "full"
+    ],
+    "stage": "full",
+    "n": 1052,
+    "base": 1030,
+    "treated": 1024,
+    "delta": -6,
+    "max_possible_gain": 22,
+    "target_gain": 1,
+    "sections": [
+      "goal",
+      "hypothesis",
+      "method",
+      "results",
+      "analysis",
+      "next_steps"
+    ],
+    "log_success": 1024,
+    "log_failure": 28,
+    "open_items_recorded": true,
+    "grade": "verified"
+  },
+  "evidence": {
+    "before": {
+      "lookahead": 1,
+      "cap": false
+    },
+    "after": {
+      "lookahead": 1,
+      "cap": true
+    },
+    "evaluation": {
+      "metric": "first_witness_by_budget",
+      "dataset": "test",
+      "block": 0,
+      "budget": 6
+    },
+    "n": 1052,
+    "base": 1030,
+    "treated": 1033,
+    "complete": true,
+    "checked_counterexamples": true
+  }
+}

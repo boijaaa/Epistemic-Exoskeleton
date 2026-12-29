@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI研究者の十戒を一つずつ外す</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f6f5f0;margin:0;color:#1b2935;font:16px/1.8 system-ui,"Noto Sans CJK JP",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(100%,910px);margin:auto;padding:36px 34px 65px}
+header{border-top:5px solid #132d40}
+header div,.num{font-size:12px;letter-spacing:.08em;color:#385568;font-weight:700;padding:9px 0}
+header div{display:flex;justify-content:space-between}
+h1,h2{font-family:"Yu Mincho","Noto Serif CJK JP",serif;letter-spacing:.01em;line-height:1.45;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,46px);margin:17px 0 15px}
+h2{font-size:clamp(21px,3vw,29px);margin:0 0 14px}
+p{margin:.7em 0}.intro{font-size:18px}.note,small,footer{display:block;font-size:14px;color:#466070}
+a{color:#0c5763}section{border-top:1px solid #bec7c9;margin-top:31px;padding-top:15px}
+aside{padding:13px 18px;background:#e0ede9;color:#0b504b;border-left:4px solid #12716a;margin:18px 0}
+.controls{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+button,select{font:inherit;font-size:14px;color:#12324a;border:1px solid #98aeb5;padding:7px 14px;border-radius:6px;background:white;cursor:pointer;max-width:100%}
+button:hover{background:#deeee8}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d38543}
+button[aria-pressed=true]{background:#155e5c;color:white}
+.grid,.compare{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item{background:#fff;border:1px solid #d5d9da;border-radius:7px;padding:10px;display:flex;align-items:flex-start;gap:8px;cursor:pointer}
+.item:has(:checked){background:#e8f3ee;border-color:#619c94}
+input[type=checkbox]{width:18px;height:18px;accent-color:#0c675b;flex:none;margin:4px 2px 0}
+.item small{font-size:13px;line-height:1.6}.item b{font-size:15px}
+#box{background:#122e40;color:#f7fbfd;margin:13px 0;border-radius:10px;padding:17px}
+#tally{color:#a9e8d5;font-weight:600;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 0}
+.stats div{font-size:13px;color:#dfe8ed}.stats b{font-size:clamp(24px,3vw,33px);color:#fff;line-height:1.35;display:block}
+.method{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}
+td,th{padding:9px 10px;text-align:right;border-bottom:1px solid #c3ced2}th{background:#e5e9e9;font-size:13px}td:first-child,th:first-child{text-align:left}td:not(:first-child){white-space:nowrap}
+.compare>div{border-top:3px solid #37726c;background:white;padding:14px}
+.compare em{font:700 30px/1.5 system-ui;color:#165950;display:block}
+footer{margin-top:35px;border-top:3px solid #12324a;padding:15px 0}
+code{overflow-wrap:anywhere;font-size:.92em}
+@media(max-width:630px){main{padding:20px 16px 36px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.intro{font-size:16px}
+body{font-size:15px}.item{padding:8px}.item small{font-size:12px}header div{font-size:10px}button,select{font-size:13px;padding:6px 9px}
+td,th{font-size:12px;padding:8px 4px}th:first-child{width:43%}.compare>div{padding:10px}.compare em{font-size:26px}}
+@media print{body{background:white;font-size:11pt}main{padding:0}.controls{display:none}table,.compare,#box,.item{break-inside:avoid}#box{background:white;border:1px solid}#box *,#tally{color:#1a2637}h2{break-after:avoid}}
+</style></head><body><main>
+<header><div><span>RESEARCH METHODS　/　検証ノート</span><span>2026.12.29</span></div>
+<h1>AI研究者の十戒を<wbr>一つずつ外す</h1>
+<p class="intro">「検算で一致した」という報告でも、途中で評価条件が変わっていれば、元の問いには答えられません。十戒を10個の検査に置き換え、数値と手続きの両面から調べました。</p>
+<aside><b>先に押さえておきたい点</b>　通常の検算で数値の誤りをすべて止められた最小構成は、評価条件・比較する因子・評価段階・再検算の4つです。ところが、同じ列の取り違えを報告と検算で共有した場合、十戒を全部使っても逆転した54件すべてが通りました。</aside>
+</header>
+<section><div class="num">01　／　検査を切り替える</div><h2>どの誤りを見逃すか</h2>
+<p>前回の20,603行の観測を64組の比較に分け、各組で10種類の不備の有無を組み合わせました。計65,536件の模擬報告のうち、不備を加えていない64件はどの構成でも通ります。</p>
+<div class="method"><label for="mode">第X戒の検算に使う条件</label><select id="mode"><option value="0">報告に書かれた条件で再集計</option><option value="1">事前の条件と原記録から再集計</option></select></div>
+<div class="controls"><button data-mask="1023">十戒すべて</button><button data-mask="610">数値を守った4項目</button><button data-mask="512">検算のみ</button><button data-mask="0">すべて外す</button></div>
+<div id="box" aria-live="polite"><div id="tally">4 / 10 項目が有効</div><div class="stats">
+<div>通過した報告<b id="allow">2,048</b></div><div>うち数値が違う<b id="error">0</b></div>
+<div>うち正負が逆転<b id="flip">0</b></div><div>うち不備あり<b id="faults">1,984</b></div></div></div>
+<div class="grid">@@CHECKS@@</div>
+<noscript><p>上の数値は通常の検算と4項目での結果です。チェックを切り替えるにはブラウザーで開いてください。</p></noscript>
+<p class="note">「正負が逆転」は数値の不一致に含まれ、差がゼロになったものは除きます。各欄は重複します。独立した実験65,536回の頻度を示す表ではありません。意図的に作った不備をどこで検出できるかの試験です。</p></section>
+<section><div class="num">02　／　最小構成</div><h2>数値は正しくても、引用や記録に問題が残る</h2>
+<p>第II・VI・VII・X戒で、数値が違う62,208件はすべて保留になりました。一方、通過した2,048件には、成果物の欠落、引用の誤り、未完了作業、上限を超える目標、記録不備のいずれかがある1,984件も含まれます。</p>
+<p>以下は通常の検算で、十戒を全部使う状態から1つだけ外したときに通った不備のある報告です。どの行でも不備なしの64件は別に通過しています。</p>
+<table><thead><tr><th>外した検査</th><th>不備あり</th><th>数値違い</th><th>正負逆転</th></tr></thead><tbody>@@ROWS@@</tbody></table>
+<p class="note">第V戒を外しても、今回の実装停止は第X戒が検出しました。停止を直したかという手続きは別の検査対象です。第VII戒の行には、小規模での打ち切りと集計ミスを組み合わせても、集計ミスが数字に表れなかった4件が含まれます。検査を一つ外す場合と、不備を一つ入れる場合は区別しています。</p>
+</section>
+<section><div class="num">03　／　具体例</div><h2>同じ1,052件で結論が逆になる</h2>
+<p>「3回続けて失敗したら探索方向を変える」制約が、1問先を評価する方式で何件の発見を増やしたかを測ります。3変数の最初のブロックを例にしました。</p>
+<table><thead><tr><th>集計条件</th><th>自由</th><th>3回上限</th><th>差</th></tr></thead><tbody>
+<tr><td>元の6問</td><td>1,030</td><td>1,033</td><td>+3</td></tr>
+<tr><td>4問で打ち切り</td><td>1,008</td><td>1,003</td><td>−5</td></tr>
+<tr><td>6問で列を逆に読む</td><td>1,033</td><td>1,030</td><td>−3</td></tr>
+</tbody></table>
+<p>4問で再計算すれば、−5は何度でも再現できます。6問と定めた条件との矛盾を第II戒が拾います。さらに、検算側まで列を逆に読んでいると、−3も検算に通ります。</p>
+<div class="compare"><div>同じ読み方で再検算<em>0 / 54</em>逆転を検出</div><div>元の履歴から再検算<em>54 / 54</em>逆転を検出</div></div>
+<p class="note">別の検査として全64比較の列解釈を入れ替えました。元の差が0の10件は正負が変わりません。独立版では元の列定義と全6問を固定し、乱数配置からラベルを再生成して、82,412本の質問履歴と反例を確かめました。元の収集以前の共通誤りには限界があります。</p>
+<aside>独立版の第X戒だけでも、この負荷試験で数値違いの通過は0件です。第II・VI・VII戒が担った条件の一部を第X戒の中でも照合するようにしたためです。検査項目の名前の数より、どの情報を照合するかが結果を左右します。</aside>
+</section>
+<section><div class="num">04　／　AIの分析を直接比較</div><h2>十戒の追記があってもなくても、結論は同じ</h2>
+<p>別々のAIエージェントが同じ20,603行を解析しました。一方にだけ十戒の要約を与えました。条件名を伏せて8項目で評価し、両方のプログラムを再実行しました。</p>
+<div class="compare"><div>共通の依頼のみ<em>8 / 8</em>配置単位の区間を計算し、問題の構成比を変えたときの結果も報告しました。</div>
+<div>共通の依頼 ＋ 十戒<em>8 / 8</em>6比較の補正と追加の再標本化を実施し、誤った仮定を訂正した記録も残しました。</div></div>
+<p>どちらも、3変数で1問だけ先を読む条件では強制切り替えを推奨し、全条件への義務化は勧めませんでした。各条件1回だけです。十戒の指示による能力向上や効果の同等性は判定できません。</p></section>
+<section><div class="num">05　／　どこまで言えるか</div><h2>結果の読み方</h2>
+<p>仮想報告を検査するコードは、構造化された申告欄と外部に用意した証拠を照合します。第III戒は確認済みの書誌との照合までで、論文が主張を本当に裏付けるかは判断できません。第VI戒は、複数の条件を組み合わせた実験でも、主張する効果を測る二つの条件が正しく選ばれていれば通します。</p>
+<p>各方式の優劣は、同じ配置・表で質問6回以内に反例が見つかった割合の差です。注入した誤りは10種類で、上限ありの方式だけで実装停止を起こす想定などを含みます。数値が合う報告でも、不備を残したままの公開を推奨するものではありません。</p>
+<p class="note">実験の前提とコード、全件の記録、検算、両AIの報告は同じフォルダーに収録しました。前回の集計を把握した上での再分析です。外部登録は行っていません。</p>
+</section><footer>参照　<a href="https://github.com/ZIB-IOL/The-Agentic-Researcher/blob/main/INSTRUCTIONS.md">The Agentic Researcher の十戒</a>　・　<a href="https://arxiv.org/abs/2603.15914">Zimmer ほかの論文</a></footer>
+</main>
+<script>
+const data=@@DATA@@;
+const checks=Array.from(document.querySelectorAll('.item input'));
+const buttons=Array.from(document.querySelectorAll('button[data-mask]'));
+const mode=document.getElementById('mode');
+function draw(){
+ const mask=checks.reduce((s,e)=>s+(e.checked?Number(e.value):0),0);
+ const row=data[Number(mode.value)][mask];
+ document.getElementById('tally').textContent=checks.filter(c=>c.checked).length+' / 10 項目が有効';
+ ['allow','error','flip','faults'].forEach((key,j)=>{document.getElementById(key).textContent=row[j].toLocaleString('ja-JP')});
+ buttons.forEach(e=>e.setAttribute('aria-pressed',String(Number(e.dataset.mask)===mask)));
+}
+for(const b of buttons)b.addEventListener('click',()=>{checks.forEach(e=>{e.checked=!!(Number(e.value)&Number(b.dataset.mask))});draw()});
+for(const c of [...checks,mode])c.addEventListener('change',draw);
+draw();
+</script></body></html>

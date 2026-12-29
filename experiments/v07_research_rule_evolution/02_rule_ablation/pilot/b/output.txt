@@ -1,0 +1,29 @@
+test 15402 128 successes [14634, 14736, 14856, 14835, 14743]
+first divergence Counter({0: 14661, 4: 643, 5: 53, 6: 45}) max gains on changed traces 402
+Counter({0: 15198, 1: 153, -1: 51}) effect, simultaneous bounds, equal seed 0.66225 0.38563 0.93888 0.61524
+first divergence Counter({0: 15017, 4: 264, 5: 73, 6: 48}) max gains on changed traces 129
+Counter({0: 15339, -1: 42, 1: 21}) effect, simultaneous bounds, equal seed -0.13635 -0.27218 -0.00051 -0.16634
+seed bootstrap percentiles at 0.025/6 and 1-0.025/6 -0.2742841851752743 -0.006169792694965449
+Counter({0: 15191, -1: 164, 1: 45, -2: 2}) effect, simultaneous bounds, equal seed -0.7986 -1.07995 -0.51725 -0.78158
+transfer 5201 5201 successes [4323, 4309, 4306, 4284, 4309]
+first divergence Counter({0: 4603, 4: 290, 5: 179, 6: 129}) max gains on changed traces 428
+Counter({0: 5145, -1: 35, 1: 21}) effect, simultaneous bounds, equal seed -0.26918 -0.64869 0.11033 -0.26918
+first divergence Counter({0: 4659, 4: 226, 5: 173, 6: 143}) max gains on changed traces 388
+Counter({0: 5151, -1: 36, 1: 14}) effect, simultaneous bounds, equal seed -0.423 -0.78138 -0.06461 -0.423
+Counter({0: 5151, -1: 29, 1: 21}) effect, simultaneous bounds, equal seed -0.15382 -0.51249 0.20486 -0.15382
+edge 11098 128 successes [10829, 10925, 10968, 10967, 10921]
+first divergence Counter({0: 10634, 4: 459, 5: 3, 6: 2}) max gains on changed traces 260
+Counter({0: 10942, 1: 126, -1: 30}) effect, simultaneous bounds, equal seed 0.86502 0.55501 1.17503 0.84143
+first divergence Counter({0: 10928, 4: 137, 5: 17, 6: 16}) max gains on changed traces 57
+Counter({0: 11065, -1: 17, 1: 16}) effect, simultaneous bounds, equal seed -0.00901 -0.13303 0.11501 -0.02803
+Counter({0: 10941, -1: 124, 1: 31, -2: 2}) effect, simultaneous bounds, equal seed -0.87403 -1.17711 -0.57095 -0.86946
+middle 4304 128 successes [3805, 3811, 3888, 3868, 3822]
+first divergence Counter({0: 4027, 4: 184, 5: 50, 6: 43}) max gains on changed traces 142
+Counter({0: 4256, 1: 27, -1: 21}) effect, simultaneous bounds, equal seed 0.13941 -0.40452 0.68333 0.23848
+first divergence Counter({0: 4089, 4: 127, 5: 56, 6: 32}) max gains on changed traces 72
+Counter({0: 4274, -1: 25, 1: 5}) effect, simultaneous bounds, equal seed -0.46468 -0.84103 -0.08834 -0.58074
+Counter({0: 4250, -1: 40, 1: 14}) effect, simultaneous bounds, equal seed -0.60409 -1.16526 -0.04292 -0.81921
+test minus transfer, unadjusted 95% bounds 0.931430659666824 0.5825393545179207 1.2803219648157274
+test share at zero 0.2889952153110048 share ensuring positive lower bound 0.6271669896182824
+test minus transfer, unadjusted 95% bounds 0.28664964867338827 0.0019149234367262132 0.5713843739100504
+test minus transfer, unadjusted 95% bounds -0.644781010993436 -0.9834443175276047 -0.30611770445926734

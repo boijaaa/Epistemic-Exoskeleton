@@ -98,6 +98,14 @@ AND の観測ラベルを1個だけ誤らせると、127/200回で不要な否�
 
 [候補をすべて列挙した検算](experiments/v06_worked_example/exact/) では、見本と整合するすべての手続きが未見の全問で同じ答えを返す例題を数えた。加算・減算では最終答案だけで各0例、途中式付きで各144 / 65,536例だった。2の補数では最終答案だけで91 / 256例、途中式付きで114 / 256例だった。いずれも桁ごとの処理と状態の大きさに制約を設けた合成課題で、人の学習過程は測定していない。
 
+## v0.7　研究の規則はいつ手放せるか
+
+[Research Rule Evolution](experiments/v07_research_rule_evolution/) では、失敗を何回繰り返したら探索方向を変えるか、報告をどの検査で止めるか、工程が変わったら検査をどう選び直すかを調べた。
+
+追試では同じ512件の模擬報告を同じ順で3周させ、2周目だけ集計を自動で修正した。学習器には修正の有無を知らせず、判定後に成否を返した。24反復すべてで、各周の終了時に使う条件は **2個 → 0個 → 最初と同じ2個** と変化した。過去の記録は残っている。
+
+工程を変えた主試験36,864件では、条件を追加し続ける方式から選び直す方式に変えると、誤警告が3,737件減り、見逃しが870件増えた。両者を同じ重みで数えた誤判定率は22.94%から15.16%に下がった。[成績表](experiments/v07_research_rule_evolution/03_rule_evolution/results/totals.csv) と [見逃しの重みによる比較](experiments/v07_research_rule_evolution/03_rule_evolution/results/costs.csv) を公開している。
+
 ## 再現と検算
 
 ### v0.1〜v0.3
@@ -132,3 +140,13 @@ python experiments/v06_worked_example/reproduce.py --full
 ```
 
 [回路の例題を選ぶレポート](experiments/v05_circuit_transfer/Epistemic-Exoskeleton-v05.html) と [途中式を試すレポート](experiments/v06_worked_example/Epistemic-Exoskeleton-v06.html) は、各HTMLファイルをダウンロードしてブラウザーで開くと操作できる。
+
+### v0.7
+
+3実験の保存結果と観測データの受け渡しは、Python 3.12 の標準ライブラリで検算できる。
+
+```sh
+python experiments/v07_research_rule_evolution/reproduce.py
+```
+
+全実験を一時フォルダーで再実行する場合は [v0.7 の再現手順](experiments/v07_research_rule_evolution/#再現手順) を参照。

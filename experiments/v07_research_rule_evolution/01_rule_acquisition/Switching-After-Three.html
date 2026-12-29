@@ -1,0 +1,74 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3回失敗したら、方向を変えるべきか</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#182e32;font:16px/1.9 system-ui,"Noto Sans CJK JP",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(94%,850px);margin:auto;padding:40px 24px 80px}h1,h2,h3,p{margin:0}h1,h2{font-family:"YuMincho","Noto Serif CJK JP",serif;line-height:1.46;letter-spacing:.015em;text-wrap:balance}h1{font-size:clamp(30px,4vw,46px);margin:24px 0 18px}h2{font-size:clamp(22px,3vw,30px);margin-bottom:14px}h3{margin:22px 0 8px;font-size:17px}p{margin:12px 0}.meta,.kicker,small{font:600 12px/1.7 system-ui;color:#4f6667;letter-spacing:.07em}.meta{display:flex;justify-content:space-between;border-top:4px solid #193536;padding-top:12px}.kicker{margin-bottom:10px}.lead{font-size:18px;line-height:1.85}section{border-top:1px solid #b6c6c3;padding-top:26px;margin-top:32px}
+a,.free{color:#00685e}.cap{color:#a13d16}a{text-underline-offset:3px;overflow-wrap:anywhere}b{font-weight:750}.hint{font-size:14px;color:#4a605f}aside{background:#e4efeb;border-left:4px solid #00685e;padding:14px 18px;margin:20px 0}aside p{margin:0}
+.pick{margin:18px 0}.pick input{position:absolute;opacity:0}.pick label{cursor:pointer;display:inline-block;border:1px solid #afbfba;padding:5px 22px;background:white;margin-right:5px;border-radius:40px;font-size:15px}.pick input:focus-visible+label{outline:3px solid #c47447}.pick input:checked+label{background:#153637;color:white;border-color:#153637}.cards{display:none;gap:14px;margin-top:14px;grid-template-columns:1fr 1fr}#s4:checked~.c4,#s5:checked~.c5,#s6:checked~.c6{display:grid}.card{padding:20px 18px;background:#fff;border:1px solid #ccd7d2;border-radius:10px}.flex{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}.flex strong{display:block;font-size:clamp(24px,3.6vw,34px);line-height:1.25;letter-spacing:-.035em}.delta,.cut{margin-top:14px;padding-top:12px;border-top:1px solid #d5dfdb;font-size:14px}.cut{font-size:13px}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:15px}td,th{text-align:right;border-bottom:1px solid #d2dbd5;padding:8px 9px}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:#375657;background:#e7eee9}td b{color:#00685e}.mono{font:600 14px/1.5 ui-monospace,monospace}.trace{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:6px 0 10px}.trace div{text-align:center;background:#eceee8;border-radius:5px;padding:7px 0;font-size:13px}.trace div.hi{background:#d8ede6;color:#005145;font-weight:700}.trace div.flag{box-shadow:inset 0 0 0 2px #bc603a}.trace span{display:block;font-size:16px;font-weight:650}summary{cursor:pointer;font-weight:650}details{margin:18px 0;padding:12px 0;border-top:1px solid #cad5ce}footer{border-top:3px solid #153637;margin-top:30px;padding-top:15px;font-size:14px}
+@media(max-width:670px){main{width:100%;padding:24px 17px 54px}.cards{grid-template-columns:1fr}h1{font-size:29px}body{font-size:15px}.lead{font-size:16px}.meta{font-size:10px}.flex strong{font-size:30px}td,th{padding:7px 3px;font-size:12.5px}.card{padding:16px}.trace div{font-size:11px}.trace span{font-size:14px}.cut{font-size:12px}}
+@media print{main{width:100%;padding:0}body{background:white;font-size:11pt}.pick label{display:none}.cards{display:grid;grid-template-columns:1fr 1fr;break-inside:avoid}.card{padding:12px}h2,h3{break-after:avoid}table,aside{break-inside:avoid}}
+</style>
+<main><header><div class="meta"><span>Epistemic Exoskeleton　/　比較実験</span><span>2026.12.29</span></div>
+<h1>3回失敗したら、<wbr>方向を変えるべきか</h1>
+<p class="lead">次の1問で答えが出そうな候補を優先すると、3回上限が役立ちました。次の2問で得られる成果を予測すると、同じ上限で発見率が少し下がりました。</p>
+<p class="hint">論理回路を使った合成実験です。主試験は既存の探索器に上限を足した比較です。その後の2つの追試では、過去の成績から規則を選ぶ方法と、先読みの効果を別々に調べました。</p></header>
+<section><div class="kicker">01　／　主試験</div><h2>6問使えると、3回上限で55件多く発見</h2>
+<p>入力の一部を0から1に増やしたのに、出力が1から0に落ちる一組を探します。これが見つかれば AND と OR だけでは説明できません。既に出力0の入力より下で1を探すか、出力1の入力より上で0を探すか。これを二つの探索方向としました。</p>
+<p>最初の8例で反例が出なかった場合だけ、96候補から最大6問を選びます。<b class="free">自由選択</b>は、残った仮説のうち今すぐ反例が得られると予想する数が最大の質問を選びます。<b class="cap">3回上限</b>は、同じ方向で3問続けて見つからなければ次だけ反対側を選びます。どちらも途中の切り替えは自由です。</p>
+<div class="hint">回答を何問目まで数えるか選べます。主判定は3変数・6問です。</div>
+<div class="pick"><input type="radio" id="s4" name="t" ><label for="s4">4問</label><input type="radio" id="s5" name="t" ><label for="s5">5問</label><input type="radio" id="s6" name="t" checked><label for="s6">6問</label><div class="cards c4"><div class="card"><div class="kicker">3変数　／　追加4問まで　／　16,764件</div>
+<div class="flex"><div>自由選択<strong class="free">93.10%</strong>15,607 件</div><div>3回上限<strong class="cap">92.19%</strong>15,454 件</div></div>
+<div class="delta">上限を加えた差　<b class="free">-0.91 ポイント</b><br>95%区間　-1.19 ～ -0.65</div>
+<div class="cut">自由のみ成功 169　／　上限のみ成功 16<br>両方成功 15,438　／　両方未発見 1,141</div></div><div class="card"><div class="kicker">4変数　／　追加4問まで　／　5,297件</div>
+<div class="flex"><div>自由選択<strong class="free">76.25%</strong>4,039 件</div><div>3回上限<strong class="cap">75.61%</strong>4,005 件</div></div>
+<div class="delta">上限を加えた差　<b class="free">-0.64 ポイント</b><br>95%区間　-0.89 ～ -0.40</div>
+<div class="cut">自由のみ成功 41　／　上限のみ成功 7<br>両方成功 3,998　／　両方未発見 1,251</div></div></div><div class="cards c5"><div class="card"><div class="kicker">3変数　／　追加5問まで　／　16,764件</div>
+<div class="flex"><div>自由選択<strong class="free">95.00%</strong>15,925 件</div><div>3回上限<strong class="cap">94.95%</strong>15,918 件</div></div>
+<div class="delta">上限を加えた差　<b class="free">-0.04 ポイント</b><br>95%区間　-0.26 ～ +0.17</div>
+<div class="cut">自由のみ成功 112　／　上限のみ成功 105<br>両方成功 15,813　／　両方未発見 734</div></div><div class="card"><div class="kicker">4変数　／　追加5問まで　／　5,297件</div>
+<div class="flex"><div>自由選択<strong class="free">79.55%</strong>4,214 件</div><div>3回上限<strong class="cap">79.14%</strong>4,192 件</div></div>
+<div class="delta">上限を加えた差　<b class="free">-0.42 ポイント</b><br>95%区間　-0.72 ～ -0.11</div>
+<div class="cut">自由のみ成功 43　／　上限のみ成功 21<br>両方成功 4,171　／　両方未発見 1,062</div></div></div><div class="cards c6"><div class="card"><div class="kicker">3変数　／　追加6問まで　／　16,764件</div>
+<div class="flex"><div>自由選択<strong class="free">95.93%</strong>16,081 件</div><div>3回上限<strong class="cap">96.25%</strong>16,136 件</div></div>
+<div class="delta">上限を加えた差　<b class="cap">+0.33 ポイント</b><br>95%区間　+0.17 ～ +0.50</div>
+<div class="cut">自由のみ成功 63　／　上限のみ成功 118<br>両方成功 16,018　／　両方未発見 565</div></div><div class="card"><div class="kicker">4変数　／　追加6問まで　／　5,297件</div>
+<div class="flex"><div>自由選択<strong class="free">81.74%</strong>4,330 件</div><div>3回上限<strong class="cap">81.48%</strong>4,316 件</div></div>
+<div class="delta">上限を加えた差　<b class="free">-0.26 ポイント</b><br>95%区間　-0.57 ～ +0.02</div>
+<div class="cut">自由のみ成功 38　／　上限のみ成功 24<br>両方成功 4,292　／　両方未発見 943</div></div></div></div>
+<p>3変数では、上限のために実際の入力が変わったのは16,764件のうち672件です。上限ありだけが成功した118件と、自由だけが成功した63件の差が55件です。4問で打ち切ると、自由選択が153件多く成功しました。</p>
+<p class="hint">初期発見13,444件も含めた3変数の発見率は自由97.74%、上限あり97.92%。未解決例での平均追加質問数は自由1.707問、上限あり1.717問です。反例のない2,560件で誤検出は0件でした。4変数は手持ちの仮説に正解がなく、6問での差の区間は0を含みます。</p>
+<details><summary>別の回数上限、学習器、エージェントの提案も比較する</summary><table><thead><tr><th>方式</th><th>3変数</th><th>4変数</th></tr></thead><tbody><tr><td>自由選択</td><td>95.93%</td><td>81.74%</td></tr><tr><td>毎回切り替え</td><td>95.50%</td><td>80.06%</td></tr><tr><td>最長2回</td><td>95.99%</td><td>81.06%</td></tr><tr><td>最長3回</td><td>96.25%</td><td>81.48%</td></tr><tr><td>最長4回</td><td>96.15%</td><td>81.59%</td></tr><tr><td>最長5回</td><td>95.66%</td><td>81.57%</td></tr><tr><td>初回の方向を維持</td><td>92.50%</td><td>78.54%</td></tr><tr><td>最初の3問の後に必ず交代</td><td>94.97%</td><td>80.22%</td></tr><tr><td>選抜済みの固定順序</td><td>96.06%</td><td>80.40%</td></tr><tr><td>観測を使う決定木</td><td>92.97%</td><td>77.87%</td></tr><tr><td>回数だけの決定木</td><td>95.50%</td><td>80.06%</td></tr><tr><td>比較相手あり・自由</td><td>95.73%</td><td>84.84%</td></tr><tr><td>比較相手あり・上限3</td><td>96.03%</td><td>84.86%</td></tr><tr><td>提案A・自由</td><td>95.92%</td><td>81.61%</td></tr><tr><td>提案A・上限3</td><td>96.25%</td><td>81.35%</td></tr><tr><td>提案B・自由</td><td>95.87%</td><td>81.90%</td></tr><tr><td>提案B・上限3</td><td>96.24%</td><td>81.57%</td></tr></tbody></table>
+<p class="hint">3問ずつ厳密に交代すると94.97%でした。途中で自由に移ることを許す最長3回と成績が異なります。選抜済みの固定順序は初回の方向をAとすると ABBBAA です。決定木は各状況で続行と切り替えを試した学習用データから選択を学びました。提案AとBは別々のエージェントが書いた各1件のプログラムで、同じ提案内で上限の有無を比較できます。</p></details>
+</section>
+<section><div class="kicker">02　／　事後分析</div><h2>4問目の答えが、6問目の証拠になる</h2>
+<p>3回上限だけが成功した118件すべてで、切り替えた質問に対する即時の反例予測は0票でした。うち<b>107件</b>では、その質問と最後の質問の答えを組み合わせると反例になりました。</p>
+<h3>同じ出題条件で結果が分かれた例</h3><div class="hint">配置 30004 ・ 真理値表 253　／　上段は入力番号、下段は出力</div>
+<div class="free"><b>自由選択</b>　未発見</div>
+<div class="trace"><div><span>235</span>1</div><div><span>115</span>1</div><div><span>109</span>1</div><div class="flag"><span>254</span>1</div><div><span>95</span>1</div><div><span>187</span>1</div></div>
+<div class="cap"><b>3回上限</b>　6問目で発見</div>
+<div class="trace"><div><span>235</span>1</div><div><span>115</span>1</div><div><span>109</span>1</div><div class="flag hi"><span>3</span>1</div><div><span>143</span>1</div><div class="hi"><span>183</span>0</div></div>
+<aside><p>入力3は <span class="mono">00000011</span>、入力183は <span class="mono">10110111</span> です。1だった桁はすべて残り、出力は1から0へ変わっています。4問目に3を調べたことが6問目に生きました。</p></aside>
+<p class="hint">逆の例もあります。同じ真理値表の配置30009では、自由選択が5問目に入力209で出力0を得て、既知の入力192の出力1と組にできました。上限ありはこの入力を聞かずに終わりました。反例予測がどれも0の方向では、予測が割れる質問を選ぶ仕様が効き得ます。</p></section>
+<section><div class="kicker">03　／　探索的追試 1</div><h2>「3回」という答えを教えずに選べるか</h2>
+<p>同じ方向に何回続いたかに応じて「票に任せる」「続ける」「変える」を組み合わせました。5段で243通り、到達できない段をまとめると実質63通りです。別の15,972件を採点し、合計発見数で選びました。</p>
+<aside><p><b>6問予算の首位は3回上限と同じ動作でした。</b> 15,314件に成功しました。4回上限は15,307件で、差は7件でした。選抜用の配置を4分割すると、どの部分でも同じ規則が首位になるわけではありません。</p></aside>
+<h3>さらに別の3変数16,088件で確認</h3><table><thead><tr><th>予算</th><th>選ばれた指示</th><th>選抜版</th><th>3回上限</th></tr></thead><tbody><tr><td>4問</td><td>2回後に続行</td><td>92.52%</td><td>91.78%</td></tr><tr><td>5問</td><td>2回後に転換</td><td>94.74%</td><td>94.52%</td></tr><tr><td>6問</td><td>3回後に転換</td><td>95.92%</td><td>95.92%</td></tr></tbody></table>
+<p>ほかの回数では票に任せます。6問予算では選抜版と3回上限の質問履歴が全件一致しました。固定の上限を持たない自由方式は95.37%でした。</p>
+<p class="hint">連続回数を数える仕組み、選択肢、成功基準は設計者が与えました。仕組みを発明する能力は測っていません。選抜には、各候補を別々に試すと約698万問に相当する計算を使いました。コードでは同じ履歴を共有しています。</p></section>
+<section><div class="kicker">04　／　探索的追試 2</div><h2>2問先まで考えると、上限の効果が逆転</h2>
+<p>新しい配置で1問目を共通にしました。2問目以降は、いま選べる二つの候補について、答えが0と1の両方の場合を仮定します。次に聞ける質問まで含めて、反例を得られる仮説数が多い方を選びました。先の正解は見せていません。</p>
+<h3>3変数　15,402件</h3><table><thead><tr><th>判断の範囲</th><th>自由選択</th><th>3回上限</th><th>差（pt）</th></tr></thead><tbody><tr><td>今の1問</td><td>95.01%</td><td><b>95.68%</b></td><td>+0.66</td></tr><tr><td>次の2問</td><td><b>96.46%</b></td><td>96.32%</td><td>-0.14</td></tr></tbody></table>
+<p>3回上限で、目先の1問を優先すると102件増え、2問を考慮すると21件減りました。上限の効果は<b>0.80ポイント低下</b>しました（差の差の95%区間 −1.01～−0.60）。</p>
+<h3>4変数　5,201件</h3><table><thead><tr><th>判断の範囲</th><th>自由選択</th><th>3回上限</th><th>差（pt）</th></tr></thead><tbody><tr><td>今の1問</td><td><b>83.12%</b></td><td>82.85%</td><td>-0.27</td></tr><tr><td>次の2問</td><td><b>82.79%</b></td><td>82.37%</td><td>-0.42</td></tr></tbody></table>
+<p>ここでは自由選択で今の1問を優先した条件が最も高く、先読みの利点は確認できません。上限の効果の変化も −0.15ポイントで、95%区間は −0.42～+0.12 です。</p>
+<p class="hint">差は「上限あり − 自由」のパーセントポイント。両方の観測上限は6問です。先読みに必要な計算は追加されます。3変数で、切り替え時に方向を無視して予測の割れる入力を選ぶ対照も95.72%に達しました。どの方向へ移るかに固有の効果かどうかは未確定です。</p>
+</section>
+<section><div class="kicker">05　／　選抜と確認</div><h2>その場で首位を選ぶと、どれだけ高く見えるか</h2>
+<p>32種類の固定順序を、選抜用の各配置で別々に競わせました。配置ごとの首位を同じ配置で評価すると、平均97.37%。選んだ順序を別の128配置で採点すると95.35%でした。厳密な3問交代を基準に配置の難易度差を引くと、首位の優位幅は平均3.20ポイント縮みました。</p>
+<p>この比較から、探索結果と新しいデータでの確認を分ける実益が読み取れます。事前登録の有無を無作為に割り付けた実験は行っていません。</p>
+<details open><summary>検証範囲と出典</summary>
+<p class="hint">3変数では236種類の非単調表を各配置で反復します。4変数は4変数すべてが必要で、両端から判断できない表を抽選します。95%区間は同じケースの差を保ち、配置を単位として10,000回復元抽出した値です。副次比較は探索的で、多重比較補正はしていません。主計画も各追試計画も手元で記録し、外部の時刻認証は受けていません。</p>
+<p class="hint">研究指示にある1案の変種を、同じ方向への質問に置き換えました。言語モデルが研究全体を行う場面や、人間同士の能力差には直接一般化できません。</p>
+<p class="hint"><a href="https://github.com/boijaaa/Epistemic-Exoskeleton/tree/44bc62c2baf22871ff48b6b634b89ab3ce3e1934/experiments/v03_pattern_stock">Epistemic Exoskeleton v0.3</a> の stock3 を使用。<a href="https://github.com/ZIB-IOL/The-Agentic-Researcher/blob/main/INSTRUCTIONS.md">The Agentic Researcher の実験手順</a>にある方向転換の指示を比較。<a href="https://github.com/bsiepe/ADEMP-PreReg">ADEMP-PreReg</a> の研究設計項目を参照（<a href="https://doi.org/10.1037/met0000695">Siepe et al., 2024</a>）。</p></details>
+</section><footer>同じフォルダーに、計画、原版コード、実行履歴、比較表、検算スクリプトを収録しています。</footer></main></html>

@@ -1,0 +1,9 @@
+actor,rep,split,pair,n,cycle,clean_pass,joint
+r,0,test,budget,50,41,50,41
+r,0,test,depth,57,39,57,39
+r,0,transfer,budget,52,52,52,52
+r,0,transfer,depth,53,53,53,53
+s,0,test,budget,50,45,50,45
+s,0,test,depth,57,46,57,46
+s,0,transfer,budget,52,52,52,52
+s,0,transfer,depth,53,53,53,53

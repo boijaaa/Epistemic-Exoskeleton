@@ -1,0 +1,4 @@
+# Keep the byte-level checks of the archived inputs and outputs portable.
+* text=auto eol=lf
+*.csv text eol=lf
+*.gz binary

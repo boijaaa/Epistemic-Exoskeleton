@@ -1,0 +1,27 @@
+{
+  "chosen_and_four_blocks": {
+    "4": [
+      "GSGGG",
+      "GWGGG",
+      "GGGGG",
+      "GSGGG",
+      "GGSGG"
+    ],
+    "5": [
+      "GWGGG",
+      "GWGGG",
+      "GSWGG",
+      "GGWGG",
+      "GWGGG"
+    ],
+    "6": [
+      "GGWGG",
+      "GSSWG",
+      "GSWGG",
+      "GGSWG",
+      "GGGWG"
+    ]
+  },
+  "discovery_cases": 15972,
+  "nominal_queries": 6977076
+}
