@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ハワト殿への資料</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+:root{--night:#16206e;--deep:#0e1650;--sand:#f6d98f;--pale:#fff4d6;--lie:#ff6b3d;--ink:#141a45}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--night);color:var(--pale);font:17px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;word-break:auto-phrase}
+h1,h2{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,7vw,52px)}h2{font-size:clamp(26px,5vw,38px)}
+p{margin:0;max-width:38em}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.in{max-width:1040px;margin:auto;display:grid;gap:22px}
+.sand{background:var(--sand);color:var(--ink)}.pale{background:var(--pale);color:var(--ink)}
+a{color:inherit}:focus-visible{outline:3px solid var(--lie);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.tool{display:grid;gap:20px}
+#field{display:grid;grid-template-columns:repeat(20,1fr);gap:clamp(2px,.7vw,7px);padding:0;margin:0}
+#field i{aspect-ratio:1;position:relative;display:block}
+#field i::before{content:"";position:absolute;inset:24%;border-radius:50%;background:var(--sand);opacity:.75}
+#field i.x::before{inset:-2% 38%;border-radius:2px;background:var(--lie);opacity:1;transform:rotate(45deg)}
+#field i.x::after{content:"";position:absolute;inset:-2% 38%;border-radius:2px;background:var(--lie);transform:rotate(-45deg)}
+.score{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.score b{font:400 clamp(44px,11vw,76px)/1 "Dela Gothic One",sans-serif;font-variant-numeric:tabular-nums}
+.score span{font-size:18px}
+.set{display:grid;gap:14px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{padding:0;margin-bottom:6px;font-weight:700}
+button{font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;min-height:46px;min-width:46px;padding:8px 16px;border:2px solid var(--sand);border-radius:8px;background:transparent;color:var(--pale);cursor:pointer}
+button:hover{background:#ffffff1c}
+button[aria-pressed=true]{background:var(--sand);color:var(--ink)}
+#again{background:var(--lie);border-color:var(--lie);color:var(--deep);justify-self:start}
+@media(min-width:820px){.tool{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:start}}
+</style>
+<header class="band"><div class="in">
+  <h1>1人ずつ疑うと、嘘2個で4割負けます</h1>
+  <p>ハワト殿。この紙は信用しなくて結構です。ボタンを押して、ご自分で計算してください。</p>
+  <div class="tool">
+    <div style="display:grid;gap:16px">
+      <div class="score" aria-live="polite"><b id="n">–</b><span id="say">計算中</span></div>
+      <div id="field" role="img" aria-label="200回の結果"></div>
+      <p>印1つが1回分。<b>ばつ印</b>は、無実の人を裏切り者だと信じた回です。</p>
+    </div>
+    <div class="set">
+      <fieldset id="lies"><legend>32個の証言に混ざった嘘</legend></fieldset>
+      <fieldset id="way"><legend>疑い方</legend></fieldset>
+      <fieldset id="who"><legend>嘘をつく場所</legend></fieldset>
+      <button id="again" type="button">もう200回やる</button>
+      <p id="why"></p>
+    </div>
+  </div>
+</div></header>
+
+<style>
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.flow li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;align-items:center}
+.flow svg{width:112px;height:84px;display:block}
+.flow b{display:block;font-size:19px;line-height:1.5}
+@media(min-width:820px){.flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}.flow li{grid-template-columns:1fr;align-items:start;gap:10px}.flow svg{width:168px;height:126px}}
+</style>
+<section class="band sand"><div class="in">
+  <h2>勝ち方は、出どころごと捨てること</h2>
+  <ol class="flow">
+    <li><svg viewBox="0 0 112 84" aria-hidden="true"><g stroke="#141a45" stroke-width="3" stroke-linejoin="round" fill="#fff4d6"><path d="M14 20h58v38H14z"/><path d="M14 20l29 22 29-22" fill="none"/></g><circle cx="80" cy="52" r="17" fill="#ff6b3d" stroke="#141a45" stroke-width="3"/><path d="M75 48c0-7 11-7 11 0 0 5-6 4-6 9M80 62v.5" fill="none" stroke="#141a45" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <div><b>誰の手を通ってきたか聞く</b>証言の中身より先に、出どころを書きとめます。</div></li>
+    <li><svg viewBox="0 0 112 84" aria-hidden="true"><g stroke="#141a45" stroke-width="3" stroke-linejoin="round" fill="#fff4d6"><path d="M26 12h52v32H26z"/><path d="M20 24h52v32H20z"/><path d="M14 36h52v32H14z"/><path d="M14 36l26 19 26-19" fill="none"/></g><path d="M14 12l64 58M78 12L14 70" stroke="#ff6b3d" stroke-width="8" stroke-linecap="round"/></svg>
+      <div><b>敵の手を通ったら、束で捨てる</b>嘘が2個でも100個でも、束は1つです。</div></li>
+    <li><svg viewBox="0 0 112 84" aria-hidden="true"><g fill="#141a45"><circle cx="22" cy="28" r="10"/><path d="M6 66c0-32 32-32 32 0z"/><circle cx="90" cy="28" r="10"/><path d="M74 66c0-32 32-32 32 0z"/></g><circle cx="56" cy="24" r="12" fill="#ff6b3d"/><path d="M37 70c0-38 38-38 38 0z" fill="#ff6b3d"/></svg>
+      <div><b>「絶対ない」と外した人を戻す</b>最初に候補から消した人も、もう一度疑います。</div></li>
+  </ol>
+  <p>弱点もあります。敵の手を通ったと気づけない証言が残れば、やはり負けます。</p>
+</div></section>
+
+<style>
+.two{display:grid;gap:44px}
+.ex{display:grid;gap:14px;align-content:start}
+.ex h3{font-size:21px;line-height:1.5;margin:0}
+table{border-collapse:separate;border-spacing:4px;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
+thead th:first-child{text-align:left}th{font-size:15px;line-height:1.4;font-weight:700;padding:4px}thead th+th{text-align:center}
+tbody th{text-align:left;white-space:nowrap}
+td{height:54px;text-align:center;font-weight:700;border-radius:6px;background:#f3e3b6}
+.bar{display:grid;gap:4px}.bar+.bar{margin-top:8px}
+.bar div{display:flex;align-items:center;gap:10px}
+.bar div i{display:block;height:22px;border-radius:0 4px 4px 0;background:var(--lie);min-width:2px}
+.bar div b{font-size:19px;font-variant-numeric:tabular-nums}
+.row32{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}
+.row32 i{aspect-ratio:1;border-radius:50%;background:#c9b271}.row32 i.x{background:var(--lie);border-radius:3px;transform:rotate(45deg) scale(.8)}
+.zero{display:flex;flex-wrap:wrap;gap:6px 36px}.zero b{display:block;font:400 48px/1.1 "Dela Gothic One",sans-serif}
+.note{font-size:15px}
+@media(min-width:820px){.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px}}
+</style>
+<section class="band pale"><div class="in">
+  <h2>こちらで先に数えた分</h2>
+  <div class="two">
+    <div class="ex">
+      <h3>疑う人数より嘘が多いと、負ける</h3>
+      <table id="t"><thead><tr><th scope="col">嘘の数</th><th scope="col">1人ずつ</th><th scope="col">2人ずつ</th><th scope="col">3人ずつ</th></tr></thead><tbody></tbody></table>
+      <p class="note">騙された割合。各欄1,000回、嘘の場所はでたらめ。</p>
+    </div>
+    <div class="ex">
+      <h3>喧嘩している2人も、両方嘘かもしれない</h3>
+      <div>
+        <div class="bar"><span>全部の2人組を疑う</span><div><i style="width:0"></i><b>0%</b></div></div>
+        <div class="bar"><span>「喧嘩中なら仲間じゃない」と外す</span><div><i style="width:48.7%"></i><b>48.7%</b></div></div>
+        <div class="bar"><span>嘘つきと喧嘩していた人を白にする</span><div><i style="width:71.7%"></i><b>71.7%</b></div></div>
+      </div>
+      <p class="note">騙された割合。1人ずつ疑うやり方をすり抜けた、互いに矛盾する嘘4,393通り。3本目は、2人のどちらが先にばれるかも分けて数えた。</p>
+    </div>
+    <div class="ex">
+      <h3>全員が口を合わせると、矛盾は消える</h3>
+      <div class="row32" id="r32" role="img" aria-label="32個の証言のうち24個が嘘"></div>
+      <div class="zero"><span><b>24個</b>32個のうちの嘘</span><span><b>0個</b>見つかった矛盾</span></div>
+      <p class="note">200組の真ん中の値。矛盾は200組とも0個。きれいにそろった証言ほど、安心の理由になりません。</p>
+    </div>
+    <div class="ex">
+      <h3>何個までなら耐えられるか</h3>
+      <table id="u"><thead><tr><th scope="col">証言の数</th><th scope="col">耐えられる嘘</th><th scope="col">運が悪いとき</th></tr></thead><tbody></tbody></table>
+      <p class="note">騙されず、本物も見逃さないと保証できる数。200組の真ん中の値と、最も少ない組の値。</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+dl{margin:0;display:grid;gap:14px}dl div{display:grid;gap:2px;padding-top:14px;border-top:2px solid #ffffff38}
+dt{font-weight:700;color:var(--sand)}dd{margin:0;max-width:40em}
+details{border-top:2px solid #ffffff38;padding-top:14px}summary{cursor:pointer;font-weight:700;color:var(--sand);min-height:44px;display:flex;align-items:center}
+summary::before{content:"＋";margin-right:8px}details[open] summary::before{content:"－"}details p+p{margin-top:12px}
+@media(min-width:820px){dl div{grid-template-columns:11em minmax(0,1fr);gap:20px}}
+</style>
+<footer class="band"><div class="in">
+  <h2>この資料の出どころ</h2>
+  <dl>
+    <div><dt>書いた者</dt><dd>クロード。そちらで禁止されている、考える機械です。</dd></div>
+    <div><dt>通った手</dt><dd>クロードから、茶色い鳥、ハワト殿の順です。銀食器は返すように言っておきます。</dd></div>
+    <div><dt>計算の中身</dt><dd><a href="https://github.com/boijaaa/Epistemic-Exoskeleton/tree/main/experiments/v08_impostor_line">計算のしかたと記録を、全部公開しています</a>。上のボタンは、このページの中で新しく計算しています。</dd></div>
+    <div><dt>怪しい所</dt><dd>計算した者と、検算した者が同じです。同じ思い違いをしていたら、両方とも間違えます。</dd></div>
+  </dl>
+  <details><summary>どうやって計算しているか</summary>
+    <p>実際に使っているのは人の証言ではなく、小さな論理の問題です。「aとbが両方1なら1」という決まりの答えを32個集めて、いくつかを反転させて嘘にします。入力の0を1に増やしただけで答えが1から0に落ちたら、矛盾と数えます。</p>
+    <p>嘘がなければ矛盾は起きません。だから、矛盾を見て「別の決まりが隠れている」と信じたら間違いです。この間違いを、ここでは「無実の人を裏切り者だと信じた」と読み替えています。</p>
+    <p>「2人ずつ疑う」は、どの2個を外しても矛盾が残るときだけ信じるやり方です。「出どころごと」は、嘘に敵の印がついていると分かっている場合で、印のある証言を全部外します。</p>
+  </details>
+  <p>捨てるなら、一度ご自分で200回やってからにしてください。</p>
+</div></footer>
+
+<script>{
+const $=i=>document.getElementById(i);
+const S={m:2,r:1,who:0,seed:4};
+const rnd=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pick=(R,n,k)=>{const a=[...Array(n).keys()];for(let i=0;i<k;i++){const j=i+Math.floor(R()*(n-i));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,k)};
+// 結論が間違いだとしたら必要な嘘の最少個数（矛盾の組を重ならないように最大いくつ取れるか）
+function need(ids,y){
+  const n=ids.length,mate=Array(n).fill(-1);
+  const below=ids.map((x,i)=>y[i]?ids.map((z,j)=>j).filter(j=>!y[j]&&(x&ids[j])===x):[]);
+  const go=(i,t)=>{for(const j of below[i])if(!t[j]){t[j]=1;if(mate[j]<0||go(mate[j],t)){mate[j]=i;return true}}return false};
+  let c=0;for(let i=0;i<n;i++)if(y[i]&&go(i,[]))c++;return c}
+function trial(R){
+  const [a,b]=pick(R,8,2),ids=pick(R,256,32),y=ids.map(x=>x>>a&1&x>>b);
+  const lie=L=>y.map((v,i)=>L.includes(i)?1-v:v);
+  if(S.r===9||!S.m)return false;
+  if(!S.who)return need(ids,lie(pick(R,32,S.m)))>S.r;
+  if(S.m<=S.r)return false;
+  for(let k=0;k<400;k++)if(need(ids,lie(pick(R,32,S.m)))>S.r)return true;
+  return false}
+const opts={lies:['m',[[0,'0個'],[1,'1個'],[2,'2個'],[3,'3個'],[4,'4個']]],way:['r',[[1,'1人ずつ'],[2,'2人ずつ'],[3,'3人ずつ'],[9,'出どころごと']]],who:['who',[[0,'でたらめ'],[1,'敵が選ぶ']]]};
+for(const [id,[key,list]] of Object.entries(opts))for(const [v,name] of list){
+  const b=document.createElement('button');b.type='button';b.textContent=name;b.dataset.k=key;b.dataset.v=v;b.id=key+v;
+  b.onclick=()=>{S[key]=v;draw()};$(id).append(b)}
+$('field').innerHTML='<i></i>'.repeat(200);
+function draw(){
+  const R=rnd(S.seed),out=Array.from({length:200},()=>trial(R)),n=out.filter(Boolean).length;
+  [...$('field').children].forEach((e,i)=>e.className=out[i]?'x':'');
+  $('field').setAttribute('aria-label',`200回のうち${n}回騙された`);
+  $('n').textContent=n+'回';$('say').textContent=n?'200回のうち、騙された回数':'200回やって、一度も騙されない';
+  document.querySelectorAll('button[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(S[b.dataset.k])===b.dataset.v));
+  $('why').textContent=S.r===9?'敵の手を通った証言を束で外したので、嘘が何個でも残りません。'
+    :!S.m?'嘘がなければ、矛盾も起きません。'
+    :S.m<=S.r?'嘘の数が、疑う人数以下です。嘘を全部いっぺんに外せる組み合わせが必ずあります。'
+    :S.who?'嘘が疑う人数より多く、場所も敵が選べます。これがいちばん危ない形です。'
+    :'嘘が疑う人数より多いので、残った嘘が互いにかばい合います。';
+}
+$('again').onclick=()=>{S.seed=Math.floor(Math.random()*1e9);draw()};
+const heat=v=>v?`background:color-mix(in srgb,#ff6b3d ${Math.round(18+v*.9)}%,#fff4d6)`:'';
+$('t').tBodies[0].innerHTML=[[1,0,0,0],[2,40.6,0,0],[3,67.9,23.4,0],[4,80.5,50.2,13.1]].map(([m,...v])=>`<tr><th scope="row">${m}個</th>${v.map(x=>`<td style="${heat(x)}">${x}%</td>`).join('')}</tr>`).join('');
+$('u').tBodies[0].innerHTML=[[32,2,0],[64,6,3],[128,15,10]].map(([a,b,c])=>`<tr><th scope="row">${a}個</th><td>${b}個</td><td>${c}個</td></tr>`).join('');
+$('r32').innerHTML=Array.from({length:32},(_,i)=>`<i${[2,7,11,14,17,22,26,31].includes(i)?'':' class="x"'}></i>`).join('');
+draw();
+}</script>
+</body>
+</html>
