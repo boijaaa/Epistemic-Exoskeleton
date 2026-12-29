@@ -10,7 +10,7 @@
 
     python diagonal_periods.py           測って results/diagonal_periods.csv に書く
     python diagonal_periods.py --check   測り直して保存済みの表と比べ、規則どおりに計算した模様とも見比べる。
-                                         no_walk_8.lean の定義が v0.9 と remaining_28.lean と同じ文かも調べる
+                                         no_walk_8.lean と last_9.lean の定義が、v0.9 と remaining_28.lean と同じ文かも調べる
 
 Python 3.12、標準ライブラリだけ。
 """
@@ -24,6 +24,7 @@ HERE = Path(__file__).resolve().parent
 V09 = HERE.parent / "v09_walk_this_way" / "oeis_empirical_15.lean"
 LEAN = HERE / "no_walk_8.lean"
 LEAN28 = HERE / "remaining_28.lean"
+LEAN9 = HERE / "last_9.lean"
 TABLE = HERE / "results" / "diagonal_periods.csv"
 RULES = (30, 45, 75)
 ZMAX = 63
@@ -132,13 +133,17 @@ def same_definitions():
     copies = ("CopiesRight", "CopiesLeft")
     a = definitions(LEAN, v09) == definitions(V09, v09) and None not in definitions(V09, v09)
     b = definitions(LEAN, copies) == definitions(LEAN28, copies) and None not in definitions(LEAN, copies)
-    return a and b
+    # last_9.lean は、規則・模様・背景が v0.9 と、斜めの列と写しの型が no_walk_8.lean と同じ文
+    c = definitions(LEAN9, ("rule", "cell", "bg")) == definitions(V09, ("rule", "cell", "bg"))
+    d = definitions(LEAN9, ("diag",) + copies) == definitions(LEAN, ("diag",) + copies)
+    e = None not in definitions(LEAN9, ("rule", "cell", "bg", "diag") + copies)
+    return a and b and c and d and e
 
 
 def check():
     ok = True
     if same_definitions():
-        print("no_walk_8.lean の定義は、v0.9 と remaining_28.lean と同じ文")
+        print("no_walk_8.lean と last_9.lean の定義は、v0.9 と remaining_28.lean と同じ文")
     else:
         print("定義の文が違う")
         ok = False
