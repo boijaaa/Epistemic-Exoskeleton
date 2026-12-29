@@ -8,13 +8,14 @@
        nested_shapes  どれだけ縮めて見ても、表にある形しか出てこない
   2. 規則 110、124、137、193 は、3100 段目から先、どのマスも前の段の写しになっている(14 節)
        settled        240 段前、213 段前、32 段前のどのマスの写しかを、位置だけで決める式
+       copies_both    そのため、両端とも、no_walk_8.lean と同じ意味の写しの型になる(15 節)
 
   ■ 確かめ方
        lean remaining_28.lean
      Lean 4.13.0。外部パッケージなし。1 分ほど。エラーが出ず、末尾の公理の一覧に sorryAx がなければ成立。
 
   ■ 人が読む所
-     1 節と 2 節の定義と、13 節と 14 節の定理の文。途中の証明は Lean が確かめる。
+     1 節と 2 節の定義と、13〜15 節の定理の文。途中の証明は Lean が確かめる。
 
   ■ 出典
      規則の番号の付け方は Wolfram による。1 節の定義は v0.9 の oeis_empirical_15.lean と同じ文。
@@ -1143,7 +1144,52 @@ theorem settled (R : Nat) (s : Int) (h : (R, s) ∈ [(110, 1), (137, 1), (124, -
   · simpa only [neg, mirror124] using settled110 check_110 t ht x
   · simpa only [neg, mirror193] using settled137 check_110 t ht x
 
-/-! ## 15. 例　規則 150 の、10 の 100 乗より 1 つ手前の段。中央から右へ 6 マス -/
+/-! ## 15. 写しの型を、斜めの列の言葉で言い直す -/
+
+/-- 写しの型(右端)。右端から z₀ マスより内側のどの斜めの列も、十分先の段では、a 段前の b マス右の写しになる。
+    no_walk_8.lean と同じ文。 -/
+def CopiesRight (R : Nat) : Prop :=
+  ∃ (a : Nat) (b : Int) (z₀ : Nat), 0 < a ∧ ∀ z : Nat, z₀ ≤ z → ∃ t₁ : Nat, ∀ t : Nat, t₁ ≤ t →
+    cell R (t + a) (((t + a : Nat) : Int) - z) = cell R t (((t + a : Nat) : Int) - z + b)
+
+/-- 写しの型(左端)。左端から z₀ マスより内側のどの斜めの列も、十分先の段では、a 段前の b マス左の写しになる。
+    no_walk_8.lean と同じ文。 -/
+def CopiesLeft (R : Nat) : Prop :=
+  ∃ (a : Nat) (b : Int) (z₀ : Nat), 0 < a ∧ ∀ z : Nat, z₀ ≤ z → ∃ t₁ : Nat, ∀ t : Nat, t₁ ≤ t →
+    cell R (t + a) ((z : Int) - ((t + a : Nat) : Int)) = cell R t ((z : Int) - ((t + a : Nat) : Int) - b)
+
+/-- 規則 110 の仲間は、両端とも、この意味で写しの型になる。 -/
+theorem copies_both (R : Nat) (hR : R ∈ [110, 137, 124, 193]) : CopiesRight R ∧ CopiesLeft R := by
+  have hR' : (R, (1 : Int)) ∈ [(110, 1), (137, 1), (124, -1), (193, -1)] ∨
+      (R, (-1 : Int)) ∈ [(110, 1), (137, 1), (124, -1), (193, -1)] := by
+    simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hR
+    rcases hR with rfl | rfl | rfl | rfl <;> decide
+  rcases hR' with h | h
+  · -- 左へ伸びる 110 と 137。右端は 240 段前の同じマス、左端は 32 段前の 32 マス右。
+    refine ⟨⟨240, 0, 0, by decide, fun z _ => ⟨13500 + 71 * z, fun t ht => ?_⟩⟩,
+      ⟨32, -32, 0, by decide, fun z _ => ⟨3100 + 71 * z, fun t ht => ?_⟩⟩⟩
+    · have := settled R 1 h (t + 240) (by omega) (((t + 240 : Nat) : Int) - z)
+      rw [if_pos (by omega), Int.one_mul, show t + 240 - 240 = t by omega] at this
+      rw [Int.add_zero]; exact this
+    · have := settled R 1 h (t + 32) (by omega) ((z : Int) - ((t + 32 : Nat) : Int))
+      rw [if_neg (by omega), if_pos (by omega), Int.one_mul, Int.one_mul, show t + 32 - 32 = t by omega] at this
+      rw [show (z : Int) - ((t + 32 : Nat) : Int) - -32 = (z : Int) - ((t + 32 : Nat) : Int) + 32 by omega]
+      exact this
+  · -- 右へ伸びる 124 と 193。左右が入れ替わる。
+    refine ⟨⟨32, -32, 0, by decide, fun z _ => ⟨3100 + 71 * z, fun t ht => ?_⟩⟩,
+      ⟨240, 0, 0, by decide, fun z _ => ⟨13500 + 71 * z, fun t ht => ?_⟩⟩⟩
+    · have := settled R (-1) h (t + 32) (by omega) ((z : Int) - ((t + 32 : Nat) : Int))
+      rw [if_neg (by omega), if_pos (by omega), show t + 32 - 32 = t by omega] at this
+      rw [show ((t + 32 : Nat) : Int) - z = -1 * ((z : Int) - ((t + 32 : Nat) : Int)) by omega,
+        show -1 * ((z : Int) - ((t + 32 : Nat) : Int)) + -32 = -1 * ((z : Int) - ((t + 32 : Nat) : Int) + 32) by omega]
+      exact this
+    · have := settled R (-1) h (t + 240) (by omega) (((t + 240 : Nat) : Int) - z)
+      rw [if_pos (by omega), show t + 240 - 240 = t by omega] at this
+      rw [show (z : Int) - ((t + 240 : Nat) : Int) = -1 * (((t + 240 : Nat) : Int) - z) by omega,
+        show -1 * (((t + 240 : Nat) : Int) - z) - 0 = -1 * (((t + 240 : Nat) : Int) - z) by omega]
+      exact this
+
+/-! ## 16. 例　規則 150 の、10 の 100 乗より 1 つ手前の段。中央から右へ 6 マス -/
 
 set_option exponentiation.threshold 1000 in
 example : (List.range 6).map (fun x => cell 150 (10 ^ 100 - 1) (x : Nat)) = [true, false, true, true, false, true] := by
@@ -1159,10 +1205,11 @@ example : (List.range 6).map (fun x => cell 150 (10 ^ 100 - 1) (x : Nat)) = [tru
     [true, false, true, true, false, true] := by by_kernel
   exact eq_of_beq this
 
-/-! ## 16. 使った公理の一覧　sorryAx が出なければ、証明に穴はない -/
+/-! ## 17. 使った公理の一覧　sorryAx が出なければ、証明に穴はない -/
 
 #print axioms nested_color
 #print axioms nested_shapes
 #print axioms settled
+#print axioms copies_both
 
 end Remaining
