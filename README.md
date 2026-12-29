@@ -178,3 +178,5 @@ Python 3.12 の標準ライブラリだけで、全8,400回の判断を別の方
 ```sh
 python experiments/v08_impostor_line/check.py
 ```
+
+「嘘は最大何個まで」の表は `tolerance.py`、「ライン切り」の表は `line_cut.py` が確かめながら作り直す（[v0.8 の再現手順](experiments/v08_impostor_line/#再現)）。
