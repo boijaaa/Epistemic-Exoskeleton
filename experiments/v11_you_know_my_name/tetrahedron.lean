@@ -18,13 +18,15 @@
   4. だから(4 節)
        odd_blocks           同じ色のかたまりは、どの段でも奇数の長さ
        no_wall              白・黒・黒・白の壁は、どの段にも現れない
+  5. 黒の背景に白 1 マスを置いて始めた規則 73 は、黒 1 マスから始めた規則 109 の白黒反転(5 節)
+       white73              規則 109 は 73 の白と黒を入れ替えた規則。規則 109 の模様は v0.9 で証明済み(足す型)
 
   ■ 確かめ方
        lean tetrahedron.lean
      Lean 4.13.0。外部パッケージなし。10 秒ほど。エラーが出ず、末尾の公理の一覧に sorryAx がなければ成立。
 
   ■ 人が読む所
-     定義の rule、cell と、上に挙げた定理の文。
+     定義の rule、cell、cellW と、上に挙げた定理の文。
 
   ■ 出典
      rule と cell は v0.9 の oeis_empirical_15.lean と同じ文。
@@ -183,6 +185,26 @@ theorem no_wall (t : Nat) (x : Int) :
   have hb : ¬ (x + 2) % 2 = 0 := of_decide_eq_false b.symm
   omega
 
+/-! ## 5. 白 1 マスから始めた規則 73 -/
+
+/-- 黒の背景に白 1 マスを置いて始めた模様。 -/
+def cellW (R : Nat) : Nat → Int → Bool
+  | 0, x => decide (x ≠ 0)
+  | t + 1, x => rule R (cellW R t (x - 1)) (cellW R t x) (cellW R t (x + 1))
+
+/-- 規則 109 は、規則 73 の白と黒を入れ替えた規則。 -/
+theorem swap73 : ∀ l c r : Bool, rule 73 l c r = !rule 109 (!l) (!c) (!r) := by decide
+
+/-- 黒の背景に白 1 マスを置いて始めた規則 73 は、黒 1 マスから始めた規則 109 の白黒反転。 -/
+theorem white73 : ∀ (t : Nat) (x : Int), cellW 73 t x = !cell 109 t x
+  | 0, x => by
+    simp only [cellW, cell]
+    by_cases h : x = 0 <;> simp [h]
+  | t + 1, x => by
+    simp only [cellW, cell]
+    rw [white73 t (x - 1), white73 t x, white73 t (x + 1), swap73]
+    simp only [Bool.not_not]
+
 end Tetra
 
 #print axioms Tetra.regular
@@ -193,3 +215,4 @@ end Tetra
 #print axioms Tetra.inv
 #print axioms Tetra.odd_blocks
 #print axioms Tetra.no_wall
+#print axioms Tetra.white73

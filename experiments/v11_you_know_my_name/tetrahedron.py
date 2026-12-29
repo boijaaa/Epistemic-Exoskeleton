@@ -16,6 +16,8 @@
   4. 規則 73 を 4000 段計算すると、白黒黒白の壁は 1 つもなく、同じ色のかたまりはどれも奇数の長さ。
      真ん中の ±200 マスで、2000〜4000 段のあいだに 1000 段以内のくり返しになる縦の列は、中央の 1 本だけ
   5. 正四面体のままの規則 105 では、3 段目に長さ 2 のかたまりが出る
+  6. 黒の背景に白 1 マスを置いて始めた規則 73 は、黒 1 マスから始めた規則 109 の白黒反転(2000 段まで)。
+     規則 109 の行は v0.9 の型(results/rules.csv)のとおりで、v0.11 の縮める見方 27 通りでは表ができない
 
 Python 3.12、標準ライブラリだけ。10 秒ほど。
 """
@@ -25,6 +27,7 @@ import re
 import sys
 from pathlib import Path
 
+import search_pictures
 from diagonal_periods import V09, definitions
 
 HERE = Path(__file__).resolve().parent
@@ -43,11 +46,14 @@ def icon(k):
     return "".join("■" if (k >> i) & 1 else "□" for i in (2, 1, 0))
 
 
-def run(R, T):
-    """黒 1 マスから T 段。各段を 1 つの整数のビットで持つ。ビット i はマス x = i - (T + 1)。"""
+def run(R, T, white=False):
+    """黒 1 マスから T 段(white なら、黒の背景に白 1 マス)。各段を 1 つの整数のビットで持つ。
+    ビット i はマス x = i - (T + 1)。"""
     W = 2 * T + 3
     mask = (1 << W) - 1
     row, b = 1 << (T + 1), 0
+    if white:
+        row, b = mask ^ row, 1
     rows = [row]
     for _ in range(T):
         L = ((row << 1) & mask) | b          # 左上のマス
@@ -183,6 +189,27 @@ def report():
     rows, W = run(105, 20)
     first = next((t, n) for t, row in enumerate(rows) for n in inner_runs(as_text(row, W)) if n % 2 == 0)
     claim(f"最初に偶数の長さのかたまりが出るのは {first[0]} 段目、長さ {first[1]}", first == (3, 2))
+
+    # 6. 白 1 マスから始めた規則 73
+    print("\n6. 白 1 マスから始めた規則 73")
+    T = 2000
+    w73, W = run(73, T, white=True)
+    b109, _ = run(109, T)
+    mask = (1 << W) - 1
+    claim("黒の背景に白 1 マスの規則 73 は、黒 1 マスの規則 109 の白黒反転(0〜2000 段)",
+          all(a == b ^ mask for a, b in zip(w73, b109)))
+    v09 = next(r for r in csv.DictReader((V09.parent / "results" / "rules.csv").open()) if r["rule"] == "109")
+    period, start = int(v09["period"]), int(v09["start"])
+
+    def expand(n):
+        return "".join(tok[1:-3] * n if tok.endswith(")^s") else tok for tok in v09["pattern"].split())
+
+    match = all(as_text(b109[t], W)[T + 1 - t:T + 2 + t] == expand((t - start) // period)
+                for t in range(start, T + 1, period))
+    claim(f"規則 109 の {start}+{period}s 段目の行は、v0.9 の型のとおり(2000 段まで)", match)
+    pic = search_pictures.Picture(109)
+    found = [view for view in search_pictures.VIEWS if search_pictures.zoom(pic, view)[0] is not None]
+    claim(f"規則 109 は、縮める見方 27 通りのどれでも表ができない(できた見方 {found})", found == [])
 
     print("\n" + ("すべて一致" if ok else "不一致あり"))
     return ok
