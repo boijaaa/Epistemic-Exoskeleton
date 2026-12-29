@@ -170,6 +170,7 @@ v0.9 で使ったのは、決まった段ごとに同じ語が1つずつ増え�
 
 - 入れ子になる規則の数（[57ページ](https://www.wolframscience.com/nks/p57--more-cellular-automata/)）、規則225の幅が平方根で広がること（[58ページ](https://www.wolframscience.com/nks/p58--more-cellular-automata/)）、規則110が約2780段で落ち着き、240段ごとのくり返しになること（[39ページ](https://www.wolframscience.com/nks/p39--the-need-for-a-new-intuition/)）は、Wolfram『A New Kind of Science』（2002）にある。
 - 規則60、90、150のように足し算だけで書ける規則では、模様の色が、位置の桁を読む有限の機械で決まることが証明されている。[Allouche ほか（1996）](https://webusers.imj-prg.fr/~jean-paul.allouche/ahps96.pdf)、[Rowland と Yassawi（2020）](https://arxiv.org/abs/1811.01256)。手順1の表は、この機械を模様から作ったものにあたる。
+- 手順1に近いやり方で、OEIS の証明のない式を証明した論文が先にある。[Cohen（2026年11月）](https://www.alphaxiv.org/abs/2612.certified-digit-automata-cellular-automata.pdf) は、位置と段の2進の桁を読む機械を計算した模様から推測し、始まりの段と、次の段への進み方を Lean 4 で確かめている。対象は、黒1マスから始めて平面に広がる非線形の規則で、証明した式は50個。ここで扱う横1列の256規則は、対象に入っていない。Lean のコードの多くを AI が書いた点も同じである。この論文は、v0.11 の証明を書いたあとに見つけた。
 - 規則22を有限個の黒マスから始めた模様は、[Gravner と Griffeath（2010）](https://doi.org/10.1007/s10955-010-0103-9) が調べている。
 - 規則110がどんな計算でもまねできることの証明は、[Cook（2004）](https://www.complex-systems.com/?p=2418)。
 - 規則30では、隣り合う2列が両方とも周期的になることはないと、Jen（1990）が証明している（[解説](https://mathworld.wolfram.com/Rule30.html)）。
