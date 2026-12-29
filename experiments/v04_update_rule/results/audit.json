@@ -1,0 +1,27 @@
+{
+  "evolution_by_epoch": [
+    140,
+    86,
+    65,
+    35,
+    27,
+    17,
+    14,
+    11
+  ],
+  "evolution_loss": 395,
+  "gp_selected_by_training": 22,
+  "systematic_by_epoch": [
+    131,
+    103,
+    82,
+    68,
+    42,
+    37,
+    19,
+    19
+  ],
+  "systematic_loss": 501,
+  "verified_operator_rows": 824,
+  "verified_xor8_rows": 600
+}
