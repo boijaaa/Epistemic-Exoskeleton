@@ -95,4 +95,14 @@ theorem rep_quota {m a k : Nat} (hm : 0 < m) (ha : m ≤ a)
   rwa [List.length_map,length_extend,length_anchors] at l
 
 #print axioms rep_quota
+
+theorem quota_of_list {m b : Nat} (hm : 0 < m) (hb : m ≤ b)
+    (f : Fin m × Fin b → Fin m × Fin b) (E : List Scene)
+    (hv : valid m b E) (hn : E.Nodup) (hb' : balanced m b E)
+    (h : ∀ x : Fin m × Fin b, f x = x ↔ (x.1.val,x.2.val) ∈ E) :
+    let R := (Recipe.scenes b m hm hb).filter (fun x => decide (f x = x))
+    R.length = E.length ∧
+      (R.map Prod.fst).Perm (R.map (fun x => (times b m hm hb).next x.1 x.2)) := by
+  have hr := pull_fixed hm hb f E hv hn h
+  exact ⟨by simpa using hr.length_eq, pull_balance hm hb hr hb'⟩
 end DigitLift

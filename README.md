@@ -235,7 +235,7 @@ v0.14 では、11進から先の×5以上の最短桁数が課題として残っ
 
 倍率が基数以上でも、0 を続けて繰り上がりを読み出すと、1問で筆算を決められる。全倍率の最短桁数を直接与える公式は未解決。
 
-[Lean 4.13.0 による証明](experiments/v15_general_multipliers/lean/)では、本編第3・4・9節の主要定理と、11進の×2〜×10の最短桁数を検証した。上の表の全基数にわたる最短性には、手書きの証明と有限検査も使っている。
+[Lean 4.13.0 による証明](experiments/v15_general_multipliers/lean/)で、上の表の全行を基数に上限を置かずに検証した。さらに、整数流による最小化と候補を同時に動かす探索が同じ最短値を返すこと、m ≥ 9 かつ b ≥ 64m² なら一意な分割の最大組数から最短値が決まることを証明した。[一般定理](experiments/v15_general_multipliers/lean/Results.lean)と、[×9〜×40の開始例を使う定理](experiments/v15_general_multipliers/lean/native/CheckedTable.lean)を分け、後者の有限表だけに `native_decide` を使っている。
 
 ## 再現と検算
 
@@ -375,5 +375,7 @@ python -B experiments/v15_general_multipliers/times_5_to_8/test.py
 Lean の検査にはリポジトリ全体と Lean 4.13.0 を使う。ルートで次を実行する。
 
 ```sh
-python -B experiments/v15_general_multipliers/lean/check_lean.py
+python -B experiments/v15_general_multipliers/lean/check_lean.py --with-table
 ```
+
+第7節の開始例2,192件を使う追加検査を省き、標準の3公理だけで検証する場合は `--with-table` を外す。

@@ -9,7 +9,7 @@
 | ×7 | b ≥ 8 | ⌈21b/2⌉+1 | 106 | 117 | 127 |
 | ×8 | b ≥ 9 | 12b+2 | 122 | 134 | 146 |
 
-⌈x⌉ は端数の切り上げです。以下は、既存の下界と構成定理に、本節以降で示す分割と帰納法を加えた**有限証明書つきの一般証明**です。ここで新たに示す分割と帰納法は Lean で形式化していません。
+⌈x⌉ は端数の切り上げです。以下は、既存の下界と構成定理に、本節以降で示す分割と帰納法を加えた**有限証明書つきの一般証明**です。同じ最短公式を Lean でも証明しました。Lean では複数の倍率に共通する分割から行を選ぶため、以下と異なる分割を使う場合があります。
 
 [計算機付きの解説](EE-AnyBase-5-8.html) はダウンロードしてブラウザで開けます。[例題と答え](examples.csv)・[検査結果](checks.csv) を収録し、検査方法を第9節に記しました。
 
@@ -247,4 +247,4 @@ python generate.py 257 7
 
 最初のコマンドは証明書と保存済みの全検査結果を照合します。2番目は一般構成、3番目は11進で個別に得た分割を v0.14 に渡した構成、4番目は大きい基数の例です。出力は通常の左からの表記です。36進を超えると1桁ずつ整数で区切ります。内部の `example` の戻り値は右端からの読み順です。入力と答えは `examples.csv` にも収めました。
 
-**範囲。** ここで扱うのは ×5,×6,×7,×8 を固定した任意基数です。×9 以上と複数桁の倍率は [v0.15 本編](https://github.com/boijaaa/Epistemic-Exoskeleton/tree/main/experiments/v15_general_multipliers/) で扱います。参照した Lean 定理の上に、手書きの証明と Python による有限証明書の検査を加えました。各倍率の全基数での下界と、11進の4件の最短性は [Lean](https://github.com/boijaaa/Epistemic-Exoskeleton/tree/main/experiments/v15_general_multipliers/lean/) でも検証しました。分割と帰納法全体の形式化、先行研究の網羅調査は行っていません。
+**範囲。** ここで扱うのは ×5,×6,×7,×8 を固定した任意基数です。×9 以上と複数桁の倍率は [v0.15 本編](https://github.com/boijaaa/Epistemic-Exoskeleton/tree/main/experiments/v15_general_multipliers/) で扱います。参照した Lean 定理の上に、手書きの証明と Python による有限証明書の検査を加えました。各倍率について b > m の全基数で成り立つ最短性と、11進の4件の個別の最短性は [Lean](https://github.com/boijaaa/Epistemic-Exoskeleton/tree/main/experiments/v15_general_multipliers/lean/) でも検証しました。一般の上界では開始例の確認から任意の回数の延長までを形式化しました。先行研究の網羅調査は行っていません。
