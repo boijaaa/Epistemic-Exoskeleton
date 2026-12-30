@@ -170,6 +170,16 @@ v0.9 の README は、37規則を入れ子22、不規則15と分けていた。�
 
 縮める見方と写しを探すやり方は、Claude が先に与えた。別の型が要ると、プログラムが自分で気づいたわけではない。入れ子の規則が24個あることと、規則110が約2780段で落ち着くことは、Wolfram の本に前から書かれている。規則73の外側が3段ごとにくり返すことも、観察としては書かれている。黒のかたまりが奇数の幅でしか現れないことも、Wolfram の本の注にある。規則30に足す型がないことは、Jen（1990）の結果からも出る。
 
+## v0.12　Against the Rule
+
+[残った2つの問題に立ち向かった記録](experiments/v12_against_the_rule/)。規則73の真ん中の荒れた所がいつか静まるかと、8規則に縮める見方の型が残っているか。**どちらも解けていない。** 代わりに、次の2つを [Lean](experiments/v12_against_the_rule/) で証明した。
+
+**規則73の真ん中と外側のあいだには、7段ごとに4マスずつ外へ動く壁があり、いつまでも崩れない。** 壁の内側を何に取りかえても、壁とその外側は変わらない。荒れた所の境目は、ちょうど 4t/7 になる。
+
+**規則30の仲間4規則に型があるなら、左端から数えた列のくり返しは、いまの見え方ほどゆっくりは伸びられない。** くり返しが初めて32段になるのは87,867列目、64段になるのは2,107,985,255列目で、段数が2倍になるあいだに列の番号は約2万4千倍になっている。この先もずっとこうだと示せれば、4規則に型はない。それは証明していない。
+
+列の番号は Wolfram の本に、64段の列は Cappallo（2026）に先に載っている。v0.11 で証明したことの一部が、規則30については先に証明されていたことも分かり、v0.11 の先行研究に書き足した。
+
 ## 再現と検算
 
 ### v0.1〜v0.3
@@ -254,4 +264,16 @@ lean experiments/v11_you_know_my_name/remaining_28.lean
 lean experiments/v11_you_know_my_name/no_walk_8.lean
 lean experiments/v11_you_know_my_name/last_9.lean
 lean experiments/v11_you_know_my_name/tetrahedron.lean
+```
+
+### v0.12
+
+Python 3.12 の標準ライブラリだけで、壁と、左端の列の表を計算し直す。64段の列だけは C で計算する。証明の検査には Lean 4.13.0 を使う。
+
+```sh
+python experiments/v12_against_the_rule/wall_check.py
+python experiments/v12_against_the_rule/left_columns.py --check
+lean experiments/v12_against_the_rule/wall73.lean
+lean experiments/v12_against_the_rule/left30.lean
+cc -O2 -o left_columns_64 experiments/v12_against_the_rule/left_columns_64.c && ./left_columns_64
 ```

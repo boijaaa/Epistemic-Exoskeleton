@@ -1,0 +1,7 @@
+period,first_column,column_per_period,source
+2,3,1.5,left_columns.py
+4,8,2.0,left_columns.py
+8,29,3.6,left_columns.py
+16,400,25.0,left_columns.py
+32,87867,2745.8,left_columns.py
+64,2107985255,32937269.6,"left_columns_64.c (lower bound), Cappallo 2026 (exact)"
