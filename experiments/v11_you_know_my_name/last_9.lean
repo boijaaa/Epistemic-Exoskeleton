@@ -14,7 +14,7 @@
   4. 規則 73 の外側(9 節)
        outer73              右端から z 列目(z ≥ 2)は、7z ≤ 3t となる段 t では、決まった模様 w73 になる
        outer73_left         左端からも同じ
-       stationary73         真ん中から 4t/7 マスより外側(端の 2 マスは除く)では、どのマスも 3 段前と同じ色
+       stationary73         真ん中から 4t/7 マスより外側では、端の 5 マスを除いて、どのマスも 3 段前と同じ色
        copies73             だから、両端とも写しの型になる
 
   ■ 確かめ方
@@ -1562,7 +1562,8 @@ theorem outer73 (z t : Nat) (hz : 2 ≤ z) (h : 7 * z ≤ 3 * t) : cell 73 t ((t
   obtain ⟨n, rfl⟩ : ∃ n, z = n + 2 := ⟨z - 2, by omega⟩
   exact (settle73 n).1 t (by omega)
 
-/-- 結果 5 のつづき。真ん中から 4/7 より外側(と、端の 2 マスより内側)では、どのマスも 3 段前と同じ色。 -/
+/-- 結果 5 のつづき。真ん中から 4/7 より外側では、端の 5 マスを除いて、どのマスも 3 段前と同じ色。
+    式の t は 3 段前のほうの段なので、そこでは端の 2 マスを除く形(x + 2 ≤ t)になっている。 -/
 theorem stationary73 (t : Nat) (x : Int) (h1 : 4 * (t : Int) + 12 ≤ 7 * x) (h2 : x + 2 ≤ t) :
     cell 73 (t + 3) x = cell 73 t x := by
   obtain ⟨z, hz⟩ : ∃ z : Nat, (z : Int) = (t : Int) - x := ⟨((t : Int) - x).toNat, by omega⟩

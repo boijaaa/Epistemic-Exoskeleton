@@ -1,5 +1,5 @@
 /-
-  1 マスから始めた「3 入力の規則」の行は、どの段でも同じ型で伸びる
+  1 マスから始めた「3 入力の規則」の行は、型の始まる段から先、ずっと同じ型で伸びる
 
   ■ 証明していること
   1. OEIS で「Empirical(経験則)」とだけ書かれ、証明が見当たらなかった 15 項目(8〜10 節)
@@ -8,7 +8,8 @@
        規則 109  A267206 A267207      規則 118  A267275 A267276
        規則 131  A267449 A267450      規則   3  A266074
        規則  22 とライフゲーム  A266382
-  2. 256 規則のうち 219 規則で、行の型が全部の段で成り立つこと(11 節)
+  2. 256 規則のうち 219 規則で、型の始まる段から先、1 周期ごとの行がずっと型どおりになること(11 節)
+       あいだの段も型で決まることは、11 節の catalogue_ok と 7 節の shapesOf_ok を合わせると言える
 
   ■ 確かめ方
        lean oeis_empirical_15.lean
@@ -1357,7 +1358,7 @@ theorem catalogue_size : catalogue.length = 219 := by decide
 
 theorem catalogue_ok : (catalogue.all fun c => (shapesOf c.1 c.2.1 c.2.2.1 c.2.2.2).isSome) = true := by decide
 
-/-- 一覧のどの規則でも、型は全部の段で成り立つ。 -/
+/-- 一覧のどの規則でも、T + p·s 段目の行は、どの s でも型の s 番目の語になる(T は型の始まる段、p は周期)。 -/
 theorem catalogue_rows (c : Nat × Nat × Nat × Shape) (hc : c ∈ catalogue) (s : Nat) :
     row c.1 (c.2.2.1 + c.2.1 * s) = ev c.2.2.2 s :=
   row_shape _ _ _ _ (List.all_eq_true.mp catalogue_ok c hc) s
