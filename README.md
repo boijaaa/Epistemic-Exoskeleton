@@ -184,7 +184,7 @@ v0.9 の README は、37規則を入れ子22、不規則15と分けていた。�
 
 [全256規則の分類と証明](experiments/v12_against_the_rule/classification/)を追加した。v0.9 の219規則に、規則110・124・137・193の4つが加わる。背景と違うマスの個数の増え方から24規則を除き、v0.11 で除いた8規則と合わせると、**型あり223、型なし32、未決1** となる。
 
-[分類表](experiments/v12_against_the_rule/classification/classification.csv)で未決なのは規則73だけ。もし足す型があるなら、周期は7の倍数で280以上となる（分類の時点では231以上で、[Project ボイジャー](experiments/v12_against_the_rule/voyager/)で壁の動き39回までのくり返しを除いて広げた）。縮小表の有無は別の問いである。
+[分類表](experiments/v12_against_the_rule/classification/classification.csv)で未決なのは規則73だけ。もし足す型があるなら、周期は7の倍数で287以上となる（分類の時点では231以上で、[Project ボイジャー](experiments/v12_against_the_rule/voyager/)で壁の動き40回までのくり返しを除いて広げた）。縮小表の有無は別の問いである。
 
 ## v0.13　Carry the One
 

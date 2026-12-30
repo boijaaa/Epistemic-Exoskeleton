@@ -1,6 +1,7 @@
 // 規則73の壁のすぐ内側の並びが、壁の動き k 回以下のくり返しに落ち着けるかを調べる。
 //   g++ -O3 -std=c++17 -o strip strip.cpp && ./strip 39 | diff - results/strip39.csv
 //   ./strip 40 1896 | diff - results/strip40.csv   (幅1896までで止める。10分ほど)
+//   ./strip 40 1000 right200.txt   (幅1000で残った窓の、右端200マスだけを書き出す。deep.cpp の出発点の確認用)
 // 調べ方は ../classification/wall73.py と同じ。窓の幅を2マスずつ左へ広げ、
 // 長さ k 以下の閉路に載る窓だけを残す。1つも残らなければ、その長さのくり返しはない。
 // 違いは2つ。長い整数を自前の配列で持つことと、幅120から先では閉路の長さを8マスごとに調べること。
@@ -70,5 +71,9 @@ int main(int ac, char** av) {
         S.clear(); for (int i = 0; i < n; i++) if (keep[i]) S.push_back(A[i]);
         printf("%d,%d,%zu,%s\n", w, n, S.size(), S.empty() ? "none" : full ? to_string(best).c_str() : "-"); fflush(stdout);
         if (S.empty()) break;
+        if (w == last && ac > 3) {      // 残った窓の右端200マス(壁に近い側)を、重なりを除いて書き出す
+            set<string> R; for (auto& x : S) { string t; for (int i = w - 200; i < w; i++) t += x.a[i / 64] >> (i % 64) & 1 ? '#' : '.'; R.insert(t); }
+            ofstream f(av[3]); for (auto& t : R) f << t << "\n";
+        }
     }
 }
