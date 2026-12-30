@@ -180,6 +180,12 @@ v0.9 の README は、37規則を入れ子22、不規則15と分けていた。�
 
 列の番号は Wolfram の本に、64段の列は Cappallo（2026）に先に載っている。v0.11 で証明したことの一部が、規則30については先に証明されていたことも分かり、v0.11 の先行研究に書き足した。
 
+### 補遺　256規則のうち、どれに「足す型」があるか
+
+[全256規則の分類と証明](experiments/v12_against_the_rule/classification/)を追加した。v0.9 の219規則に、規則110・124・137・193の4つが加わる。背景と違うマスの個数の増え方から24規則を除き、v0.11 で除いた8規則と合わせると、**型あり223、型なし32、未決1** となる。
+
+[分類表](experiments/v12_against_the_rule/classification/classification.csv)で未決なのは規則73だけ。もし足す型があるなら、周期は7の倍数で231以上となる。縮小表の有無は別の問いである。
+
 ## v0.13　Carry the One
 
 [例題1問に要る長さを調べた記録](experiments/v13_carry_the_one/)。v0.6 では、途中式つきで1回見せるだけで、足し算が全部決まる例題があった。答えだけでは、65,536問のどれも足りなかった。もっと長い例題なら、答えだけでも決まるのか。
@@ -319,6 +325,12 @@ python experiments/v12_against_the_rule/left_columns.py --check
 lean experiments/v12_against_the_rule/wall73.lean
 lean experiments/v12_against_the_rule/left30.lean
 cc -O2 -o left_columns_64 experiments/v12_against_the_rule/left_columns_64.c && ./left_columns_64
+```
+
+分類の補遺は Python の標準ライブラリで再検査する。`--repo` は v0.9 と v0.11 で公開した証明のデータも照合する。
+
+```sh
+python -B experiments/v12_against_the_rule/classification/check.py --repo
 ```
 
 ### v0.13
