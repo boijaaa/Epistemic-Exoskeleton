@@ -8,11 +8,12 @@
   2. 2〜10 進の足し算。答えだけの例題(3b² 桁)で答えが合う筆算は、足し算の 1 つだけ。
      左から読む筆算では 1 つも合わない。最後の 1 桁を削ると、別の筆算が残る
   3. 10 進のかけ算。×2〜×9 のそれぞれで、途中式つきの例題と、答えだけの例題。答えだけの例題で答えが合う筆算は、
-     本物の 1 つだけ。最後の 1 桁を削ると、別の筆算が残る
+     本物の 1 つだけ。最後の 1 桁を削ると、別の筆算が残る。桁数は always_even.md の下の限りとちょうど同じ
   4. 3 進の ×3 を、12 桁と 13 桁で全部。12 桁では 1 問も足りない
-  5. 途中式つきで最短の例題の数。式と、1 本ずつ数えた値(2〜6 進)
-  6. 黒 1 マスから始めた 256 規則の模様が、何種類に分かれるか。8 マスの輪 00010111 を 1 段だけ見ると、どうか
-  7. README にある表が、保存済みの結果と同じ
+  5. always_even.md の定理。数字が 4 種類のときを全部と、無作為に作った組
+  6. 途中式つきで最短の例題の数。式と、1 本ずつ数えた値(2〜6 進)
+  7. 黒 1 マスから始めた 256 規則の模様が、何種類に分かれるか。8 マスの輪 00010111 を 1 段だけ見ると、どうか
+  8. README にある表が、保存済みの結果と同じ
 
 2 進の足し算を桁数ごとに全部調べるのは exhaustive.c。
 
@@ -22,6 +23,7 @@ Python 3.12、標準ライブラリだけ。15 秒ほど。
 
 import csv
 import itertools
+import random
 import sys
 from collections import namedtuple
 from math import factorial
@@ -40,9 +42,9 @@ FOUND = {
     4: "143013551273339826673388862312660794442058771120809995565476",
     5: "517990033509670998160228247720936112844661848878536433704297735653494521005",
     6: "9204792361955987450135607873352720636539268678478354757113764290299288144401015184148225709",
-    7: "28507950106372428494264723371894451093865194811860404197840517619019277033833966467250686224355343689698112",
-    8: "157368925181552198322241175922727939640530885676502944093396362404848870058938032078531656170767291390511633993771387355401",
-    9: "9238768244422996126019521005177677511674203889834736220779812436681419269090602485443631855083904136105057258056715305894844583599976282709",
+    7: "9439134567842007826018711589936303537804297320408486069712025068528881413886687061444151646274923657547219",
+    8: "66094320213563374605030779013322526653894487855896898134774931762480510428821483810086179325311887257407453954855916619906",
+    9: "528074653462891696880304124570431766711555930801210328627818361139590753754719921428238404069897632541379248005466859434995050948266718705",
 }
 
 
@@ -194,6 +196,46 @@ def shorter_fails(m, word):
     return fitting(word[:-1], work(m, word[:-1])[1], m.states) != 1
 
 
+# ---- 下の限り(always_even.md)。m は記憶の種類、K は 1 桁の問題の種類 ----
+
+def most_groups(m, K):
+    """足りる例題で、グループの数の合計がとれる上の限り"""
+    if m == 1:
+        return K
+    if m % 2:
+        return m * most_groups(m - 1, K) // (m - 1)
+    return m - 1 + min(2 ** i + (K - 1 - i) * m // 2 for i in range(K))
+
+
+def least_digits(m, K):
+    return 1 + 2 * m * K - most_groups(m, K)
+
+
+def namings(H):
+    """グループへの名前の付け方の数(付けかえを除く)。H[r][p] は、記憶 r で数字 p が入るグループの番号。
+    定理を使わず、数字を 1 つずつ見て、名前が重ならないように付けていく"""
+    m, K = len(H), len(H[0])
+    name = {(r, H[r][0]): r for r in range(m)}
+
+    def place(p):
+        if p == K:
+            return 1
+        here = [(r, H[r][p]) for r in range(m)]
+        fixed = [name[g] for g in here if g in name]
+        if len(set(fixed)) < len(fixed):
+            return 0
+        free = [g for g in here if g not in name]
+        total = 0
+        for given in itertools.permutations([v for v in range(m) if v not in fixed]):
+            name.update(zip(free, given))
+            total += place(p + 1)
+        for g in free:
+            name.pop(g, None)
+        return total
+
+    return place(1)
+
+
 def text(digits):
     return "".join(map(str, reversed(digits)))
 
@@ -210,7 +252,7 @@ def check_examples():
             if shown == "working":
                 ok &= len(word) == 2 * b * b == len(set(zip(before, word)))
             else:
-                ok &= len(word) == 3 * b * b and only_one(m, word) and shorter_fails(m, word)
+                ok &= len(word) == 3 * b * b == least_digits(2, b * b) and only_one(m, word) and shorter_fails(m, word)
                 ok &= fitting(word[::-1], answer[::-1], 2) == 0
             rows.append({"method": "addition", "base": b, "shown": shown, "digits": len(word), "first": a, "second": c, "answer": z})
     print("足し算の例題 2〜10進", "よし" if ok else "だめ")
@@ -224,7 +266,7 @@ def check_examples():
             if shown == "working":
                 good &= len(word) == 10 * j == len(set(zip(before, word)))
             else:
-                good &= len(word) >= 15 * j and only_one(m, word) and shorter_fails(m, word)
+                good &= len(word) == least_digits(j, 10) and only_one(m, word) and shorter_fails(m, word)
             rows.append({"method": "multiplication", "base": 10, "shown": shown, "digits": len(word),
                          "first": text(word), "second": j, "answer": text(answer)})
     print("かけ算の例題 10進の×2〜×9", "よし" if good else "だめ")
@@ -248,9 +290,48 @@ def check_times3_base3():
 
         walk([], 0, 0)
         counts[n] = hits
-    ok = counts[12] == 0 and counts[13] > 0
+    ok = counts[12] == 0 and counts[13] > 0 and least_digits(3, 3) == 13
     print(f"3進の×3　12桁 {counts[12]}問、13桁 {counts[13]:,}問", "よし" if ok else "だめ")
     return ok, counts
+
+
+def check_even(tries=60):
+    """数字が 4 種類のときは、付け方がただ 1 つになる組を全部。ほかは、境目ちょうどと 1 つ下の組を無作為に"""
+    every = sorted({tuple(sorted(set(w), key=w.index).index(c) for c in w) for w in itertools.product(range(4), repeat=4)})
+    every = [h for h in every if max(h) > 0]                    # 2 グループ以上の分け方 14 通り
+    best = {}
+
+    def grow(H, start):
+        if len(H) > 1:
+            best[len(H)] = max(best.get(len(H), 0), sum(max(h) + 1 for h in H))
+        for i in range(start, len(every)):
+            if not H or namings(H + [every[i]]) == 1:           # 一部がただ 1 つでなければ、足してもただ 1 つにならない
+                grow(H + [every[i]], i + 1)
+
+    grow([], 0)
+    whole = best == {m: most_groups(m, 4) for m in range(2, 8)}
+    rng = random.Random(1)
+    odd = {0: 0, 1: 0}
+    seen = {0: 0, 1: 0}
+    for m, K in ((2, 4), (2, 6), (2, 8), (4, 3), (4, 4), (4, 5), (4, 6), (6, 3), (6, 4), (6, 5), (8, 3), (8, 4)):
+        for below in (0, 1):
+            for _ in range(tries):
+                groups = [1] * m                                # 合計が、定理の境目(1 つ下なら、足りる組の限り)になるように配る
+                while sum(groups) < most_groups(m, K) + 1 - below:
+                    r = min(rng.sample(range(m), 2), key=lambda x: groups[x])
+                    if groups[r] < K:
+                        groups[r] += 1
+                H = []
+                for g in groups:
+                    h = list(range(g)) + [rng.randrange(g) for _ in range(K - g)]
+                    rng.shuffle(h)
+                    H.append(h)
+                seen[below] += 1
+                odd[below] += namings(H) % 2
+    ok = whole and odd[0] == 0 and odd[1] > 0
+    print(f"必ず偶数　数字4種類を全部調べると、限りと{'一致' if whole else '合わない'}。境目ちょうど {seen[0]}組のうち奇数 {odd[0]}、"
+          f"1つ下 {seen[1]}組のうち奇数 {odd[1]}", "よし" if ok else "だめ")
+    return ok
 
 
 def shortest(b):
@@ -326,7 +407,7 @@ def check_readme(rows, counts, kinds, alone):
     for r in rows:
         if r["method"] == "multiplication" and r["shown"] == "answer":
             j = r["second"]
-            want.append(f"| ×{j} | {10 * j} | {15 * j} | {r['digits']} |")
+            want.append(f"| ×{j} | {10 * j} | {r['digits']} |")
     small = next(r for r in rows if r["base"] == 2 and r["shown"] == "answer")
     want += [small["first"], small["second"], small["answer"], f"13桁では{counts[13]:,}問", f"{kinds}種類", f"{alone}規則"]
     missing = [x for x in want if x not in readme]
@@ -338,6 +419,7 @@ def main():
     ok, rows = check_examples()
     good, counts = check_times3_base3()
     ok &= good
+    ok &= check_even()
     ok &= check_count()
     good, kinds, alone = check_rules()
     ok &= good
