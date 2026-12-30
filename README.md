@@ -192,9 +192,22 @@ v0.9 の README は、37規則を入れ子22、不規則15と分けていた。�
 
 **答えだけでも決まる。ただし、途中式つきのちょうど1.5倍の長さが要る。** 2以上のすべての b について、[Lean](experiments/v13_carry_the_one/one_example.lean) で証明した。余分に要る桁は、途中式なら見えている繰り上がりの1を、答えだけから見分けるために使われる。引き算も同じ桁数で、読む向きを知らなくても変わらない。
 
-10進の1桁のかけ算では、答えだけで足りる最短は、×2から×9まで30、45、60、75、91、106、122、138桁になる。繰り上がりの種類が偶数のとき、短すぎる例題で足りないのは、答えに合う筆算の数も偶数になるからである。本物が1つあるので、別の筆算がもう1つは残る。種類が奇数だと、筆算の数が奇数になることもある。だから1つ除いて、残りの偶数個に同じことを使う（[証明の説明](experiments/v13_carry_the_one/always_even.md)）。これも [Lean](experiments/v13_carry_the_one/multiplication.lean) で証明した。3進から9進までの28種類のかけ算でも、同じ式の桁数がちょうど最短になる。×2は、何進でもちょうど 3b 桁になる（[Lean](experiments/v13_carry_the_one/one_example.lean) の doubling_both）。まだ分からないのは、11進から先の×3以上である。
+10進の1桁のかけ算では、答えだけで足りる最短は、×2から×9まで30、45、60、75、91、106、122、138桁になる。繰り上がりの種類が偶数のとき、短すぎる例題で足りないのは、答えに合う筆算の数も偶数になるからである。本物が1つあるので、別の筆算がもう1つは残る。種類が奇数だと、筆算の数が奇数になることもある。だから1つ除いて、残りの偶数個に同じことを使う（[証明の説明](experiments/v13_carry_the_one/always_even.md)）。これも [Lean](experiments/v13_carry_the_one/multiplication.lean) で証明した。3進から9進までの28種類のかけ算でも、同じ式の桁数がちょうど最短になる。×2は、何進でもちょうど 3b 桁になる（[Lean](experiments/v13_carry_the_one/one_example.lean) の doubling_both）。×3と×4は [v0.14](experiments/v14_elementary_my_dear/) で決まった。まだ分からないのは、11進から先の×5以上である。
 
 記憶が1ビット（×j のかけ算なら j 種類）だと知っていることが前提で、最短の例題は、いちばん都合よく選んだものである。有名な未解決問題ではなく、v0.6 から出てきた問いになる。かけ算のほうは、組み合わせの数学で Sivashankar（2023）が調べている問題と同じ形をしている。
+
+## v0.14　Elementary, My Dear
+
+[例題を、探さずに作る記録](experiments/v14_elementary_my_dear/)。v0.13 では、かけ算の最短の例題を1問ずつ計算で探していた。だから、11進から先のことは言えなかった。何進でも通用する作り方はあるのか。
+
+| b進のかけ算で、答えだけで足りる最短の桁数 | 桁数 | 証明した範囲 |
+|---|---:|---|
+| ×3 | 9b/2（端数切り捨て） | 4進から先のすべて |
+| ×4 | 6b | 5進から先のすべて |
+
+**作り方があった。** ×3では、数字を2つずつ組にして、互いを手がかりにする。×4では、数字を鎖のように並べて、1つ前の数字に残った疑いを次の数字が消す。あとは一筆書きで1問にまとめる。すべての b について [Lean](experiments/v14_elementary_my_dear/any_base.lean) で証明した。
+
+11進から先の×5以上は、まだ分からない。一筆書きで1問にまとめる所はほかのかけ算にも使えるが、むだのない並べ方が見つかっていない。
 
 ## 再現と検算
 
@@ -303,4 +316,13 @@ lean experiments/v13_carry_the_one/one_example.lean
 lean experiments/v13_carry_the_one/multiplication.lean
 python experiments/v13_carry_the_one/check.py
 cc -O2 -o exhaustive experiments/v13_carry_the_one/exhaustive.c && ./exhaustive 13
+```
+
+### v0.14
+
+Python 3.12 の標準ライブラリだけで、例題を作り、答えに合う筆算がほかにないことを確かめる。証明の検査には Lean 4.13.0 を使う（2分ほど）。
+
+```sh
+lean experiments/v14_elementary_my_dear/any_base.lean
+python experiments/v14_elementary_my_dear/recipe.py
 ```
