@@ -207,7 +207,21 @@ v0.9 の README は、37規則を入れ子22、不規則15と分けていた。�
 
 **作り方があった。** ×3では、数字を2つずつ組にして、互いを手がかりにする。×4では、数字を鎖のように並べて、1つ前の数字に残った疑いを次の数字が消す。あとは一筆書きで1問にまとめる。すべての b について [Lean](experiments/v14_elementary_my_dear/any_base.lean) で証明した。
 
-11進から先の×5以上は、まだ分からない。一筆書きで1問にまとめる所はほかのかけ算にも使えるが、むだのない並べ方が見つかっていない。
+v0.14 では、11進から先の×5以上の最短桁数が課題として残った。一筆書きで1問にまとめる所は、ほかのかけ算にも使える。
+
+## v0.15　答えだけで、何倍の筆算まで決まるか
+
+[×9から任意の倍率への拡張](experiments/v15_general_multipliers/)では、v0.13 の下界と v0.14 の一筆書きを使った。繰り上がりの種類を倍率 m と同じ数に固定し、最後の繰り上がりを見せずに、1問の答えだけで筆算を決める。
+
+| 倍率 | 基数 b | 最短の桁数 |
+|---|---|---|
+| ×9 | 10進以上 | ⌊27b/2⌋ + 3 |
+| ×10 | 11進以上の奇数基数 | 15b + 4 |
+| ×10 | 12進以上の偶数基数 | 15b + 4 または 15b + 5 |
+
+**11進では×9が151桁、×10が169桁。** [例題と答え](experiments/v15_general_multipliers/examples.csv)から、記憶の名前を除いて候補が1通りになることを確かめた。×9〜×40 では2,192件の開始例を計算で検査し、基数を 2m ずつ増やす帰納法で全基数 b > m に延ばした。[下界との差](experiments/v15_general_multipliers/gaps.csv)が正なら、この構成だけでは最短と決まらない。
+
+倍率が基数以上でも、0 を続けて繰り上がりを読み出すと、1問で筆算を決められる。全倍率の最短桁数を直接与える公式は未解決。今回の証明には数学的な議論と有限検査を用い、新しい部分は Lean で形式化していない。
 
 ## 再現と検算
 
@@ -325,4 +339,14 @@ Python 3.12 の標準ライブラリだけで、例題を作り、答えに合�
 ```sh
 lean experiments/v14_elementary_my_dear/any_base.lean
 python experiments/v14_elementary_my_dear/recipe.py
+```
+
+### v0.15
+
+Python 3.10 以上の標準ライブラリで、有限証明書と例題を検査する。[計算機付きの解説](experiments/v15_general_multipliers/EE-General-9-plus.html)はダウンロードしてブラウザで開く。[再現用 ZIP](experiments/v15_general_multipliers/EE-General-9-plus.zip) にも同じ検査と解説を収録した。
+
+```sh
+python -B experiments/v15_general_multipliers/check.py
+python -B experiments/v15_general_multipliers/universal.py 11 9
+python -B experiments/v15_general_multipliers/multi.py 2 9
 ```
