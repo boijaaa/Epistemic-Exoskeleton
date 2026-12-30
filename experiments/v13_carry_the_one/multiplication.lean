@@ -8,7 +8,8 @@
   ■ 証明していること
   1. with_working   10進の ×2 から ×9 まで、途中式つきなら 10j 桁より短い例題では足りず、
                     ちょうど 10j 桁で足りる例題がある
-  2. answer_only    答えだけなら、最短は ×2 から順に 30、45、60、75、91、106、122、138 桁。
+  2. answer_only    3進から10進まで、1桁の数をかける36種類の全部で、答えだけで足りる最短の桁数。
+                    10進なら ×2 から順に 30、45、60、75、91、106、122、138 桁。
                     これより短い例題では足りず、ちょうどこの桁数で足りる例題がある
   3. times_lower_even、times_lower_odd
                     b進の ×j(2 ≦ j ≦ b)で、これより短いと足りない、という限りの式
@@ -16,11 +17,11 @@
   5. times_correct  ここで定義した筆算が、本当のかけ算になっていること
 
   ■ 証明していないこと
-     3 の式の桁数で足りる例題が、10進のほかにもいつもあるかどうかと、最短の例題の数。
+     3 の式の桁数で足りる例題が、11進から先にもいつもあるかどうかと、最短の例題の数。
 
   ■ 確かめ方
        lean multiplication.lean
-     Lean 4.13.0。外部パッケージなし。1分ほど。
+     Lean 4.13.0。外部パッケージなし。1分半ほど。
      エラーが出ず、末尾の公理の一覧に sorryAx がなければ成立。
 
   ■ 人が読む所
@@ -2488,14 +2489,14 @@ theorem times_good (b j : Nat) (hj : 0 < j) (hjb : j ≤ b) : Good (times b j hj
     · omega
     · rw [Nat.succ_mul]; omega
 
-/-- 数 `N` の下 `n` 桁。右端の桁から並べる -/
-def digitsOf : Nat → Nat → List (Fin 10)
+/-- `N` の下 `n` 桁を、b進の数字とみて、右端の桁から並べる。b進の数を、10進の数と同じ見た目で書けるようにしたもの -/
+def digitsOf (b : Nat) (hb : 0 < b) : Nat → Nat → List (Fin b)
   | 0, _ => []
-  | n + 1, N => ⟨N % 10, Nat.mod_lt _ (by decide)⟩ :: digitsOf n (N / 10)
+  | n + 1, N => ⟨N % 10 % b, Nat.mod_lt _ hb⟩ :: digitsOf b hb n (N / 10)
 
-theorem digitsOf_length : ∀ n N, (digitsOf n N).length = n
+theorem digitsOf_length (b : Nat) (hb : 0 < b) : ∀ n N, (digitsOf b hb n N).length = n
   | 0, _ => rfl
-  | n + 1, N => by simp [digitsOf, digitsOf_length n]
+  | n + 1, N => by simp [digitsOf, digitsOf_length b hb n]
 
 /-- 途中式つきの例題のかけられる数。下 10×j 桁を使う -/
 def workingExample : Nat → Nat
@@ -2509,93 +2510,27 @@ def workingExample : Nat → Nat
   | 9 => 10122031233041423440515253455061626364566071727374756770818283848586788091929394959697899
   | _ => 0
 
-/-- 答えだけで足りる、最短の桁数 -/
-def answerDigits : Nat → Nat
-  | 2 => 30
-  | 3 => 45
-  | 4 => 60
-  | 5 => 75
-  | 6 => 91
-  | 7 => 106
-  | 8 => 122
-  | 9 => 138
-  | _ => 0
-
-/-- 答えだけの例題のかけられる数。下 `answerDigits j` 桁を使う -/
-def answerExample : Nat → Nat
-  | 2 => 5678990180270360450403020100
-  | 3 => 329233050126643568119634972101340679683878756
-  | 4 => 674565599908021177850244497066213268883376628933372155310341
-  | 5 => 500125494356537792407334635878848166448211639027742822061899076905330099715
-  | 6 => 9075228414815101044418829920924673117574538748768629356360272533787065310547895591632974029
-  | 7 => 9127457563294726461514441607866883141888258605202179606848040237924087353036399851178106287002487654319349
-  | 8 => 60991661955845935470475278811352397168001838412882401508426713947743189869855878449835662522331097703050647336531202349066
-  | 9 => 507817662849050599434958664500842973145236798960404832824129917457357095931163818726823012108039555117667134075421403088696198264356470825
-  | _ => 0
-
-/-- 名前をそろえる数字 -/
-def startDigit : Nat → Nat
-  | 2 => 4
-  | 3 => 4
-  | 4 => 4
-  | 5 => 3
-  | 6 => 0
-  | 7 => 2
-  | 8 => 2
-  | 9 => 2
-  | _ => 0
-
-/-- 場合分けの順番。(記憶, その記憶のグループの1つに入っている数字) を、名前を決めていく順に並べたもの -/
-def order : Nat → List (Nat × List Nat)
-  | 2 => [
-      (0, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), (1, [4]), (1, [8]), (1, [5]), (1, [9]), (1, [6]), (1, [0]),
-      (1, [7]), (1, [3]), (1, [1]), (1, [2])]
-  | 3 => [
-      (0, [4]), (1, [1, 4, 6, 2, 9]), (2, [3, 7, 4]), (0, [0, 2, 3, 8]), (2, [0, 5, 9]), (0, [7, 9]),
-      (2, [6, 8]), (1, [7]), (0, [1, 5]), (1, [8]), (2, [1]), (0, [6]), (2, [2]), (1, [5]), (1, [0]), (1, [3])]
-  | 4 => [
-      (0, [2, 3, 4]), (1, [2, 4]), (2, [1, 4, 6]), (3, [4]), (3, [2, 6, 8]), (1, [0, 1, 3, 8, 9]),
-      (0, [0, 6, 7]), (2, [2]), (3, [1, 7]), (2, [0, 5, 7]), (1, [6]), (0, [5, 8]), (1, [7]), (0, [1]),
-      (2, [8]), (3, [0]), (3, [5, 9]), (2, [3, 9]), (0, [9]), (1, [5]), (3, [3])]
-  | 5 => [
-      (0, [0, 3, 5]), (1, [3, 4, 6]), (2, [3]), (3, [0, 2, 3]), (4, [3, 6, 9]), (2, [0, 6]), (3, [5, 6]),
-      (2, [4, 5, 8]), (0, [2, 4, 9]), (4, [2, 4]), (1, [2, 8]), (4, [0, 8]), (3, [1, 4]), (2, [2]),
-      (0, [1, 8]), (1, [0]), (3, [7, 8]), (2, [7, 9]), (1, [1, 9]), (4, [1, 7]), (1, [5, 7]), (2, [1]),
-      (4, [5]), (0, [7]), (3, [9]), (0, [6])]
-  | 6 => [
-      (0, [0, 3, 5]), (1, [0, 2, 3, 6, 8]), (2, [0, 4]), (3, [0, 2, 4]), (4, [0, 1]), (5, [0, 9]),
-      (5, [1, 3, 4, 7]), (2, [1, 2, 5]), (4, [3, 4]), (0, [4, 6]), (4, [5, 8, 9]), (3, [3, 9]), (2, [6, 9]),
-      (0, [8, 9]), (3, [1, 8]), (5, [2, 5]), (2, [7, 8]), (4, [2, 6]), (3, [6, 7]), (1, [4]), (1, [5, 7]),
-      (0, [1, 7]), (0, [2]), (5, [6]), (4, [7]), (5, [8]), (3, [5]), (1, [1]), (1, [9]), (2, [3])]
-  | 7 => [
-      (0, [0, 2, 4]), (1, [1, 2]), (2, [0, 2]), (3, [2, 3]), (4, [2, 7]), (5, [2, 5]), (6, [2, 5, 7]),
-      (4, [0, 3, 5]), (5, [0, 1, 3]), (3, [0, 1]), (1, [0, 9]), (6, [0, 4, 6, 8]), (2, [1, 4]), (1, [3, 4]),
-      (3, [4, 5]), (4, [1, 8, 9]), (2, [5, 8]), (0, [5, 9]), (1, [5, 6]), (0, [3, 8]), (2, [3, 6]),
-      (0, [1, 6]), (5, [4, 7]), (3, [6, 7]), (1, [7, 8]), (2, [7, 9]), (5, [6, 9]), (3, [8, 9]), (6, [9]),
-      (6, [3]), (5, [8]), (4, [6]), (4, [4]), (6, [1]), (0, [7])]
-  | 8 => [
-      (0, [0, 2, 4]), (1, [0, 2]), (2, [2, 7]), (3, [1, 2]), (4, [2, 3]), (5, [2, 5]), (6, [2]),
-      (7, [2, 5, 7]), (6, [0, 1, 3, 5, 7]), (2, [0, 3, 5]), (5, [0, 1, 3]), (4, [0, 1]), (3, [0, 9]),
-      (7, [0, 4, 6, 8]), (1, [1, 4]), (3, [3, 4]), (4, [4, 5]), (2, [1, 8, 9]), (1, [5, 8]), (0, [5, 9]),
-      (3, [5, 6]), (0, [3, 8]), (1, [3, 6]), (0, [1, 6]), (5, [4, 7]), (4, [6, 7]), (3, [7, 8]), (1, [7, 9]),
-      (6, [4, 9]), (0, [7]), (5, [6, 9]), (4, [8, 9]), (7, [1]), (2, [4]), (6, [6, 8]), (5, [8]), (7, [3]),
-      (7, [9]), (2, [6])]
-  | 9 => [
-      (0, [2]), (1, [2, 7]), (2, [0, 2]), (3, [2, 5]), (4, [0, 2, 4]), (5, [1, 2]), (6, [2, 3]),
-      (7, [0, 2, 4, 6, 9]), (8, [2, 5, 7]), (0, [0, 1, 3, 5, 7]), (1, [0, 3, 5]), (3, [0, 1, 3]), (6, [0, 1]),
-      (8, [0, 4, 6, 8]), (5, [0, 9]), (2, [1, 4]), (5, [3, 4]), (6, [4, 5]), (1, [1, 8, 9]), (4, [1, 6]),
-      (7, [1, 8]), (4, [3, 8]), (2, [5, 8]), (2, [3, 6]), (5, [5, 6]), (3, [4, 7]), (6, [6, 7]), (5, [7, 8]),
-      (4, [5, 9]), (2, [7, 9]), (7, [3, 7]), (0, [4, 9]), (3, [6, 9]), (4, [7]), (0, [6, 8]), (6, [8, 9]),
-      (8, [9]), (8, [3]), (3, [8]), (1, [6]), (8, [1]), (7, [5]), (1, [4])]
-  | _ => []
+/-- b進の ×j で、答えだけで足りる最短の桁数。並びは ×2 から順 -/
+def answerDigits (b j : Nat) : Nat :=
+  let row := match b with
+    | 3 => [9]
+    | 4 => [12, 18]
+    | 5 => [15, 22, 30]
+    | 6 => [18, 27, 36, 45]
+    | 7 => [21, 31, 42, 53, 64]
+    | 8 => [24, 36, 48, 60, 73, 85]
+    | 9 => [27, 40, 54, 68, 82, 96, 110]
+    | 10 => [30, 45, 60, 75, 91, 106, 122, 138]
+    | _ => []
+  row.getD (j - 2) 0
 
 /-- 途中式つきの例題に、どの場面も出てくるか -/
 def checkWorking (j : Nat) (hj : 0 < j) (hjb : j ≤ 10) : Bool :=
-  let V := (visits (times 10 j hj hjb) ⟨0, hj⟩ (digitsOf (10 * j) (workingExample j))).map fun t => t.1.val * 10 + t.2.val
+  let V := (visits (times 10 j hj hjb) ⟨0, hj⟩ (digitsOf 10 (by decide) (10 * j) (workingExample j))).map fun t => t.1.val * 10 + t.2.val
   allBelow (j * 10) fun t => V.any fun x => x == t
 
 theorem checkWorking_sound {j : Nat} {hj : 0 < j} {hjb : j ≤ 10} (h : checkWorking j hj hjb = true) :
-    EnoughWithWorking (times 10 j hj hjb) ⟨0, hj⟩ (digitsOf (10 * j) (workingExample j)) := by
+    EnoughWithWorking (times 10 j hj hjb) ⟨0, hj⟩ (digitsOf 10 (by decide) (10 * j) (workingExample j)) := by
   apply working_enough
   intro t
   have h1 := allBelow_iff.mp h (t.1.val * 10 + t.2.val) (by have := t.1.isLt; have := t.2.isLt; omega)
@@ -2638,7 +2573,7 @@ theorem times_lower_odd (b j h : Nat) (hj : 0 < j) (hjb : j ≤ b) (hjh : j = 2 
 /-- **10進の ×2 から ×9 まで。途中式つきなら、ちょうど 10×j 桁。** -/
 theorem with_working (j : Nat) (h2 : 2 ≤ j) (h9 : j ≤ 9) :
     Shortest (EnoughWithWorking (times 10 j (by omega) (by omega)) ⟨0, by omega⟩) (10 * j) := by
-  refine ⟨fun w hw => ?_, digitsOf (10 * j) (workingExample j), digitsOf_length _ _, ?_⟩
+  refine ⟨fun w hw => ?_, digitsOf 10 (by decide) (10 * j) (workingExample j), digitsOf_length _ _ _ _, ?_⟩
   · have h1 := working_lower (times_good 10 j (by omega) (by omega)) (digits j) (digits_nodup j) (digits 10)
       (digits_nodup 10) (by rw [digits_length]; exact h2) hw
     rw [digits_length, digits_length] at h1
@@ -2655,48 +2590,389 @@ theorem with_working (j : Nat) (h2 : 2 ≤ j) (h9 : j ≤ 9) :
     · exact working8
     · exact working9
 
-/-- 答えだけの例題が足りることの検査 -/
-def checkAnswer (j : Nat) (hj : 0 < j) (hjb : j ≤ 10) : Bool :=
-  check j 10 (startDigit j) (codes (times 10 j hj hjb) ⟨0, hj⟩ (digitsOf (answerDigits j) (answerExample j))) (order j)
+/-- 答えだけの例題が足りることの検査。例題は `N` の下 `n` 桁(b進の数字)。`s` は名前をそろえる数字。
+    `gs` は (記憶, その記憶のグループの1つに入っている数字) を、名前を決めていく順に並べたもの -/
+def checkAnswer (b j : Nat) (hj : 0 < j) (hjb : j ≤ b) (s n N : Nat) (gs : List (Nat × List Nat)) : Bool :=
+  check j b s (codes (times b j hj hjb) ⟨0, hj⟩ (digitsOf b (by omega) n N)) gs
 
-theorem answer2 : checkAnswer 2 (by decide) (by decide) = true := by decide
-theorem answer3 : checkAnswer 3 (by decide) (by decide) = true := by decide
-theorem answer4 : checkAnswer 4 (by decide) (by decide) = true := by decide
-theorem answer5 : checkAnswer 5 (by decide) (by decide) = true := by decide
-theorem answer6 : checkAnswer 6 (by decide) (by decide) = true := by decide
-theorem answer7 : checkAnswer 7 (by decide) (by decide) = true := by decide
-theorem answer8 : checkAnswer 8 (by decide) (by decide) = true := by decide
-theorem answer9 : checkAnswer 9 (by decide) (by decide) = true := by decide
+theorem checkAnswer_sound {b j : Nat} {hj : 0 < j} {hjb : j ≤ b} {s n N : Nat} (hs : s < b) {gs : List (Nat × List Nat)}
+    (h : checkAnswer b j hj hjb s n N gs = true) : ∃ w, w.length = n ∧ EnoughByAnswer (times b j hj hjb) ⟨0, hj⟩ w :=
+  ⟨digitsOf b (by omega) n N, digitsOf_length _ _ _ _,
+    enough_of_check (times b j hj hjb) ⟨0, hj⟩ _ (times_good b j hj hjb).differ (digits j) (digits_nodup j)
+      (mem_digits j) ⟨s, hs⟩ gs h⟩
 
-/-- **10進の ×2 から ×9 まで。答えだけなら、ちょうど 30、45、60、75、91、106、122、138 桁。** -/
-theorem answer_only (j : Nat) (h2 : 2 ≤ j) (h9 : j ≤ 9) :
-    Shortest (EnoughByAnswer (times 10 j (by omega) (by omega)) ⟨0, by omega⟩) (answerDigits j) := by
-  have h : j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 ∨ j = 7 ∨ j = 8 ∨ j = 9 := by omega
-  refine ⟨fun w hw => ?_, digitsOf (answerDigits j) (answerExample j), digitsOf_length _ _, ?_⟩
-  · rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp only [answerDigits]
-    · have := times_lower_even 10 2 1 (by decide) (by decide) rfl 1 (by decide) w hw; omega
-    · have := times_lower_odd 10 3 1 (by decide) (by decide) rfl (by decide) 1 (by decide) w hw; omega
-    · have := times_lower_even 10 4 2 (by decide) (by decide) rfl 1 (by decide) w hw; omega
-    · have := times_lower_odd 10 5 2 (by decide) (by decide) rfl (by decide) 1 (by decide) w hw; omega
-    · have := times_lower_even 10 6 3 (by decide) (by decide) rfl 2 (by decide) w hw; omega
-    · have := times_lower_odd 10 7 3 (by decide) (by decide) rfl (by decide) 2 (by decide) w hw; omega
-    · have := times_lower_even 10 8 4 (by decide) (by decide) rfl 2 (by decide) w hw; omega
-    · have := times_lower_odd 10 9 4 (by decide) (by decide) rfl (by decide) 2 (by decide) w hw; omega
-  · have key : ∀ (hj : 0 < j) (hjb : j ≤ 10), startDigit j < 10 → checkAnswer j hj hjb = true →
-        EnoughByAnswer (times 10 j hj hjb) ⟨0, hj⟩ (digitsOf (answerDigits j) (answerExample j)) := fun hj hjb hs hc =>
-      enough_of_check (times 10 j hj hjb) ⟨0, hj⟩ _ (times_good 10 j hj hjb).differ (digits j) (digits_nodup j)
-        (mem_digits j) ⟨startDigit j, hs⟩ (order j) hc
-    apply key
-    · rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
-    · rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-      · exact answer2
-      · exact answer3
-      · exact answer4
-      · exact answer5
-      · exact answer6
-      · exact answer7
-      · exact answer8
-      · exact answer9
+theorem shortest_3_2 : Shortest (EnoughByAnswer (times 3 2 (by decide) (by decide)) ⟨0, by decide⟩) 9 :=
+  ⟨fun w hw => by have := times_lower_even 3 2 1 (by decide) (by decide) rfl 0 (by decide) w hw; omega,
+    checkAnswer_sound (s := 1) (n := 9) (by decide)
+      (N := 1220100)
+      (gs := [
+        (0, [0, 1, 2]), (1, [1]), (1, [0]), (1, [2])]) (by decide)⟩
+
+theorem shortest_4_2 : Shortest (EnoughByAnswer (times 4 2 (by decide) (by decide)) ⟨0, by decide⟩) 12 :=
+  ⟨fun w hw => by have := times_lower_even 4 2 1 (by decide) (by decide) rfl 0 (by decide) w hw; omega,
+    checkAnswer_sound (s := 0) (n := 12) (by decide)
+      (N := 2330120100)
+      (gs := [
+        (0, [0, 1, 2, 3]), (1, [0]), (1, [2]), (1, [1]), (1, [3])]) (by decide)⟩
+
+theorem shortest_4_3 : Shortest (EnoughByAnswer (times 4 3 (by decide) (by decide)) ⟨0, by decide⟩) 18 :=
+  ⟨fun w hw => by have := times_lower_odd 4 3 1 (by decide) (by decide) rfl (by decide) 0 (by decide) w hw; omega,
+    checkAnswer_sound (s := 0) (n := 18) (by decide)
+      (N := 3233221133002210)
+      (gs := [
+        (0, [0]), (1, [0, 2, 3]), (2, [0, 1, 2]), (0, [1, 3]), (2, [3]), (1, [1]), (0, [2])]) (by decide)⟩
+
+theorem shortest_5_2 : Shortest (EnoughByAnswer (times 5 2 (by decide) (by decide)) ⟨0, by decide⟩) 15 :=
+  ⟨fun w hw => by have := times_lower_even 5 2 1 (by decide) (by decide) rfl 0 (by decide) w hw; omega,
+    checkAnswer_sound (s := 0) (n := 15) (by decide)
+      (N := 2344013020100)
+      (gs := [
+        (0, [0, 1, 2, 3, 4]), (1, [0]), (1, [1]), (1, [2]), (1, [3]), (1, [4])]) (by decide)⟩
+
+theorem shortest_5_3 : Shortest (EnoughByAnswer (times 5 3 (by decide) (by decide)) ⟨0, by decide⟩) 22 :=
+  ⟨fun w hw => by have := times_lower_odd 5 3 1 (by decide) (by decide) rfl (by decide) 0 (by decide) w hw; omega,
+    checkAnswer_sound (s := 0) (n := 22) (by decide)
+      (N := 2113443240231310300442)
+      (gs := [
+        (0, [0]), (1, [0, 1, 2]), (2, [0, 3, 4]), (0, [1, 4]), (1, [4]), (0, [2, 3]), (2, [2]), (1, [3]),
+        (2, [1])]) (by decide)⟩
+
+theorem shortest_5_4 : Shortest (EnoughByAnswer (times 5 4 (by decide) (by decide)) ⟨0, by decide⟩) 30 :=
+  ⟨fun w hw => by have := times_lower_even 5 4 2 (by decide) (by decide) rfl 1 (by decide) w hw; omega,
+    checkAnswer_sound (s := 0) (n := 30) (by decide)
+      (N := 203432231032120122343421411002)
+      (gs := [
+        (0, [0, 2]), (1, [0, 1]), (2, [0]), (3, [0, 2, 4]), (2, [1, 2, 3]), (1, [2]), (0, [1, 3, 4]),
+        (1, [3, 4]), (2, [4]), (3, [3]), (3, [1])]) (by decide)⟩
+
+theorem shortest_6_2 : Shortest (EnoughByAnswer (times 6 2 (by decide) (by decide)) ⟨0, by decide⟩) 18 :=
+  ⟨fun w hw => by have := times_lower_even 6 2 1 (by decide) (by decide) rfl 0 (by decide) w hw; omega,
+    checkAnswer_sound (s := 1) (n := 18) (by decide)
+      (N := 3455014023020100)
+      (gs := [
+        (0, [0, 1, 2, 3, 4, 5]), (1, [1]), (1, [5]), (1, [3]), (1, [4]), (1, [0]), (1, [2])]) (by decide)⟩
+
+theorem shortest_6_3 : Shortest (EnoughByAnswer (times 6 3 (by decide) (by decide)) ⟨0, by decide⟩) 27 :=
+  ⟨fun w hw => by have := times_lower_odd 6 3 1 (by decide) (by decide) rfl (by decide) 0 (by decide) w hw; omega,
+    checkAnswer_sound (s := 5) (n := 27) (by decide)
+      (N := 213010242214250004554034532)
+      (gs := [
+        (0, [0, 3, 5]), (1, [5]), (2, [4, 5]), (1, [0, 4]), (2, [0, 3]), (1, [2, 3]), (0, [1, 4]), (2, [1, 2]),
+        (0, [2]), (1, [1])]) (by decide)⟩
+
+theorem shortest_6_4 : Shortest (EnoughByAnswer (times 6 4 (by decide) (by decide)) ⟨0, by decide⟩) 36 :=
+  ⟨fun w hw => by have := times_lower_even 6 4 2 (by decide) (by decide) rfl 1 (by decide) w hw; omega,
+    checkAnswer_sound (s := 0) (n := 36) (by decide)
+      (N := 511452314143331015505340421012535215)
+      (gs := [
+        (0, [0, 5]), (1, [0, 1, 2, 4]), (2, [0, 1]), (3, [0, 2]), (3, [1, 5]), (2, [3, 4, 5]), (0, [2, 3]),
+        (3, [3, 4]), (1, [5]), (0, [1]), (1, [3]), (0, [4]), (2, [2])]) (by decide)⟩
+
+theorem shortest_6_5 : Shortest (EnoughByAnswer (times 6 5 (by decide) (by decide)) ⟨0, by decide⟩) 45 :=
+  ⟨fun w hw => by have := times_lower_odd 6 5 2 (by decide) (by decide) rfl (by decide) 1 (by decide) w hw; omega,
+    checkAnswer_sound (s := 2) (n := 45) (by decide)
+      (N := 5154110125205445331334411242203534330503230)
+      (gs := [
+        (0, [0, 2, 3]), (1, [2, 5]), (2, [2, 3]), (3, [2, 4]), (4, [0, 2]), (2, [0, 4, 5]), (3, [1, 3, 5]),
+        (1, [0, 1]), (4, [1, 3]), (0, [1, 4]), (4, [4, 5]), (0, [5]), (3, [0]), (1, [4]), (2, [1]), (1, [3])]) (by decide)⟩
+
+theorem shortest_7_2 : Shortest (EnoughByAnswer (times 7 2 (by decide) (by decide)) ⟨0, by decide⟩) 21 :=
+  ⟨fun w hw => by have := times_lower_even 7 2 1 (by decide) (by decide) rfl 0 (by decide) w hw; omega,
+    checkAnswer_sound (s := 0) (n := 21) (by decide)
+      (N := 3456601502403020100)
+      (gs := [
+        (0, [0, 1, 2, 3, 4, 5, 6]), (1, [0]), (1, [5]), (1, [4]), (1, [1]), (1, [6]), (1, [2]), (1, [3])]) (by decide)⟩
+
+theorem shortest_7_3 : Shortest (EnoughByAnswer (times 7 3 (by decide) (by decide)) ⟨0, by decide⟩) 31 :=
+  ⟨fun w hw => by have := times_lower_odd 7 3 1 (by decide) (by decide) rfl (by decide) 0 (by decide) w hw; omega,
+    checkAnswer_sound (s := 0) (n := 31) (by decide)
+      (N := 135534206623344621164263035200)
+      (gs := [
+        (0, [0, 2]), (1, [0, 1, 3]), (2, [0]), (2, [1, 2, 6]), (1, [2, 5]), (0, [4, 5, 6]), (2, [5]), (1, [6]),
+        (2, [3, 4]), (0, [3]), (0, [1]), (1, [4])]) (by decide)⟩
+
+theorem shortest_7_4 : Shortest (EnoughByAnswer (times 7 4 (by decide) (by decide)) ⟨0, by decide⟩) 42 :=
+  ⟨fun w hw => by have := times_lower_even 7 4 2 (by decide) (by decide) rfl 1 (by decide) w hw; omega,
+    checkAnswer_sound (s := 0) (n := 42) (by decide)
+      (N := 301612240134031615344610203425125636605553)
+      (gs := [
+        (0, [0]), (1, [0, 3, 6]), (2, [0, 1, 5]), (3, [0, 2, 5]), (0, [5, 6]), (3, [1, 4, 6]), (0, [1, 3, 4]),
+        (1, [1]), (2, [2, 3]), (1, [2, 4]), (1, [5]), (0, [2]), (3, [3]), (2, [4]), (2, [6])]) (by decide)⟩
+
+theorem shortest_7_5 : Shortest (EnoughByAnswer (times 7 5 (by decide) (by decide)) ⟨0, by decide⟩) 53 :=
+  ⟨fun w hw => by have := times_lower_odd 7 5 2 (by decide) (by decide) rfl (by decide) 1 (by decide) w hw; omega,
+    checkAnswer_sound (s := 1) (n := 53) (by decide)
+      (N := 30655401534164642656102623312011221263523545025042323)
+      (gs := [
+        (0, [1, 3]), (1, [1, 2]), (2, [0, 1, 4]), (3, [1, 5]), (4, [1, 4]), (1, [3, 4, 5, 6]), (0, [4, 5]),
+        (3, [2, 4]), (4, [0, 2]), (3, [0, 3]), (0, [0, 6]), (4, [3, 6]), (2, [2, 3]), (2, [5, 6]), (0, [2]),
+        (4, [5]), (1, [0]), (3, [6])]) (by decide)⟩
+
+theorem shortest_7_6 : Shortest (EnoughByAnswer (times 7 6 (by decide) (by decide)) ⟨0, by decide⟩) 64 :=
+  ⟨fun w hw => by have := times_lower_even 7 6 3 (by decide) (by decide) rfl 2 (by decide) w hw; omega,
+    checkAnswer_sound (s := 0) (n := 64) (by decide)
+      (N := 1055241235116644615216541404562043065063426462320244322520013601)
+      (gs := [
+        (0, [0]), (1, [0, 4]), (2, [0, 1, 5]), (3, [0, 3, 4]), (4, [0, 4, 6]), (5, [0, 1, 2, 6]), (0, [1, 4]),
+        (5, [4, 5]), (2, [4]), (1, [3, 5, 6]), (4, [1, 2, 3]), (0, [3, 5]), (2, [3, 6]), (3, [2, 5]),
+        (0, [2, 6]), (1, [1, 2]), (3, [6]), (5, [3]), (2, [2]), (3, [1]), (4, [5])]) (by decide)⟩
+
+theorem shortest_8_2 : Shortest (EnoughByAnswer (times 8 2 (by decide) (by decide)) ⟨0, by decide⟩) 24 :=
+  ⟨fun w hw => by have := times_lower_even 8 2 1 (by decide) (by decide) rfl 0 (by decide) w hw; omega,
+    checkAnswer_sound (s := 4) (n := 24) (by decide)
+      (N := 4567701602503403020100)
+      (gs := [
+        (0, [0, 1, 2, 3, 4, 5, 6, 7]), (1, [4]), (1, [1]), (1, [7]), (1, [5]), (1, [6]), (1, [2]), (1, [3]),
+        (1, [0])]) (by decide)⟩
+
+theorem shortest_8_3 : Shortest (EnoughByAnswer (times 8 3 (by decide) (by decide)) ⟨0, by decide⟩) 36 :=
+  ⟨fun w hw => by have := times_lower_odd 8 3 1 (by decide) (by decide) rfl (by decide) 0 (by decide) w hw; omega,
+    checkAnswer_sound (s := 4) (n := 36) (by decide)
+      (N := 200046233434130655106473527701757752)
+      (gs := [
+        (0, [4]), (1, [2, 3, 4]), (2, [4, 7]), (0, [0, 2, 7]), (2, [1, 2, 5]), (1, [5, 7]), (0, [1, 3]),
+        (0, [5]), (2, [3, 6]), (1, [1]), (1, [0, 6]), (0, [6]), (2, [0])]) (by decide)⟩
+
+theorem shortest_8_4 : Shortest (EnoughByAnswer (times 8 4 (by decide) (by decide)) ⟨0, by decide⟩) 48 :=
+  ⟨fun w hw => by have := times_lower_even 8 4 2 (by decide) (by decide) rfl 1 (by decide) w hw; omega,
+    checkAnswer_sound (s := 0) (n := 48) (by decide)
+      (N := 302200630412321060437552157134744242671676506573)
+      (gs := [
+        (0, [0, 1, 5]), (1, [0, 1]), (2, [0, 2, 4]), (3, [0, 7]), (3, [1, 2]), (1, [2, 3, 5]), (2, [1, 6]),
+        (3, [5, 6]), (0, [2]), (2, [5]), (0, [3, 6]), (1, [6, 7]), (0, [4, 7]), (3, [3, 4]), (2, [3]), (2, [7]),
+        (1, [4])]) (by decide)⟩
+
+theorem shortest_8_5 : Shortest (EnoughByAnswer (times 8 5 (by decide) (by decide)) ⟨0, by decide⟩) 60 :=
+  ⟨fun w hw => by have := times_lower_odd 8 5 2 (by decide) (by decide) rfl (by decide) 1 (by decide) w hw; omega,
+    checkAnswer_sound (s := 2) (n := 60) (by decide)
+      (N := 106616750214233763660161300552373040542267025445647533135741)
+      (gs := [
+        (0, [2, 3]), (1, [2]), (2, [2, 3, 6]), (3, [0, 2, 7]), (4, [1, 2]), (1, [1, 3, 7]), (4, [0, 3, 5]),
+        (0, [5, 6, 7]), (3, [3, 4]), (3, [1, 6]), (2, [0, 7]), (4, [7]), (2, [1, 5]), (1, [4, 5]), (0, [0, 4]),
+        (4, [4, 6]), (0, [1]), (3, [5]), (2, [4]), (1, [0]), (1, [6])]) (by decide)⟩
+
+theorem shortest_8_6 : Shortest (EnoughByAnswer (times 8 6 (by decide) (by decide)) ⟨0, by decide⟩) 73 :=
+  ⟨fun w hw => by have := times_lower_even 8 6 3 (by decide) (by decide) rfl 2 (by decide) w hw; omega,
+    checkAnswer_sound (s := 5) (n := 73) (by decide)
+      (N := 2117137625703747724440453107302360046721605761156514304162325427150653432)
+      (gs := [
+        (0, [1, 5]), (1, [5, 7]), (2, [4, 5, 7]), (3, [1, 3, 5]), (4, [5]), (5, [3, 5]), (4, [1, 3, 7]),
+        (5, [1, 2, 6, 7]), (1, [1, 2, 4]), (0, [0, 3, 4]), (2, [0, 1]), (3, [0, 7]), (4, [0, 2]), (1, [0, 6]),
+        (2, [3, 6]), (3, [2, 4]), (4, [4, 6]), (5, [4]), (0, [2, 6]), (2, [2]), (1, [3]), (3, [6]), (5, [0]),
+        (0, [7])]) (by decide)⟩
+
+theorem shortest_8_7 : Shortest (EnoughByAnswer (times 8 7 (by decide) (by decide)) ⟨0, by decide⟩) 85 :=
+  ⟨fun w hw => by have := times_lower_odd 8 7 3 (by decide) (by decide) rfl (by decide) 2 (by decide) w hw; omega,
+    checkAnswer_sound (s := 0) (n := 85) (by decide)
+      (N := 1034177353327165652624107706212554772423600636755372121442246020565776034514205315031)
+      (gs := [
+        (0, [0, 2, 7]), (1, [0, 4]), (2, [0]), (3, [0, 7]), (4, [0, 3, 6]), (5, [0, 6]), (6, [0, 1, 4, 5]),
+        (2, [4, 6, 7]), (1, [1, 6, 7]), (5, [3, 4, 7]), (4, [2, 5, 7]), (3, [2, 4]), (0, [3, 4]), (0, [1, 6]),
+        (3, [5, 6]), (3, [1, 3]), (5, [1, 5]), (2, [1, 2]), (1, [2, 5]), (2, [3, 5]), (6, [2, 3]), (5, [2]),
+        (4, [1]), (0, [5]), (6, [7]), (4, [4]), (1, [3]), (6, [6])]) (by decide)⟩
+
+theorem shortest_9_2 : Shortest (EnoughByAnswer (times 9 2 (by decide) (by decide)) ⟨0, by decide⟩) 27 :=
+  ⟨fun w hw => by have := times_lower_even 9 2 1 (by decide) (by decide) rfl 0 (by decide) w hw; omega,
+    checkAnswer_sound (s := 4) (n := 27) (by decide)
+      (N := 4567880170260350403020100)
+      (gs := [
+        (0, [0, 1, 2, 3, 4, 5, 6, 7, 8]), (1, [4]), (1, [0]), (1, [8]), (1, [5]), (1, [3]), (1, [1]), (1, [6]),
+        (1, [7]), (1, [2])]) (by decide)⟩
+
+theorem shortest_9_3 : Shortest (EnoughByAnswer (times 9 3 (by decide) (by decide)) ⟨0, by decide⟩) 40 :=
+  ⟨fun w hw => by have := times_lower_odd 9 3 1 (by decide) (by decide) rfl (by decide) 0 (by decide) w hw; omega,
+    checkAnswer_sound (s := 4) (n := 40) (by decide)
+      (N := 1164543306803614700245862284841274785081)
+      (gs := [
+        (0, [4, 8]), (1, [4]), (2, [2, 4, 7]), (1, [1, 7, 8]), (0, [1, 2]), (2, [3, 8]), (0, [0, 7]),
+        (1, [2, 5, 6]), (2, [0, 6]), (0, [6]), (0, [3, 5]), (2, [5]), (1, [0]), (1, [3]), (2, [1])]) (by decide)⟩
+
+theorem shortest_9_4 : Shortest (EnoughByAnswer (times 9 4 (by decide) (by decide)) ⟨0, by decide⟩) 54 :=
+  ⟨fun w hw => by have := times_lower_even 9 4 2 (by decide) (by decide) rfl 1 (by decide) w hw; omega,
+    checkAnswer_sound (s := 4) (n := 54) (by decide)
+      (N := 18478125273725168808101666430217618442335470406453570)
+      (gs := [
+        (0, [4]), (1, [4, 6, 8]), (2, [2, 4]), (3, [4, 5]), (0, [0, 2, 5, 6]), (2, [5, 8]), (1, [3, 5]),
+        (3, [0, 7, 8]), (3, [2, 3]), (2, [0, 1, 6]), (0, [8]), (3, [6]), (0, [1, 3, 7]), (2, [3]), (1, [1, 7]),
+        (1, [2]), (2, [7]), (1, [0]), (3, [1])]) (by decide)⟩
+
+theorem shortest_9_5 : Shortest (EnoughByAnswer (times 9 5 (by decide) (by decide)) ⟨0, by decide⟩) 68 :=
+  ⟨fun w hw => by have := times_lower_odd 9 5 2 (by decide) (by decide) rfl (by decide) 1 (by decide) w hw; omega,
+    checkAnswer_sound (s := 2) (n := 68) (by decide)
+      (N := 31048464015070574821264877806624202722671753003870843561620543475633)
+      (gs := [
+        (0, [2, 5, 7, 8]), (1, [1, 2]), (2, [2, 5]), (3, [2, 4]), (4, [2, 6]), (3, [1, 5, 6]), (4, [1, 5]),
+        (1, [3, 5]), (2, [0, 3, 6, 7]), (1, [4, 6, 8]), (0, [0, 1]), (4, [0, 4]), (3, [0, 8]), (4, [7, 8]),
+        (1, [0]), (2, [8]), (3, [3, 7]), (0, [3, 4]), (2, [4]), (1, [7]), (0, [6]), (4, [3]), (2, [1])]) (by decide)⟩
+
+theorem shortest_9_6 : Shortest (EnoughByAnswer (times 9 6 (by decide) (by decide)) ⟨0, by decide⟩) 82 :=
+  ⟨fun w hw => by have := times_lower_even 9 6 3 (by decide) (by decide) rfl 2 (by decide) w hw; omega,
+    checkAnswer_sound (s := 5) (n := 82) (by decide)
+      (N := 2010221120547356453623720626878086164037662143277476508414588533604355301517702482)
+      (gs := [
+        (0, [5, 8]), (1, [5]), (2, [2, 3, 5]), (3, [4, 5, 8]), (4, [5, 7]), (5, [5, 6]), (1, [1, 2, 6, 7, 8]),
+        (4, [0, 3, 6, 8]), (5, [2, 8]), (0, [4, 6]), (5, [1, 3, 4]), (2, [4, 7]), (0, [1, 3, 7]), (3, [2, 7]),
+        (1, [0, 4]), (3, [1, 6]), (2, [0, 1]), (3, [0, 3]), (0, [0, 2]), (4, [1]), (5, [0]), (4, [4]), (4, [2]),
+        (2, [8]), (2, [6]), (1, [3]), (5, [7])]) (by decide)⟩
+
+theorem shortest_9_7 : Shortest (EnoughByAnswer (times 9 7 (by decide) (by decide)) ⟨0, by decide⟩) 96 :=
+  ⟨fun w hw => by have := times_lower_odd 9 7 3 (by decide) (by decide) rfl (by decide) 2 (by decide) w hw; omega,
+    checkAnswer_sound (s := 8) (n := 96) (by decide)
+      (N := 107362203648764542786876125081663138311812863301514716228474670275888075357004217063554502634041)
+      (gs := [
+        (0, [1, 8]), (1, [2, 8]), (2, [3, 8]), (3, [1, 7, 8]), (4, [0, 2, 6, 8]), (5, [0, 2, 8]), (6, [4, 5, 8]),
+        (2, [1, 2, 4]), (0, [2, 5, 7]), (3, [2, 4]), (5, [1, 5, 6]), (6, [0, 1]), (0, [0, 4]), (1, [4, 6]),
+        (2, [5, 6, 7]), (1, [0, 7]), (6, [6, 7]), (3, [0, 3]), (0, [3, 6]), (4, [4, 5]), (1, [3, 5]),
+        (4, [1, 3]), (5, [3, 7]), (6, [3]), (3, [6]), (5, [4]), (3, [5]), (2, [0]), (4, [7]), (6, [2]), (1, [1])]) (by decide)⟩
+
+theorem shortest_9_8 : Shortest (EnoughByAnswer (times 9 8 (by decide) (by decide)) ⟨0, by decide⟩) 110 :=
+  ⟨fun w hw => by have := times_lower_even 9 8 4 (by decide) (by decide) rfl 2 (by decide) w hw; omega,
+    checkAnswer_sound (s := 8) (n := 110) (by decide)
+      (N := 41031436085533861782767133248122166415002784616820138025783736237566030413546705275884506507575143048675373224)
+      (gs := [
+        (0, [0, 1, 6, 8]), (1, [8]), (2, [5, 8]), (3, [2, 5, 8]), (4, [3, 8]), (5, [4, 8]), (6, [4, 7, 8]),
+        (7, [0, 7, 8]), (1, [0, 3, 4, 5]), (6, [0, 2, 3]), (2, [1, 3, 7]), (0, [3, 7]), (3, [1, 3]), (5, [3, 6]),
+        (4, [1, 4, 6]), (3, [4, 7]), (2, [0, 4]), (7, [4, 6]), (4, [5, 7]), (7, [1, 2, 5]), (5, [1, 5]),
+        (6, [5, 6]), (3, [0, 6]), (5, [2, 7]), (1, [1, 2]), (2, [2, 6]), (4, [0, 2]), (0, [5]), (5, [0]),
+        (7, [3]), (1, [7]), (6, [1]), (1, [6]), (0, [4]), (0, [2])]) (by decide)⟩
+
+theorem shortest_10_2 : Shortest (EnoughByAnswer (times 10 2 (by decide) (by decide)) ⟨0, by decide⟩) 30 :=
+  ⟨fun w hw => by have := times_lower_even 10 2 1 (by decide) (by decide) rfl 0 (by decide) w hw; omega,
+    checkAnswer_sound (s := 4) (n := 30) (by decide)
+      (N := 5678990180270360450403020100)
+      (gs := [
+        (0, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), (1, [4]), (1, [8]), (1, [5]), (1, [9]), (1, [6]), (1, [0]),
+        (1, [7]), (1, [3]), (1, [1]), (1, [2])]) (by decide)⟩
+
+theorem shortest_10_3 : Shortest (EnoughByAnswer (times 10 3 (by decide) (by decide)) ⟨0, by decide⟩) 45 :=
+  ⟨fun w hw => by have := times_lower_odd 10 3 1 (by decide) (by decide) rfl (by decide) 0 (by decide) w hw; omega,
+    checkAnswer_sound (s := 4) (n := 45) (by decide)
+      (N := 329233050126643568119634972101340679683878756)
+      (gs := [
+        (0, [4]), (1, [1, 4, 6, 2, 9]), (2, [3, 7, 4]), (0, [0, 2, 3, 8]), (2, [0, 5, 9]), (0, [7, 9]),
+        (2, [6, 8]), (1, [7]), (0, [1, 5]), (1, [8]), (2, [1]), (0, [6]), (2, [2]), (1, [5]), (1, [0]), (1, [3])]) (by decide)⟩
+
+theorem shortest_10_4 : Shortest (EnoughByAnswer (times 10 4 (by decide) (by decide)) ⟨0, by decide⟩) 60 :=
+  ⟨fun w hw => by have := times_lower_even 10 4 2 (by decide) (by decide) rfl 1 (by decide) w hw; omega,
+    checkAnswer_sound (s := 4) (n := 60) (by decide)
+      (N := 674565599908021177850244497066213268883376628933372155310341)
+      (gs := [
+        (0, [2, 3, 4]), (1, [2, 4]), (2, [1, 4, 6]), (3, [4]), (3, [2, 6, 8]), (1, [0, 1, 3, 8, 9]),
+        (0, [0, 6, 7]), (2, [2]), (3, [1, 7]), (2, [0, 5, 7]), (1, [6]), (0, [5, 8]), (1, [7]), (0, [1]),
+        (2, [8]), (3, [0]), (3, [5, 9]), (2, [3, 9]), (0, [9]), (1, [5]), (3, [3])]) (by decide)⟩
+
+theorem shortest_10_5 : Shortest (EnoughByAnswer (times 10 5 (by decide) (by decide)) ⟨0, by decide⟩) 75 :=
+  ⟨fun w hw => by have := times_lower_odd 10 5 2 (by decide) (by decide) rfl (by decide) 1 (by decide) w hw; omega,
+    checkAnswer_sound (s := 3) (n := 75) (by decide)
+      (N := 500125494356537792407334635878848166448211639027742822061899076905330099715)
+      (gs := [
+        (0, [0, 3, 5]), (1, [3, 4, 6]), (2, [3]), (3, [0, 2, 3]), (4, [3, 6, 9]), (2, [0, 6]), (3, [5, 6]),
+        (2, [4, 5, 8]), (0, [2, 4, 9]), (4, [2, 4]), (1, [2, 8]), (4, [0, 8]), (3, [1, 4]), (2, [2]),
+        (0, [1, 8]), (1, [0]), (3, [7, 8]), (2, [7, 9]), (1, [1, 9]), (4, [1, 7]), (1, [5, 7]), (2, [1]),
+        (4, [5]), (0, [7]), (3, [9]), (0, [6])]) (by decide)⟩
+
+theorem shortest_10_6 : Shortest (EnoughByAnswer (times 10 6 (by decide) (by decide)) ⟨0, by decide⟩) 91 :=
+  ⟨fun w hw => by have := times_lower_even 10 6 3 (by decide) (by decide) rfl 2 (by decide) w hw; omega,
+    checkAnswer_sound (s := 0) (n := 91) (by decide)
+      (N := 9075228414815101044418829920924673117574538748768629356360272533787065310547895591632974029)
+      (gs := [
+        (0, [0, 3, 5]), (1, [0, 2, 3, 6, 8]), (2, [0, 4]), (3, [0, 2, 4]), (4, [0, 1]), (5, [0, 9]),
+        (5, [1, 3, 4, 7]), (2, [1, 2, 5]), (4, [3, 4]), (0, [4, 6]), (4, [5, 8, 9]), (3, [3, 9]), (2, [6, 9]),
+        (0, [8, 9]), (3, [1, 8]), (5, [2, 5]), (2, [7, 8]), (4, [2, 6]), (3, [6, 7]), (1, [4]), (1, [5, 7]),
+        (0, [1, 7]), (0, [2]), (5, [6]), (4, [7]), (5, [8]), (3, [5]), (1, [1]), (1, [9]), (2, [3])]) (by decide)⟩
+
+theorem shortest_10_7 : Shortest (EnoughByAnswer (times 10 7 (by decide) (by decide)) ⟨0, by decide⟩) 106 :=
+  ⟨fun w hw => by have := times_lower_odd 10 7 3 (by decide) (by decide) rfl (by decide) 2 (by decide) w hw; omega,
+    checkAnswer_sound (s := 2) (n := 106) (by decide)
+      (N := 9127457563294726461514441607866883141888258605202179606848040237924087353036399851178106287002487654319349)
+      (gs := [
+        (0, [0, 2, 4]), (1, [1, 2]), (2, [0, 2]), (3, [2, 3]), (4, [2, 7]), (5, [2, 5]), (6, [2, 5, 7]),
+        (4, [0, 3, 5]), (5, [0, 1, 3]), (3, [0, 1]), (1, [0, 9]), (6, [0, 4, 6, 8]), (2, [1, 4]), (1, [3, 4]),
+        (3, [4, 5]), (4, [1, 8, 9]), (2, [5, 8]), (0, [5, 9]), (1, [5, 6]), (0, [3, 8]), (2, [3, 6]),
+        (0, [1, 6]), (5, [4, 7]), (3, [6, 7]), (1, [7, 8]), (2, [7, 9]), (5, [6, 9]), (3, [8, 9]), (6, [9]),
+        (6, [3]), (5, [8]), (4, [6]), (4, [4]), (6, [1]), (0, [7])]) (by decide)⟩
+
+theorem shortest_10_8 : Shortest (EnoughByAnswer (times 10 8 (by decide) (by decide)) ⟨0, by decide⟩) 122 :=
+  ⟨fun w hw => by have := times_lower_even 10 8 4 (by decide) (by decide) rfl 2 (by decide) w hw; omega,
+    checkAnswer_sound (s := 2) (n := 122) (by decide)
+      (N := 60991661955845935470475278811352397168001838412882401508426713947743189869855878449835662522331097703050647336531202349066)
+      (gs := [
+        (0, [0, 2, 4]), (1, [0, 2]), (2, [2, 7]), (3, [1, 2]), (4, [2, 3]), (5, [2, 5]), (6, [2]),
+        (7, [2, 5, 7]), (6, [0, 1, 3, 5, 7]), (2, [0, 3, 5]), (5, [0, 1, 3]), (4, [0, 1]), (3, [0, 9]),
+        (7, [0, 4, 6, 8]), (1, [1, 4]), (3, [3, 4]), (4, [4, 5]), (2, [1, 8, 9]), (1, [5, 8]), (0, [5, 9]),
+        (3, [5, 6]), (0, [3, 8]), (1, [3, 6]), (0, [1, 6]), (5, [4, 7]), (4, [6, 7]), (3, [7, 8]), (1, [7, 9]),
+        (6, [4, 9]), (0, [7]), (5, [6, 9]), (4, [8, 9]), (7, [1]), (2, [4]), (6, [6, 8]), (5, [8]), (7, [3]),
+        (7, [9]), (2, [6])]) (by decide)⟩
+
+theorem shortest_10_9 : Shortest (EnoughByAnswer (times 10 9 (by decide) (by decide)) ⟨0, by decide⟩) 138 :=
+  ⟨fun w hw => by have := times_lower_odd 10 9 4 (by decide) (by decide) rfl (by decide) 2 (by decide) w hw; omega,
+    checkAnswer_sound (s := 2) (n := 138) (by decide)
+      (N := 507817662849050599434958664500842973145236798960404832824129917457357095931163818726823012108039555117667134075421403088696198264356470825)
+      (gs := [
+        (0, [2]), (1, [2, 7]), (2, [0, 2]), (3, [2, 5]), (4, [0, 2, 4]), (5, [1, 2]), (6, [2, 3]),
+        (7, [0, 2, 4, 6, 9]), (8, [2, 5, 7]), (0, [0, 1, 3, 5, 7]), (1, [0, 3, 5]), (3, [0, 1, 3]), (6, [0, 1]),
+        (8, [0, 4, 6, 8]), (5, [0, 9]), (2, [1, 4]), (5, [3, 4]), (6, [4, 5]), (1, [1, 8, 9]), (4, [1, 6]),
+        (7, [1, 8]), (4, [3, 8]), (2, [5, 8]), (2, [3, 6]), (5, [5, 6]), (3, [4, 7]), (6, [6, 7]), (5, [7, 8]),
+        (4, [5, 9]), (2, [7, 9]), (7, [3, 7]), (0, [4, 9]), (3, [6, 9]), (4, [7]), (0, [6, 8]), (6, [8, 9]),
+        (8, [9]), (8, [3]), (3, [8]), (1, [6]), (8, [1]), (7, [5]), (1, [4])]) (by decide)⟩
+
+/-- **b進の ×j(3進から10進まで、j は 2 から b−1 まで)。答えだけなら、最短は answerDigits の表のとおり。**
+    10進なら ×2 から順に 30、45、60、75、91、106、122、138 桁。 -/
+theorem answer_only (b j : Nat) (hb : b ≤ 10) (h2 : 2 ≤ j) (hj : j < b) :
+    Shortest (EnoughByAnswer (times b j (by omega) (by omega)) ⟨0, by omega⟩) (answerDigits b j) := by
+  have h : b = 3 ∨ b = 4 ∨ b = 5 ∨ b = 6 ∨ b = 7 ∨ b = 8 ∨ b = 9 ∨ b = 10 := by omega
+  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · obtain rfl : j = 2 := by omega
+    exact shortest_3_2
+  · have h : j = 2 ∨ j = 3 := by omega
+    rcases h with rfl | rfl
+    · exact shortest_4_2
+    · exact shortest_4_3
+  · have h : j = 2 ∨ j = 3 ∨ j = 4 := by omega
+    rcases h with rfl | rfl | rfl
+    · exact shortest_5_2
+    · exact shortest_5_3
+    · exact shortest_5_4
+  · have h : j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 := by omega
+    rcases h with rfl | rfl | rfl | rfl
+    · exact shortest_6_2
+    · exact shortest_6_3
+    · exact shortest_6_4
+    · exact shortest_6_5
+  · have h : j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 := by omega
+    rcases h with rfl | rfl | rfl | rfl | rfl
+    · exact shortest_7_2
+    · exact shortest_7_3
+    · exact shortest_7_4
+    · exact shortest_7_5
+    · exact shortest_7_6
+  · have h : j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 ∨ j = 7 := by omega
+    rcases h with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact shortest_8_2
+    · exact shortest_8_3
+    · exact shortest_8_4
+    · exact shortest_8_5
+    · exact shortest_8_6
+    · exact shortest_8_7
+  · have h : j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 ∨ j = 7 ∨ j = 8 := by omega
+    rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact shortest_9_2
+    · exact shortest_9_3
+    · exact shortest_9_4
+    · exact shortest_9_5
+    · exact shortest_9_6
+    · exact shortest_9_7
+    · exact shortest_9_8
+  · have h : j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 ∨ j = 7 ∨ j = 8 ∨ j = 9 := by omega
+    rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact shortest_10_2
+    · exact shortest_10_3
+    · exact shortest_10_4
+    · exact shortest_10_5
+    · exact shortest_10_6
+    · exact shortest_10_7
+    · exact shortest_10_8
+    · exact shortest_10_9
 
 #print axioms times_correct
 #print axioms even_namings
