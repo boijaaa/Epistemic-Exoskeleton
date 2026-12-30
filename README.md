@@ -198,7 +198,7 @@ v0.9 の README は、37規則を入れ子22、不規則15と分けていた。�
 
 **答えだけでも決まる。ただし、途中式つきのちょうど1.5倍の長さが要る。** 2以上のすべての b について、[Lean](experiments/v13_carry_the_one/one_example.lean) で証明した。余分に要る桁は、途中式なら見えている繰り上がりの1を、答えだけから見分けるために使われる。引き算も同じ桁数で、読む向きを知らなくても変わらない。
 
-10進の1桁のかけ算では、答えだけで足りる最短は、×2から×9まで30、45、60、75、91、106、122、138桁になる。繰り上がりの種類が偶数のとき、短すぎる例題で足りないのは、答えに合う筆算の数も偶数になるからである。本物が1つあるので、別の筆算がもう1つは残る。種類が奇数だと、筆算の数が奇数になることもある。だから1つ除いて、残りの偶数個に同じことを使う（[証明の説明](experiments/v13_carry_the_one/always_even.md)）。これも [Lean](experiments/v13_carry_the_one/multiplication.lean) で証明した。3進から9進までの28種類のかけ算でも、同じ式の桁数がちょうど最短になる。×2は、何進でもちょうど 3b 桁になる（[Lean](experiments/v13_carry_the_one/one_example.lean) の doubling_both）。×3と×4は [v0.14](experiments/v14_elementary_my_dear/) で決まった。まだ分からないのは、11進から先の×5以上である。
+10進の1桁のかけ算では、答えだけで足りる最短は、×2から×9まで30、45、60、75、91、106、122、138桁になる。繰り上がりの種類が偶数のとき、短すぎる例題で足りないのは、答えに合う筆算の数も偶数になるからである。本物が1つあるので、別の筆算がもう1つは残る。種類が奇数だと、筆算の数が奇数になることもある。だから1つ除いて、残りの偶数個に同じことを使う（[証明の説明](experiments/v13_carry_the_one/always_even.md)）。これも [Lean](experiments/v13_carry_the_one/multiplication.lean) で証明した。3進から9進までの28種類のかけ算でも、同じ式の桁数がちょうど最短になる。×2は、何進でもちょうど 3b 桁になる（[Lean](experiments/v13_carry_the_one/one_example.lean) の doubling_both）。×3と×4は [v0.14](experiments/v14_elementary_my_dear/) で決まった。続く [v0.15](experiments/v15_general_multipliers/) と [×5〜×8の補遺](experiments/v15_general_multipliers/times_5_to_8/) で11進以降も調べた。
 
 記憶が1ビット（×j のかけ算なら j 種類）だと知っていることが前提で、最短の例題は、いちばん都合よく選んだものである。有名な未解決問題ではなく、v0.6 から出てきた問いになる。かけ算のほうは、組み合わせの数学で Sivashankar（2023）が調べている問題と同じ形をしている。
 
@@ -221,13 +221,21 @@ v0.14 では、11進から先の×5以上の最短桁数が課題として残っ
 
 | 倍率 | 基数 b | 最短の桁数 |
 |---|---|---|
+| ×5 | 6進以上 | ⌈15b/2⌉ |
+| ×6 | 7進以上 | 9b + 1 |
+| ×7 | 8進以上 | ⌈21b/2⌉ + 1 |
+| ×8 | 9進以上 | 12b + 2 |
 | ×9 | 10進以上 | ⌊27b/2⌋ + 3 |
 | ×10 | 11進以上の奇数基数 | 15b + 4 |
 | ×10 | 12進以上の偶数基数 | 15b + 4 または 15b + 5 |
 
+[×5〜×8の一般証明](experiments/v15_general_multipliers/times_5_to_8/)では、11進の例題から数字の組み方を取り出し、基数を増やしても一意性を保つ作り方を示した。
+
 **11進では×9が151桁、×10が169桁。** [例題と答え](experiments/v15_general_multipliers/examples.csv)から、記憶の名前を除いて候補が1通りになることを確かめた。×9〜×40 では2,192件の開始例を計算で検査し、基数を 2m ずつ増やす帰納法で全基数 b > m に延ばした。[下界との差](experiments/v15_general_multipliers/gaps.csv)が正なら、この構成だけでは最短と決まらない。
 
-倍率が基数以上でも、0 を続けて繰り上がりを読み出すと、1問で筆算を決められる。全倍率の最短桁数を直接与える公式は未解決。今回の証明には数学的な議論と有限検査を用い、新しい部分は Lean で形式化していない。
+倍率が基数以上でも、0 を続けて繰り上がりを読み出すと、1問で筆算を決められる。全倍率の最短桁数を直接与える公式は未解決。
+
+[Lean 4.13.0 による証明](experiments/v15_general_multipliers/lean/)では、本編第3・4・9節の主要定理と、11進の×2〜×10の最短桁数を検証した。上の表の全基数にわたる最短性には、手書きの証明と有限検査も使っている。
 
 ## 再現と検算
 
@@ -355,10 +363,17 @@ python experiments/v14_elementary_my_dear/recipe.py
 
 ### v0.15
 
-Python 3.10 以上の標準ライブラリで、有限証明書と例題を検査する。[計算機付きの解説](experiments/v15_general_multipliers/EE-General-9-plus.html)はダウンロードしてブラウザで開く。[再現用 ZIP](experiments/v15_general_multipliers/EE-General-9-plus.zip) にも同じ検査と解説を収録した。
+Python 3.10 以上の標準ライブラリで、有限証明書と例題を検査する。初版の[計算機付きの解説](experiments/v15_general_multipliers/EE-General-9-plus.html)はダウンロードしてブラウザで開く。[初版の ZIP](experiments/v15_general_multipliers/EE-General-9-plus.zip) と [×5〜×8の補遺の ZIP](experiments/v15_general_multipliers/times_5_to_8/EE-AnyBase-5-8.zip) はそれぞれ独立して実行できる。
 
 ```sh
 python -B experiments/v15_general_multipliers/check.py
 python -B experiments/v15_general_multipliers/universal.py 11 9
 python -B experiments/v15_general_multipliers/multi.py 2 9
+python -B experiments/v15_general_multipliers/times_5_to_8/test.py
+```
+
+Lean の検査にはリポジトリ全体と Lean 4.13.0 を使う。ルートで次を実行する。
+
+```sh
+python -B experiments/v15_general_multipliers/lean/check_lean.py
 ```

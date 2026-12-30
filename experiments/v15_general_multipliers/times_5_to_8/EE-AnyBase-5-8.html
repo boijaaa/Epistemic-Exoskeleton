@@ -1,0 +1,455 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Epistemic Exoskeleton ｜ ×5〜×8 の最短例題</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fafaf7;color:#152c38;font:16px/1.88 system-ui,"Yu Gothic",sans-serif}main{max-width:940px;padding:44px 5.5% 90px;margin:auto}header{display:flex;justify-content:space-between;gap:15px;color:#006e63;border-bottom:2px solid;padding-bottom:14px;font:700 13px/1.6 ui-monospace,monospace;letter-spacing:.07em}h1{font-size:clamp(25px,4.6vw,41px);line-height:1.4;letter-spacing:.02em;margin:1em 0 .6em}h1+p{font-size:1.12em}h2{margin-top:2.4em;font-size:1.42em;padding-top:1em;border-top:1px solid #9baeab}h3{margin-top:2em;color:#116b62;font-size:1.11em}strong,a{color:#00665b}code{font: .94em/1.65 ui-monospace,monospace;overflow-wrap:anywhere;background:#e1efea;padding:.13em .28em;border-radius:4px}pre{padding:15px 20px;background:#183942}pre code{color:#ecfaf3;background:none}table{width:100%;border-collapse:collapse;font-size:.91em;line-height:1.6;font-variant-numeric:tabular-nums}th,td{padding:9px 11px;text-align:left}th{background:#214653;color:white}td{border-bottom:1px solid #d8e3df}tr:nth-child(even){background:#eef3ef}div.scroller{overflow:auto;margin:1.6em 0}li{margin:.5em 0}ul{padding-left:1.45em}@media(max-width:650px){body{font-size:15px}main{padding:22px 5% 50px}table{min-width:410px}th,td{padding:8px}header{font-size:11px}}@media print{main{padding:0}body{font-size:10pt}tr,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}th{color:#11443d}div.scroller{overflow:visible}}
+html{scroll-behavior:smooth}h2,h3{scroll-margin-top:2rem}p{overflow-wrap:anywhere}h1{font-size:clamp(27px,4.2vw,38px);text-wrap:balance}body{font-size:16px;line-height:1.92}td{vertical-align:top}colgroup{display:none}table{table-layout:auto}h3{border-left:3px solid #9abcb0;padding-left:.65em}pre{overflow:auto}pre code{overflow-wrap:normal;white-space:pre}a{ text-underline-offset:.22em}nav{display:flex;flex-wrap:wrap;gap:6px 1.3em;font-size:.9em;border-top:1px solid #bfd5cd;padding-top:14px;margin:22px 0}nav a{white-space:nowrap}.calc{background:#173c46;border-radius:12px;color:#f9faf1;padding:20px 24px;margin:1.5em 0 1em;font-size:.94em}.ctrl{display:flex;align-items:center;flex-wrap:wrap;gap:.4em .8em}.ctrl label{font-weight:bold}.calc input,.calc select{font-size:16px;font-family:inherit;border:1px solid #adcfc4;border-radius:5px;padding:6px;color:#133641;background:#fff}.calc input{width:6em}.val{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:1.4em 0 .5em}.val div{border-top:1px solid #779997;padding-top:6px}.val small{color:#bdede0;display:block;font-size:1em}.val b{font-size:clamp(18px,3.6vw,28px);font-variant-numeric:tabular-nums;font-weight:620;letter-spacing:.01em}.calc details{margin-top:.8em;padding-top:.75em;border-top:1px solid #779997}summary{cursor:pointer}.calc output{display:block;font-size:1em;overflow-wrap:anywhere;line-height:1.6;font-family:ui-monospace,monospace;color:#a6efda}.calc span{font-size:.86em;opacity:.87}.calc p{margin:.6em 0 .2em}@media(max-width:580px){.val{grid-template-columns:repeat(2,1fr)}.calc{padding:16px 18px}table{font-size:.88em}body{font-size:15px}h2{font-size:1.31em}header{letter-spacing:.02em}}@media print{nav,.calc{display:none}body{font-size:10pt}a{color:inherit}h2{margin-top:1.5em}table{min-width:0}} </style><main><header><span>EPISTEMIC EXOSKELETON</span><span>v0.15　/　補遺</span></header>
+<h1 id="v0.15-補遺-5-から-8-まで何進なら何桁で筆算が決まるか">v0.15 補遺　×5 から ×8 まで、何進なら何桁で筆算が決まるか</h1>
+<p><strong>答えだけを見せる例題1問の最短桁数</strong>を、掛ける数が1桁になるすべての基数で求めます。掛ける数を m、基数を b とし、b ≥ m+1 とします。</p>
+<div class="scroller"><table>
+<thead>
+<tr class="header">
+<th>掛け算</th>
+<th>適用範囲</th>
+<th>最短桁数 L</th>
+<th style="text-align: right;">10進</th>
+<th style="text-align: right;">11進</th>
+<th style="text-align: right;">12進</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>×5</td>
+<td>b ≥ 6</td>
+<td>⌈15b/2⌉</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">90</td>
+</tr>
+<tr class="even">
+<td>×6</td>
+<td>b ≥ 7</td>
+<td>9b+1</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">109</td>
+</tr>
+<tr class="odd">
+<td>×7</td>
+<td>b ≥ 8</td>
+<td>⌈21b/2⌉+1</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;">127</td>
+</tr>
+<tr class="even">
+<td>×8</td>
+<td>b ≥ 9</td>
+<td>12b+2</td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">134</td>
+<td style="text-align: right;">146</td>
+</tr>
+</tbody>
+</table></div>
+<p>⌈x⌉ は端数の切り上げです。以下は、既存の下界と構成定理に、本節以降で示す分割と帰納法を加えた<strong>有限証明書つきの一般証明</strong>です。ここで新たに示す分割と帰納法は Lean で形式化していません。</p>
+<section class="calc" hidden id="demo"><div class="ctrl"><label for="b">基数を変えて確かめる</label><input id="b" type="number" min="6" max="9999999" value="11" inputmode="numeric"><span>進　6〜9,999,999</span></div><div class="val" aria-live="polite"><div><small>×5</small><b id="L5"></b></div><div><small>×6</small><b id="L6"></b></div><div><small>×7</small><b id="L7"></b></div><div><small>×8</small><b id="L8"></b></div></div>
+<span>式から求めた最短桁数です。倍率が1桁に収まらないときは範囲外と表示します。</span>
+<details><summary>11進の例題を3通りで比べる</summary><div class="ctrl"><select id="m" aria-label="倍率"><option>5</option><option>6</option><option>7</option><option selected>8</option></select><select id="route" aria-label="構成"><option value="0">個別の例題</option><option value="2">個別の分割 ＋ 構成定理</option><option value="1">一般構成</option></select></div>
+<p>入力　<span id="digits"></span></p><output id="w"></output><p>答え</p><output id="y"></output><span>A は数字の10です。上の基数の設定にかかわらず、この例題は11進です。</span></details></section>
+<script>
+const data={"5": [["01848793150822A1923A75A9600954325265868998AA3A4784142791103373620816305451674A85970", "0891A62473380369208947A380434A5141A6A10550A78815896A26155157368A3779425038042997420"], ["002191994132033297152112814A442462173A0445464483745A585272368996406688357099A9A777A", "00A91952964A15534273A5627727AA108A838620050A018740786942307105399300A8662455A595566"], ["01021924351531381A14920339A4241579757130565889645186A48509A9A761A642576777328088429", "050A920A6374467796721A15857A0976644626425A7003A038A1819345A5948989A16505535273A8A31"]], "6": [["00417592322947279961AA3739A5A05902064A747A971976928A486562A25340953846178582668016914442088137105030", "022A120282615A534240A7001482531A113579063A2A031805976760466399251A0653A27154674097A844314847A9628170"], ["0011153A2816A11951643832412130232617434372775561A2989710787A910666899254698658505453609AA384874AA5A7", "00668A1654985701895405832717712843A0393AA5210040663929642839A636679403A583761682A49A354A7066807A8289"], ["01233A8141510118617022845653A066733314257A46916045531A5766962188AA596078744798299323A336809A95498388", "07291948288606A73991256505A15366A88783413757A9324A98081168241A89A822342804633564083168A7454A1A736084"]], "7": [["0080285079316654997A15A711578559972AA18646A7196448A4881286606883A4203583941059043218213750A235394AA343026267452A91770", "05118424AA0021513204A8857A6A4583169A5150A4862109077061885194363567322734A673782804123938265524501A617A16A727939990950"], ["00102223211272652187948231143A3588636933411550556104427457536392A757106778088835A25A473285176A862969A49198894A9909AA1", "007144503787671341600024A798562765033A1167A52355972877796843049988657429A15663285686A7084309494A9143709226701A2863A47"], ["0011283781513164473671424A1824862A412647A4916A1236103445589022316214055547518066765A693380889A5696A1A72A869480A9983A8", "0078833A1A290008A73259761512604A966871007090448529721895768144AAA3963554A831142291883A141567376414528699540016A323591"]], "8": [["005A50998A6A258449430175286356A44107A67104829311775953A6508980244A233169139033552814727414671889556198735A07860A9A91662A7A322684820370", "04367721580492125912124902661061A8587918350082926529997776509182647431A6A86245A8AA042A400392344A005413363357247A2971861885369A14A52710"], ["001102210332A22415311851A6341134283527579173314510656045457685A5493A3396374155944A76171897481A35925A2296486770778108876AA8A79998910AAA", "008816582441468009293184764A8A510058A517723430278480432A315A236A589548A67401029268552235044A4562793470A7529615669864360A95882214687AA3"], ["0011210454312747618411557191A11A7365460333475117107781952A5380226395742238518984862879088931355A40656731AA24614879A4A668A586A3A880A997", "00895832A129A445530A910123743948367A3424454479218566A3991697916968A140678183511526037664482A6035A4809334A4835053826678A57230599397A201"]]};
+const el=id=>document.getElementById(id);
+function update(){
+ const b=el('b').valueAsNumber;
+ const lengths=[Math.ceil(15*b/2),9*b+1,Math.ceil(21*b/2)+1,12*b+2];
+ lengths.forEach((L,i)=>el('L'+(i+5)).textContent=Number.isInteger(b)&&b>5+i&&b<=9999999?L.toLocaleString('ja-JP')+'桁':'範囲外')
+}
+function sample(){
+ const [w,y]=data[el('m').value][el('route').value];
+ el('digits').textContent='×'+el('m').value+'　'+w.length+'桁';el('w').textContent=w;el('y').textContent=y
+}
+el('b').oninput=update;el('m').onchange=el('route').onchange=sample;
+update();sample();el('demo').hidden=false;
+</script><nav><a href="#s1">1　11進との接続</a><a href="#s2">2　下界</a><a href="#s3">3　×5と奇数進</a><a href="#s4">4　偶数進</a><a href="#s5">5　行の削除</a><a href="#s6">6　構成定理</a><a href="#s7">7　帰納法</a><a href="#s8">8　検査範囲</a><a href="#s9">9　再現</a></nav><h2 id="s1">1　11進の4問から何を引き継ぐか</h2>
+<p>参照版は <a href="https://github.com/boijaaa/Epistemic-Exoskeleton/tree/5b31f328078bc35b7e5d51eaf17c094044757fc3">Epistemic-Exoskeleton の 5b31f32</a> です。v0.13 の下界と v0.14 の構成定理をつなぎ、11進で個別に得た4問が一般の作り方にどう対応するかを確かめます。</p>
+<p>筆算は右端から読み、初期の繰り上がりは 0。m 種類の記憶をもつ決定的な筆算が比較対象です。途中式と最終繰り上がりは見せず、先頭の 0 も1桁に数えます。「決まる」とは、その1問で同じ答えを書いた筆算が他のすべての入力でも同じ答えを書くことです。<a href="https://github.com/boijaaa/Epistemic-Exoskeleton/blob/5b31f328078bc35b7e5d51eaf17c094044757fc3/experiments/v14_elementary_my_dear/any_base.lean#L58">EnoughByAnswer の定義</a> に合わせています。</p>
+<p>繰り上がり r と数字 p の組を場面と呼びます。次の繰り上がりは T(r,p)=⌊(mp+r)/b⌋、出力は (mp+r) mod b です。同じ数字を見た m 個の場面では出力が相異なります。すべての場面を例題の最終桁より前に見せると、他の筆算が各数字で使う記憶は真の m 個の記憶の置換となります。同じ場面の次には同じ記憶が渡るので、その直後に読んだ数字同士は、渡された記憶の行で同じ名前をもちます。</p>
+<p>そこで各行を数字のグループに分け、各グループに名前を1つ与えます。各数字で m 個の名前がすべて異なることが条件です。全体の名前の付け替えを除くため、数字 0 を含むグループを<strong>基準組</strong>とし、その名前を行番号に固定します。残りを自由組と呼びます。一意に名前が決まれば、全場面の遷移も共通の置換で一致し、初期記憶も対応するので、どの入力でも同じ答えになります。各名前の組を集めると、全数字をちょうど1回ずつ覆います。</p>
+<div class="scroller"><table>
+<thead>
+<tr class="header">
+<th>11進</th>
+<th style="text-align: right;">元の分割の組数 G</th>
+<th style="text-align: right;">場面数 mb</th>
+<th style="text-align: right;">追加桁 mb−G</th>
+<th style="text-align: right;">最後の1桁込み</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>×5</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">83</td>
+</tr>
+<tr class="even">
+<td>×6</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="odd">
+<td>×7</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">117</td>
+</tr>
+<tr class="even">
+<td>×8</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">134</td>
+</tr>
+</tbody>
+</table></div>
+<p>元の入出力列から分割を復元し、保存した分割と一致することを検査しました。さらに行と数字の対応を選び直して、同じ分割のまま4件とも v0.14 の設計条件を満たしました。元の列と、この設計から作り直した列は両方とも、名前の一括置換を除いて解が1通りです。一般化ではこの<strong>組数と一意性</strong>を引き継ぎ、基数を増やしやすい規則的な分割に組み直します。11進の列自体を接頭辞として固定する条件は置きません。</p>
+<h2 id="s2">2　これより短くできない理由</h2>
+<p><a href="https://github.com/boijaaa/Epistemic-Exoskeleton/blob/5b31f328078bc35b7e5d51eaf17c094044757fc3/experiments/v13_carry_the_one/always_even.md">v0.13 の偶奇定理</a> と <a href="https://github.com/boijaaa/Epistemic-Exoskeleton/blob/5b31f328078bc35b7e5d51eaf17c094044757fc3/experiments/v14_elementary_my_dear/any_base.lean#L2555">times_lower_even・times_lower_odd</a> を適用します。偶数 m=2h なら、任意の 0≤i＜b について自由組数は 2ⁱ+(b−1−i)h−1 以下です。奇数 m なら1行を除く全通りの不等式を足して、m−1 の場合の上限に m/(m−1) を掛けて切り捨てます。</p>
+<p>m=4 に i=1、m=6,8 に i=2 を入れ、基準組 m 個を戻すと次の上限が出ます。</p>
+<div class="scroller"><table>
+<thead>
+<tr class="header">
+<th>m</th>
+<th>全グループ数の上限 G★</th>
+<th>L ≥ 1+2mb−G★</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5</td>
+<td>⌊5(2b+1)/4⌋</td>
+<td>⌈15b/2⌉</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>3b</td>
+<td>9b+1</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>⌊7b/2⌋</td>
+<td>⌈21b/2⌉+1</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>4b−1</td>
+<td>12b+2</td>
+</tr>
+</tbody>
+</table></div>
+<p>残る仕事は、この上限と等しい組数で名前が一意になる分割を作り、余分な桁を使わずに例題に変換することです。</p>
+<h2 id="s3">3　×5 と奇数進の ×8 に使う共通の原理</h2>
+<p>以下、n=b−1。第3〜5節では名前が一意に決まる分割を作ります。第6〜8節で実際の入出力列に変える方法を示します。数字の番号と行番号は設計のための仮番号です。実際の筆算の数字や記憶への対応は後で選びます。</p>
+<p>自由組を順に書きます。記号 c(i,j) は、行 c に組 {i,j} を置くという意味です。c(i) は1個だけの組です。各数字 i に、すでに使った行の集合 Aᵢ を記録します。新しい組 c(i,j) では、次の二条件を課します。</p>
+<ol type="1">
+<li>Aᵢ と Aⱼ は交わらない。</li>
+<li>c はどちらにも含まれない。</li>
+</ol>
+<p>入れた後に両方の集合へ c を加えます。数字が1個の組は、その数字が初めて現れるときに置きます。最後に各行の残りの数字を 0 と同じ組にまとめます。</p>
+<p><strong>なぜ名前が決まるか。</strong> 置いた順の逆から見ます。後から置いた組がすでに確定したとき、今の組に使える名前は、置く直前の Aᵢ に c を加えた集合と、Aⱼ に c を加えた集合の共通部分にあります。共通部分は {c} です。最初に置いた1個の組にも名前が1つだけ残ります。別途名前が確定した組が末尾にあっても、同じ証明を使えます。</p>
+<h3 id="の鎖">×5 の鎖</h3>
+<p>最初の3個に 2(1), 3(2), 4(3), 0(1,2), 1(1,3), 2(2,3) の順で置きます。</p>
+<div class="scroller"><table>
+<thead>
+<tr class="header">
+<th>i=4,…,n</th>
+<th>追加する順</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>偶数</td>
+<td>0(i), 3(i−1,i)</td>
+</tr>
+<tr class="even">
+<td>奇数</td>
+<td>1(i), 4(i−3,i), 2(i−1,i)</td>
+</tr>
+</tbody>
+</table></div>
+<p>行の集合を数字の列で略記します。例えば 023 は {0,2,3} です。i=5 まで置くと末尾3個の集合は 1234, 023, 124 です。次の偶数と奇数を処理すると、偶数では 0 と 124、奇数では 1 と 023、14 と 03 がそれぞれ交わらず、末尾3個は元に戻ります。i=4,5 の最初の操作も同じ条件を満たします。よって任意の長さで一意です。組数は基準組5個と、最初の6個、以後は2個と3個の交互の追加で G★ になります。</p>
+<h3 id="奇数進の-8">奇数進の ×8</h3>
+<p>n=2k≥8 とします。最初に次の10組を順に置きます。</p>
+<p>0(1), 1(2), 2(3), 3(4), 4(1,2), 5(1,3), 0(2,3), 6(2,4), 1(1,4), 4(3,4)。</p>
+<div class="scroller"><table>
+<thead>
+<tr class="header">
+<th>i=5,…,n</th>
+<th>追加する順</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>偶数</td>
+<td>3(i), 6(i−5,i), 1(i−3,i), 4(i−1,i)</td>
+</tr>
+<tr class="even">
+<td>5 または 7</td>
+<td>7(i), 2(max(1,i−5),i), 5(i−3,i), 0(i−1,i)</td>
+</tr>
+<tr class="odd">
+<td>9以上の奇数</td>
+<td>2(i), 7(i−5,i), 5(i−3,i), 0(i−1,i)</td>
+</tr>
+</tbody>
+</table></div>
+<p>i=8 まで直接代入すると、条件を満たし、末尾5個の集合は 013456, 012457, 01346, 02457, 1346 です。次の奇数では 2 と 013456、27 と 01346、257 と 1346 が交わりません。続く偶数では 3 と 012457、36 と 02457、136 と 0257 が交わりません。新しい行もそのつど未使用で、末尾5個は元に戻ります。</p>
+<p><strong>最後に 7(1,3,n) を1組追加</strong>します。ここだけは別の議論が要ります。組 B の重み δ(B) を、含まれる奇数の個数から 0 以外の偶数の個数を引いた値とします。各名前の全体の重みは 0 です。</p>
+<p>基準組を除いた後に必要な重みは、名前 0,1,2,3,4,5,6,7 の順に 1, −1, k−1, 1−k, 0, 2, −2, 3 です。正の必要量の合計は k+5。正の重みを持つ自由組も、奇数の単独組 k 個、{1,5} と {1,3} の各 +2、最後の3個組の +1 で、合計はちょうど k+5 です。</p>
+<p>従って正の組はすべて名前 0,2,5,7 のどれかに入ります。0,2,5 の基準組はどれも n を含むため、最後の3個組は 7 と確定します。残りは逆順の原理で一意です。自由組は 10+4(n−4)+1=4n−5 個、全体では 4b−1 個です。</p>
+<h2 id="s4">4　偶数進の ×8</h2>
+<p>b=2h≥10、n=b−1 とします。奇数は h 個、正の偶数は h−1 個です。10進で現れる距離 1,3,5 の対を次のように延ばします。表の「奇 1…n−6」は、その範囲の奇数 i を2ずつ動かす意味です。1個の組は添字ごとに別々に置きます。</p>
+<div class="scroller"><table>
+<thead>
+<tr class="header">
+<th>行</th>
+<th>基準組</th>
+<th>繰り返す自由組</th>
+<th>端の自由組</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>{0,2,4}</td>
+<td>奇 1…n−6 で {i,i+5}</td>
+<td>{n−2}, {n−4,n}</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>{0,2}</td>
+<td>奇 1…n−4 で {i,i+3}</td>
+<td>{n−2,n}</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>{0,3,5}</td>
+<td>偶 2…n−7 で {i,i+5}</td>
+<td>{n−5}, {n−3}, {1,n−1,n}</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>{0,n}</td>
+<td>奇 1…n−2 で {i,i+1}</td>
+<td>なし</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>{0,1}</td>
+<td>偶 2…n−1 で {i,i+1}</td>
+<td>なし</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>{0,1,3}</td>
+<td>偶 2…n−3 で {i,i+3}</td>
+<td>{n−1}</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>{0,1,3,…,n−2}</td>
+<td>偶 2…n−7 で {i}</td>
+<td>{n−3,n−1}, {n−5,n}</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>{0,4,6,…,n−1}</td>
+<td>奇 1…n−6 で {i}</td>
+<td>{n}, {2,n−4,n−2}</td>
+</tr>
+</tbody>
+</table></div>
+<p>組数は行 6 だけ h−1、ほかの7行は h で、合計 8h−1=4b−1。次に名前が一意であることを示します。各名前の重みの合計は今度は +1 です。</p>
+<h3 id="名前-7-を決める">名前 7 を決める</h3>
+<p>P={n−4,n}、Q={n−2,n}、U={1,n−1,n}、V={2,n−4,n−2} と置きます。基準組から計算すると、名前 0,1 が自由組で必要とする重みはそれぞれ +3,+2。どちらも 2 を使ったため V は取れません。残りの正の組は、n−4 以外の奇数の単独組 h−1 個と P,Q,U です。重みの合計は h+4 です。</p>
+<p>名前 7 は全奇数と 2 を覆う必要があります。仮に V が 7 でなければ、7 の 2 を含む組は高々1個の奇数しか覆えません。残る h−1 個以上の奇数は、奇数だけからなる正の組で覆います。従って 0,1 が使える正の重みは高々 5 です。必要量もちょうど 5 なので、残る正の組をすべて 0,1 に使う必要があります。しかし {n},P,Q,U の4組はどれも n を含み、0,1,7 の3つの名前だけでは収まりません。従って V は 7。これで n−4 と n−2 も塞がるので、7 は残りの奇数の単独組すべてを取ります。</p>
+<h3 id="名前-0-と-1-を決める">名前 0 と 1 を決める</h3>
+<p>正の組は {n−2},P,Q,U が残ります。後ろの3組が n を共有するため、重み 5 を得るには P,Q と {n−2} が必要です。Q は {n−2} と重なるので、0 が P と {n−2}、1 が Q を取ります。負の組を取る余裕はありません。</p>
+<p>重み 0 の自由組は奇偶の対です。0 が小さい奇数 i を順に覆うとき、偶数 2,4 はすでに使われ、距離は高々5。i=1 の相手は 6 に決まり、帰納的に i+5 だけが残ります。1 でも、0 が使った対を除くと奇数から右へ進める距離は高々3。偶数 2 は使用済みなので i+3 に決まります。</p>
+<h3 id="残る5個の名前を決める">残る5個の名前を決める</h3>
+<p>x=n−5、y=n−3、z=n−1 とします。名前 2,5 が自由組で必要とする重みは −1 ずつ、3,4 は 0 ずつです。残る正の組は U だけ。重み −2 の {y,z} は U と z で重なるため、この4つの名前では使えません。よって {y,z} は 6 です。6 で n を覆うには {x,n} しかなく、残る偶数は単独組で覆います。</p>
+<p>U は 1 が 4,5 で、n が 3 で既に使われているため 2 です。重みと z の重複禁止から {x},{y} は 2、{z} は 5 となります。あとは奇偶の対です。2 では奇数 1,3,5 が使用済みなので、小さい偶数から順に距離5の対が確定します。5 でも同様に距離3の対が決まります。最後に並ぶ {1,2},{2,3},…,{n−1,n} は、1 が 4 で使用済みなので 3 と 4 が交互に確定します。これで全部の名前が決まりました。</p>
+<h2 id="s5">5　×7 と ×6 は行を抜いて作る</h2>
+<p>行を取り除いた分割で別解があると、除いた行に元の名前を付け直すだけで、元の分割の別解を作れます。従って一意性は任意の行の削除で保存されます。組数が下界に届くように行を選びます。</p>
+<div class="scroller"><table>
+<thead>
+<tr class="header">
+<th>基数</th>
+<th>元の ×8 の各行の組数</th>
+<th>×7 で除く行</th>
+<th>×6 で除く行</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2k+1 ≥ 9</td>
+<td>0,1,4 は k+1、他は k</td>
+<td>6</td>
+<td>2,3</td>
+</tr>
+<tr class="even">
+<td>2h ≥ 10</td>
+<td>6 は h−1、他は h</td>
+<td>6</td>
+<td>6,7</td>
+</tr>
+</tbody>
+</table></div>
+<p>どちらの列も ×8 を出発点にします。表の範囲より小さい基数は第8節の独立な例で扱います。残る組数はそれぞれ ⌊7b/2⌋ と 3b です。なお偶数進で ×6 からもう1行除くと 5h 個になり、×5 の上限 5h+1 に1個届きません。これが第3節で ×5 を別に作った理由です。</p>
+<h2 id="s6">6　v0.14 の構成定理へ渡す条件</h2>
+<p><a href="https://github.com/boijaaa/Epistemic-Exoskeleton/blob/5b31f328078bc35b7e5d51eaf17c094044757fc3/experiments/v14_elementary_my_dear/any_base.lean#L3243">Recipe.Plan</a> の条件を満たす設計を作り、<a href="https://github.com/boijaaa/Epistemic-Exoskeleton/blob/5b31f328078bc35b7e5d51eaf17c094044757fc3/experiments/v14_elementary_my_dear/any_base.lean#L3510">Recipe.realize</a> を適用します。ここでは行番号と数字の仮番号をそれぞれ置換 R,D で実際の記憶と数字に対応させます。D(0)=0。R(0) は任意です。</p>
+<p>各行 r で、基準組と大きさ2以上の自由組 B に対し、B の指定数字 d を1つ、まとめ役の場面 s=(u,p) を1つ選びます。数字が1個だけの自由組には何も割り当てません。基準組は大きさ1でも割り当てます。</p>
+<ul>
+<li>場面のリスト Ts は全 mb 場面を1度ずつ含みます。mp+u が 0 から mb−1 をちょうど1回ずつ通るため、各記憶に入る場面は b 個です。</li>
+<li>T(u,p)=r とします。組 B の全場面に同じ s を対応させます。まとめ役は組ごとに相異なり、どの指定場面 (r,d) とも重なりません。</li>
+<li>組ごとに重み |B|−1 を行 r から行 u に移したとき、各行の差し引きが 0 になるようにします。これは指定場面を除いて出発行を数える <code>cross</code> 条件です。</li>
+<li>基準組では d=0、u=r とします。r≠0 では、そのまとめ役 s 自身が所属する組にまとめ役がある場合、その出発行も r とします。T(r,0)=0 なので、これで <code>hub</code> が成立します。</li>
+</ul>
+<p>この設計から定理は、全場面が最後より前に現れ、各組 B のまとめ役の直後に B の各数字が現れる入力列を与えます。そのため B 内の名前は共通です。第3〜5節で証明した一意性から、例題は筆算全体を決定します。必要桁数は</p>
+<p><strong>1 + mb + Σ組 B (|B|−1) = 1 + 2mb − G★。</strong></p>
+<p>ここで 1 は最後に添える数字、mb は全場面を通る分です。単独自由組の寄与は 0 です。</p>
+<h2 id="s7">7　基数を 2m 増やす帰納法</h2>
+<p>分割の形は数字2個ごとに戻ります。一方、繰り上がりの行は m 種類あるので、分割を m 回分まとめて延ばします。以下で b から B=b+2m への設計の移し方を示します。10進の ×6〜×8 は独立の例とし、偶数進の ×6〜×8 の帰納法は12進から始めます。</p>
+<h3 id="古い場面の行き先を変えない">7.1　古い場面の行き先を変えない</h3>
+<p>実際の旧数字 p を次の数字に移します。</p>
+<p><strong>λ(p) = p + 2⌊(mp+m−1)/b⌋。</strong></p>
+<p>mp+r=qb+t、0≤t&lt;b と書くと、床の中の商は q か q+1 です。従って mλ(p)+r は qB+t または qB+t+2m になり、B での商は q のままです。λ は狭義単調で λ(0)=0。</p>
+<p>旧数字の間に空く 2m 個は、目標行 v=0,…,m−1 ごとに</p>
+<p><strong>pᵥ = ⌊(v+1)b/m⌋ + 2v と pᵥ+1</strong></p>
+<p>の2個です。実際、⌊(mp+m−1)/b⌋ が v から v+1 に変わる境目は p=⌊(v+1)b/m⌋ です。最後の2個は末尾に空きます。(v+1)b=mq+s、0≤s&lt;m と書くと、2個の新数字に対する m(pᵥ+j)+r は vB+b−s+mj+r で、j=0,1 のどちらも商が v です。出発行 r に依存しません。</p>
+<h3 id="仮番号のどこに2m個を足すか">7.2　仮番号のどこに2m個を足すか</h3>
+<p>以下で新位置を z=1,…,2m と呼びます。仮番号と実際の数字の対応は次節で決めます。</p>
+<ul>
+<li><strong>×5 および奇数進の ×6〜×8</strong> では末尾に足します。z の仮番号は b−1+z です。奇数進の ×8 から受け継いだ3個組 {1,3,n} は {1,3,n+2m} に変えます。その指定数字はもともと 1 または 3 にしてあります。旧自由組はそれ以外すべて保持します。</li>
+<li><strong>偶数進の ×6〜×8</strong> では仮番号 5 の直後に挿入します。旧番号 6 以上は 2m だけ増やします。新位置の順は逆に取り、z の仮番号を 6+2m−z とします。第4節の表で、5 と 6 の間をまたぐ自由な対 {i,i+d} の指定数字は小さい方 i にしてあります。挿入後も {i,i+d} を使うので指定数字は動きません。元の右端は、新しい対に入ります。n≥11 なので端の特殊な組のうち切れ目をまたぐ3個組は、そのままの対応で移せます。その他の対・単独組も表の規則に従います。</li>
+</ul>
+<p>この操作で旧まとめ役と指定場面は λ で移せます。基準組の大きさは変わり得ますが、そのまとめ役は同行から来るので、重みの移動は常に 0 です。既存の自由組は大きさが変わりません。</p>
+<h3 id="新しい対へまとめ役を割り当てる">7.3　新しい対へまとめ役を割り当てる</h3>
+<p>新しい自由組について、各行は次のいずれかです。1行につき m 個が増えます。</p>
+<ul>
+<li>対を増やす行では、z の偶奇 ε と距離 d を固定して、{z−d,z} を z≡ε の全位置に作ります。z−d≤0 なら、7.2 の仮番号の式をそのまま使った旧位置です。</li>
+<li>単独組を増やす行では、新しい単独組にまとめ役は不要です。</li>
+</ul>
+<p>偶数 z の対を増やす行数を H、奇数 z の行数を K とします。各側の距離は順に 1,3,…,2H−1 または 1,3,…,2K−1。これは第3〜5節の表から直接読めます。行の順序を偶数側の距離の昇順、奇数側の距離の昇順、残った単独組の行の順に取ります。</p>
+<div class="scroller"><table>
+
+<thead>
+<tr class="header">
+<th>m</th>
+<th>b</th>
+<th>H,K</th>
+<th>目標行ごとに割り当てる z の2個組</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5</td>
+<td>奇数</td>
+<td>1,2</td>
+<td>(8,6) (9,4) (10,2) (1,3) (5,7)</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>偶数</td>
+<td>2,1</td>
+<td>(2,8) (9,6) (10,4) (1,3) (5,7)</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>両方</td>
+<td>3,3</td>
+<td>(1,2) (3,4) (5,6) (7,8) (9,10) (11,12)</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>奇数</td>
+<td>2,3</td>
+<td>(9,8) (11,6) (13,4) (12,10) (14,2) (1,3) (5,7)</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>偶数</td>
+<td>3,3</td>
+<td>(11,4) (9,6) (5,12) (7,10) (13,8) (14,2) (1,3)</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>両方</td>
+<td>3,3</td>
+<td>(11,8) (13,6) (9,12) (15,10) (16,4) (2,14) (1,3) (5,7)</td>
+</tr>
+</tbody>
+</table></div>
+<p>各2個組に、対応する実際の目標行 v の pᵥ と pᵥ+1 を割り当てます。新しい対の指定数字は原則 z です。次の場合だけ z−d にします。</p>
+<ol type="1">
+<li>z−d が表の末尾 m−H−K 組のいずれかに含まれる。</li>
+<li>d=1 で、z−d が (m,H,K)=(5,1,2) のとき 8、(7,3,3) のとき 9 または 11、(8,3,3) のとき 11 または 13 である。</li>
+</ol>
+<p>いずれの場合も z−d を選ぶのはそれが新位置を表すときに限るので、各対の指定数字は必ず新位置になります。対を増やす各行の新しい 2m 場面から指定した m 場面を除き、残りをまとめ役に使います。上の6通りを数えると、各対の行へは m 場面が入り、そのうち少なくとも1つは同行から来ます。単独組の行には入りません。検査は <code>recipe.py</code> の <code>layout</code> で、各2個組について、各対の行で指定されなかった位置を数えています。</p>
+<p>従って各対の行で、新しい m 個の対に m 個のまとめ役を1対1に割り当てられます。1対の重みは 1 で、各対の行から m 出て m 入るので <code>cross</code> が保存されます。旧場面との衝突もありません。</p>
+<p>最後に <code>hub</code> を確認します。×5 では旧自由組はすべて残ります。奇数進の ×6〜×8 で旧自由組から外れるのは、3個組の古い末尾 n だけです。途中に挿入する場合は切れ目をまたぐ対の大きい端だけが元の対から外れます。いずれも旧位置は、元の組に残るか、新しい対に入るか、基準組に入るかのいずれかです。基準組の旧まとめ役が新しい対に入ったときだけ、その対に同行から来るまとめ役を優先します。1行につき基準組は1つなのでこれで足ります。元の組に残った場合は従来の条件が保存され、基準組に入った場合も同行です。指定数字に関する7.2の条件も保存されます。3個組がある場合、その指定数字は元の 1 または 3 のままです。途中に挿入する場合、再び切れ目をまたぐ対は、旧対の小さい端を指定数字として保持した対そのものです。以上で同じ操作を何度でも繰り返せます。</p>
+<h2 id="s8">8　有限証明書と、追加で行った検算</h2>
+<h3 id="一般証明に必要な有限部分">一般証明に必要な有限部分</h3>
+<div class="scroller"><table>
+<thead>
+<tr class="header">
+<th>m</th>
+<th>帰納法を始める基数</th>
+<th>単独で確かめる基数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5</td>
+<td>7〜16</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>奇数 9〜19、偶数 12〜22</td>
+<td>7,8,10</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>奇数 9〜21、偶数 12〜24</td>
+<td>8,10</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>奇数 9〜23、偶数 12〜26</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>各行の開始点は 2m を法とする全剰余類を1回ずつ含みます。帰納法の初期設計52件と、10進の ×6〜×8 の単独設計3件を合わせた55件が <code>plans.json</code> にあります。残る (b,m)=(6,5),(7,6),(8,6),(8,7) は <a href="https://github.com/boijaaa/Epistemic-Exoskeleton/blob/5b31f328078bc35b7e5d51eaf17c094044757fc3/experiments/v13_carry_the_one/check.py">v0.13 の例題</a> をそのまま使い、入出力から一意性を数え直しました。これで適用範囲全体を覆います。</p>
+<p>設計の各レコードは [R,D,割当表] です。割当表の1行 [r,d,u,p] は、実際の指定場面 (r,d) とまとめ役 (u,p) を示します。検査器は、行と数字の置換、分割、場面の網羅、割当先、指定の一意性、まとめ役との非重複、重みの収支、基準組の条件、帰納法で使う指定位置を整数演算で調べます。設計を見つけた探索手順に依存せず、記録された有限の値から直接確認できます。</p>
+<p>第7節の表の検査も証明の一部です。表には基数の大きさが現れないので、6通りの検査で全段階に通用します。<strong>任意の基数への結論を与えるのは第7節の保存則と、この初期条件を組み合わせた帰納法です。</strong></p>
+<h3 id="追加検算">追加検算</h3>
+<ul>
+<li>個別の11進4件は <code>original11.csv</code>、分割は <code>blocks11.json</code>、再配置した設計は <code>plans.json</code> の old で始まる4件です。元の列と再配置後の列の両方を検査しました。</li>
+<li>各倍率の最小基数から120進まで、さらに200進と257進を含む462件を生成しました。全件について桁数と算術結果を検査し、設計を使う例では、入出力から復元した組と設計の一致も調べました。</li>
+<li>そのうち15進までの34件で、入力と答えから独立に候補数を計算し、いずれも1通りでした。具体的には各入力・出力の組を場面として扱い、同じ場面の直後を併合します。各グループに1つの名前、各数字に各名前が1回という完全被覆問題を解きます。全体の改名を 0 で除き、2解以上は2として打ち切ります。</li>
+<li><code>checks.csv</code> の候補数の空欄は列挙を省いた箇所です。大きな基数の一意性には分割の一般証明を使います。</li>
+</ul>
+<h2 id="s9">9　再現</h2>
+<p>Python 3.10 以上の標準ライブラリだけで動きます。このフォルダーで以下を実行します。ZIP を利用する場合は先に展開してください。検査に assert を使うので最適化オプションは付けません。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> test.py</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> generate.py 11 8</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> generate.py 11 8 <span class="at">--old</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> generate.py 257 7</span></code></pre></div>
+<p>最初のコマンドは証明書と保存済みの全検査結果を照合します。2番目は一般構成、3番目は11進で個別に得た分割を v0.14 に渡した構成、4番目は大きい基数の例です。出力は通常の左からの表記です。36進を超えると1桁ずつ整数で区切ります。内部の <code>example</code> の戻り値は右端からの読み順です。入力と答えは <code>examples.csv</code> にも収めました。</p>
+<p><strong>範囲。</strong> ここで扱うのは ×5,×6,×7,×8 を固定した任意基数です。×9 以上と複数桁の倍率は <a href="https://github.com/boijaaa/Epistemic-Exoskeleton/tree/main/experiments/v15_general_multipliers/">v0.15 本編</a> で扱います。参照した Lean 定理の上に、手書きの証明と Python による有限証明書の検査を加えました。各倍率の全基数での下界と、11進の4件の最短性は <a href="https://github.com/boijaaa/Epistemic-Exoskeleton/tree/main/experiments/v15_general_multipliers/lean/">Lean</a> でも検証しました。分割と帰納法全体の形式化、先行研究の網羅調査は行っていません。</p>
+</main></html>
