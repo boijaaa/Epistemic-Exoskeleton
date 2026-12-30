@@ -13,7 +13,8 @@
                     これより短い例題では足りず、ちょうどこの桁数で足りる例題がある
   3. times_lower_even、times_lower_odd
                     b進の ×j(2 ≦ j ≦ b)で、これより短いと足りない、という限りの式
-  4. even_namings   グループが多すぎると、名前の付け方の数は偶数になる(always_even.md の定理)
+  4. even_namings   記憶の種類が偶数のとき、グループが多すぎると、名前の付け方の数は偶数になる
+                    (always_even.md の定理)
   5. times_correct  ここで定義した筆算が、本当のかけ算になっていること
 
   ■ 証明していないこと
