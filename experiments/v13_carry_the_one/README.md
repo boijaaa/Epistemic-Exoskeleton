@@ -36,7 +36,7 @@ v0.6 では、**86＋15** を途中式つきで1回見せると、8桁の足し�
 | 10進 | 200 | 300 |
 | b進 | 2b² | 3b² |
 
-これより短い例題は1つも足りないことと、ちょうどこの桁数で足りる例題があることを、両方証明した（[one_example.lean](one_example.lean) の addition_with_working と addition_answer_only）。引き算も同じ桁数になる（subtraction_both）。
+これより短い例題は1つも足りないことと、ちょうどこの桁数で足りる例題があることを、両方証明した（[one_example.lean](one_example.lean) の addition_with_working と addition_answer_only）。読む向きを知らなくても、答えだけのときの桁数は変わらない（addition_answer_only_any）。引き算も同じ桁数になる（subtraction_both と subtraction_answer_only_any）。
 
 2進なら、次の12桁の1問で足りる。10進で書くと 464＋708＝1172 である。
 

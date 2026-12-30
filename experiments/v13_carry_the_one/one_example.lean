@@ -10,6 +10,8 @@
   2. addition_answer_only      答えだけなら 3b² 桁より短い例題では足りず、ちょうど 3b² 桁で足りる例題がある
   3. addition_answer_only_any  読む向きを知らなくても、3b² 桁のまま
   4. subtraction_both          引き算も同じ
+     subtraction_answer_only_any
+                               引き算も、読む向きを知らなくても 3b² 桁のまま
   5. doubling_both             2倍は、1桁の問題が b 種類しかないので、2b 桁と 3b 桁
   6. decimal                   10進の足し算は、200桁と300桁
   7. binary_example            README の2進12桁の例題は、答えだけで足りる
@@ -1257,6 +1259,13 @@ theorem subtraction_both (b : Nat) (hb : 2 ≤ b) :
   rw [pairs_length] at h1 h2
   exact ⟨h1, h2⟩
 
+/-- 引き算も、読む向きを知らない人でも、ちょうど 3b² 桁で変わらない -/
+theorem subtraction_answer_only_any (b : Nat) (hb : 2 ≤ b) :
+    (∀ w, EnoughByAnswerAnyDirection (subtraction b hb) w → 3 * (b * b) ≤ w.length) ∧
+    ∃ w, w.length = 3 * (b * b) ∧ EnoughByAnswerAnyDirection (subtraction b hb) w := by
+  have h := answer_only_any (subtraction_carryLike b hb)
+  rwa [pairs_length] at h
+
 /-- 2倍は、1桁の問題が b 種類しかないので、2b 桁と 3b 桁 -/
 theorem doubling_both (b : Nat) (hb : 2 ≤ b) :
     ((∀ w, EnoughWithWorking (doubling b hb) w → 2 * b ≤ w.length) ∧
@@ -1296,6 +1305,7 @@ theorem decimal :
 #print axioms addition_answer_only
 #print axioms addition_answer_only_any
 #print axioms subtraction_both
+#print axioms subtraction_answer_only_any
 #print axioms doubling_both
 #print axioms binary_example
 #print axioms decimal
