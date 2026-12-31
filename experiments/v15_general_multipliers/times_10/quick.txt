@@ -1,0 +1,4 @@
+unchanged core: 19 vertices, 48 edges
+K(16,3) confirmed
+retained 7: 1 cores
+PASS: batch 0/1, no triangle in 1 extension graphs

@@ -196,6 +196,8 @@ v0.9 の README は、37規則を入れ子22、不規則15と分けていた。�
 
 [Rule73-Ascent　6個の時計と9回の連続](experiments/v12_against_the_rule/rule73_ascent/)では、中心の隣に条件に合う時計を6個挿入すると、2段間隔がちょうど9回ぶん長くなることを示した。二つの前兆は、元のマスで見ると**黒が12マスおきに並ぶ**同じ形だった。黒1マスから5,600万段まで調べたところ、3段間隔の直後の偶数段から2段間隔が最長32回続いた。任意の長さに達するか、規則73に足す型があるかは未決である。
 
+[規則73の中心と壁、6時計の反復の逆像](experiments/v12_against_the_rule/rule73_extensions/)では、中心の隣の時計について、最小周期56以下の未判定5,491件から**4,134件を除外**した。壁の内側で広がる背景も 001122 を除外して45種類が残る。初期値が自由な輪では、001000 の反復を25段以上遡れる輪の長さを全て決めた。黒1マスからの規則73に足す型があるかは未決である。
+
 ## v0.13　Carry the One
 
 [例題1問に要る長さを調べた記録](experiments/v13_carry_the_one/)。v0.6 では、途中式つきで1回見せるだけで、足し算が全部決まる例題があった。答えだけでは、65,536問のどれも足りなかった。もっと長い例題なら、答えだけでも決まるのか。
@@ -238,10 +240,13 @@ v0.14 では、11進から先の×5以上の最短桁数が課題として残っ
 | ×7 | 8進以上 | ⌈21b/2⌉ + 1 |
 | ×8 | 9進以上 | 12b + 2 |
 | ×9 | 10進以上 | ⌊27b/2⌋ + 3 |
+| ×10 | 10進 | [154](experiments/v15_general_multipliers/times_10/) |
 | ×10 | 11進以上の奇数基数 | 15b + 4 |
 | ×10 | 12進以上の偶数基数 | 15b + 4 または 15b + 5 |
 
 [×5〜×8の一般証明](experiments/v15_general_multipliers/times_5_to_8/)では、11進の例題から数字の組み方を取り出し、基数を増やしても一意性を保つ作り方を示した。
+
+[10進×10の最短は154桁](experiments/v15_general_multipliers/times_10/)。既存の下界に一致する入力を作り、解の一意性を検査した。12進×10では既存の7行のうち4行以上を残す構成を除外した。184桁か185桁かは未決である。
 
 **11進では×9が151桁、×10が169桁。** [例題と答え](experiments/v15_general_multipliers/examples.csv)から、記憶の名前を除いて候補が1通りになることを確かめた。×9〜×40 では2,192件の開始例を計算で検査し、基数を 2m ずつ増やす帰納法で全基数 b > m に延ばした。[下界との差](experiments/v15_general_multipliers/gaps.csv)が正なら、この構成だけでは最短と決まらない。
 
@@ -365,6 +370,12 @@ Rule73-Ascent の小規模な検査と保存表の照合には Python の標準�
 python -B experiments/v12_against_the_rule/rule73_ascent/check.py
 ```
 
+規則73の中心と壁の補遺は Python 3.10 以上と C++17 対応の g++ で検査する。[再現手順](experiments/v12_against_the_rule/rule73_extensions/)には v0.15 の10進×10の検査も含む。
+
+```sh
+python -B experiments/v12_against_the_rule/rule73_extensions/check.py --certify
+```
+
 ### v0.13
 
 Python 3.12 の標準ライブラリだけで、例題を作り直し、答えに合う筆算がほかにないことと、偶数になることを確かめる。2進の例題を13桁まで全部調べるところは C で計算する。証明の検査には Lean 4.13.0 を使う。
@@ -394,6 +405,7 @@ python -B experiments/v15_general_multipliers/check.py
 python -B experiments/v15_general_multipliers/universal.py 11 9
 python -B experiments/v15_general_multipliers/multi.py 2 9
 python -B experiments/v15_general_multipliers/times_5_to_8/test.py
+python -B experiments/v15_general_multipliers/times_10/verify.py
 ```
 
 Lean の検査にはリポジトリ全体と Lean 4.13.0 を使う。ルートで次を実行する。

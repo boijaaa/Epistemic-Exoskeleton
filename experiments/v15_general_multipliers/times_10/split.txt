@@ -1,0 +1,8 @@
+1 rows: 20 unique prefixes
+2 rows: 352 unique prefixes
+3 rows: 2780 unique prefixes
+4 rows: 3228 unique prefixes
+5 rows: 410 unique prefixes
+6 rows: 0 unique prefixes
+7 rows: 0 unique prefixes
+PASS: no split of all seven rows
