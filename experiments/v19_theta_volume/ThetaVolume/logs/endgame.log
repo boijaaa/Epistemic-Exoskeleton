@@ -1,0 +1,6 @@
+'Iut.Final22.eventually_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.Final22.product_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.Final22.example17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.Final22.eventually_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.Final22.eventually_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.Final22.eventually_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

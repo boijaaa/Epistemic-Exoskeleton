@@ -1,0 +1,2 @@
+'ThetaCertificate.c_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThetaCertificate.T_prime' depends on axioms: [propext, Classical.choice, Quot.sound]

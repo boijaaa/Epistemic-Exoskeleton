@@ -1,0 +1,145 @@
+ERROR
+'Iut.Cap.volume_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Cap.two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Cap.outside_235' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Cap.outside_237' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.six_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.pole_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.exposed_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.selected_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.split_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.floor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.qmax' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.average_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.thin_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.leftover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.gap_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.need_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.interior_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.five_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.exterior_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.family_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.exclude_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Wild.divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Wild.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Wild.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Wild.power_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Wild.log_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Wild.log_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.elliptic_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.need_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.exterior_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.delta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.large_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.large_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.exceptional_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.varying_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.tie_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.C_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.rate_of_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Final22.relative_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Trial.lean:1432:2: error: linarith failed to find a contradiction
+case neg
+D : InitialThetaData
+h : ¬Corollary312Variant (concreteVariantData D)
+hs :
+  Module.finrank ℚ D.Fmod < ⌈T D / (6 * (B + Real.log Real.pi))⌉₊ ∧
+    D.ℓ < ⌈Real.exp (T D / 3)⌉₊ ∧
+      ∀ (S : Finset Nat.Primes),
+        (∀ p ∈ S, active D p) → ∏ p ∈ S, ↑p < ⌈Real.exp (T D / 3 - d D * (2 * B + 2 * Real.log Real.pi))⌉₊
+hH : 6 * (mass D + omitted D) < D.qPilot.logQ
+hbase : alpha D * polarRad D + 2 * Real.log 2 + R D < C D * D.qPilot.logQ
+v : NumberField.FinitePlace ↥(fieldOfModuli D.F D.E)
+hv : v ∈ D.VBad
+hv' : 6 * ramIdx D.Fmod v < mult D v
+hlo : alpha D * polarRad D + 2 * Real.log 2 ≤ finiteMass D
+he : Real.log ↑D.ℓ < 2 * d D * finiteMass D
+hm : B ≤ finiteMass D
+hx :
+  finiteMass D - (alpha D * polarRad D + 2 * Real.log 2) <
+    C D * D.qPilot.logQ - (alpha D * polarRad D + 2 * Real.log 2 + R D)
+hbank : ∀ (S : Finset Nat.Primes), bank D S + R D < C D * D.qPilot.logQ
+h0 : bank D ∅ + R D < C D * D.qPilot.logQ
+hg : polarRad D = mass D + omitted D
+hv'₁ : exposed D v
+hvol : meanLabels D * (alpha D * mass D) ≤ Final22.interior D
+hrate : 6 * C D < alpha D
+⊢ False
+failed
+
+Trial.lean:1451:2: error: linarith failed to find a contradiction
+D : InitialThetaData
+h : ¬Corollary312Variant (concreteVariantDataLit D)
+hIV : ¬Corollary312Variant (concreteVariantData D)
+hH : 6 * (mass D + omitted D) < D.qPilot.logQ
+hbase : alpha D * polarRad D + 2 * Real.log 2 + R D < C D * D.qPilot.logQ
+v : NumberField.FinitePlace ↥(fieldOfModuli D.F D.E)
+hv : v ∈ D.VBad
+hv' : 6 * ramIdx D.Fmod v < mult D v
+hs :
+  Module.finrank ℚ D.Fmod < ⌈T D / (6 * (B + Real.log Real.pi))⌉₊ ∧
+    D.ℓ < ⌈Real.exp (T D / 3)⌉₊ ∧
+      ∀ (S : Finset Nat.Primes),
+        (∀ p ∈ S, active D p) → ∏ p ∈ S, ↑p < ⌈Real.exp (T D / 3 - d D * (2 * B + 2 * Real.log Real.pi))⌉₊
+hc :
+  2 * d D ^ 3 ≤ ↑(nC D) →
+    ∃ p, 0 < qCost D (RationalPlace.finite p) ∧ ∀ (w : EE.loc D p), IsBadK D (LocalTheory.sectPlace D.placeSect w)
+ht : (∀ (p : Nat.Primes), 0 < qCost D (RationalPlace.finite p) → factor (nC D) (share D p) ≤ ↑(nC D)) → False
+hv₀ : V D = meanLabels D * (finiteMass D + archRate D)
+ha : logVol D (hullOf D (vcI D)) - adjustedDepth D ≤ (concreteVariantDataLit D).rhsData.rhs
+hm : B ≤ finiteMass D
+ho : (concreteVariantDataLit D).rhsData.rhs = logVol D (hullOf D (vcI D)) - meanMinimum D
+hu : (concreteVariantDataLit D).rhsData.rhs - (concreteVariantData D).rhsData.rhs = meanDepth D - meanMinimum D
+hk : V D + D.qPilot.absLogQ < meanMinimum D
+⊢ False
+failed
+

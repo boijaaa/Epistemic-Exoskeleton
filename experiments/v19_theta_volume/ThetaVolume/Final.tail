@@ -1,0 +1,46 @@
+
+/- Open attempts. They are not imported by ThetaFinal. -/
+namespace Iut.Attempt22
+open Wall WallEquiv Origin BlindB Global21 Sparse21 Dilute21 Final22
+
+theorem unrestrictedIV : Cor312VariantHolds := by
+  intro D
+  by_contra h
+  have hs := constraints D h (T D) le_rfl
+  obtain ⟨hH,⟨v,hv,hv'⟩,hbase⟩ := necessary D h
+  have hlo := floor_bound D
+  have he := level_bound D
+  have hm := small_primes D
+  have hx := (leftover D).2.not.mp h
+  rw [not_le,unaccounted,requirement] at hx
+  by_cases hbank : ∃ S, C D * D.qPilot.logQ ≤ bank D S + R D
+  · obtain ⟨S,hS⟩ := hbank
+    exact h (weighted_sufficient D S hS)
+  push Not at hbank
+  have h0 := hbank ∅
+  have hg := split_radical D
+  have hv'₁ := selected D hv
+  have hvol := interior_lb D
+  have hrate := strict D
+  linarith only [hH,hbase,hlo,he,hm,hx,h0,hg,hvol,hrate,C_lt D,C_pos D,R_lower D,Hp D]
+
+theorem unrestrictedLiteral : Cor312LiteralHolds := by
+  intro D
+  by_contra h
+  have hIV : ¬ Corollary312Variant (concreteVariantData D) :=
+    fun hv => h (Shift20.to_literal hv)
+  obtain ⟨hH,⟨v,hv,hv'⟩,hbase⟩ := necessary D hIV
+  have hs := constraints D hIV (T D) le_rfl
+  have hc := fun hn => concentrated_if_failure D hn h
+  have ht := fun hf => h (literal_of_factor D hf)
+  have hk := (literal_iff_minimum D).not.mp h
+  rw [not_le] at hk
+  have hv₀ := volume_exact D
+  have ha := literal_lower D
+  have hm := small_primes D
+  have ho := literal_exact D
+  have hu := label_gain D
+  change V D + _ < _ at hk
+  linarith only [hk,hv₀,ha,hm,ho,hu,hH,hbase,level_bound D,Hp D,floor_bound D,interior_lb D]
+
+end Iut.Attempt22

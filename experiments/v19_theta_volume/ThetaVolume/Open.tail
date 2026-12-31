@@ -1,0 +1,43 @@
+
+/- Deliberate proof attempts. Kept out of the successfully checked module. -/
+namespace Iut.Attempt21
+open Wall WallEquiv Origin BlindB Global21 Sparse21 Dilute21
+
+theorem unrestrictedIV : Cor312VariantHolds := by
+  intro D
+  by_contra h
+  have hs := constraints D h (T D) le_rfl
+  have hh := (obstruction D h).1
+  have he := level_bound D
+  have hm := small_primes D
+  have hv := volume_exact D
+  have ht := bound D h
+  have hw := weighted D
+  by_cases hbank : ∃ S, C D * D.qPilot.logQ ≤ bank D S + R D
+  · obtain ⟨S,hS⟩ := hbank
+    exact h (weighted_sufficient D S hS)
+  push Not at hbank
+  have h0 := hbank ∅
+  have h1 := (exact_criterion D).not.mp h
+  rw [not_le] at h1
+  linarith only [hh,he,hm,h1,h0,C_lt D,C_pos D,R_lower D,Hp D]
+
+theorem unrestrictedLiteral : Cor312LiteralHolds := by
+  intro D
+  by_contra h
+  have hIV : ¬ Corollary312Variant (concreteVariantData D) :=
+    fun hv => h (Shift20.to_literal hv)
+  have hs := constraints D hIV (T D) le_rfl
+  have hc := fun hn => concentrated_if_failure D hn h
+  have ht := fun hf => h (literal_of_factor D hf)
+  have hk := (literal_iff_minimum D).not.mp h
+  rw [not_le] at hk
+  have hv := volume_exact D
+  have ha := literal_lower D
+  have hm := small_primes D
+  have ho := literal_exact D
+  have hu := label_gain D
+  change V D + _ < _ at hk
+  linarith only [hk,hv,ha,hm,ho,hu,level_bound D,Hp D]
+
+end Iut.Attempt21

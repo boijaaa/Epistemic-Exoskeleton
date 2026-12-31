@@ -276,6 +276,12 @@ Shanti-Return の回路、規則73の中心と壁、v0.15 の `Rigid.dual` を A
 
 [Lean の検証](experiments/v18_theta_shift/ThetaShift/ThetaShift.lean)では、指定した初期Θデータの条件から観測値の保存と必要な体積下限を導いた。選択外の素数でその下限を満たす十分条件も証明した。一般の初期Θデータで使える補正項の下限は従来の2倍になった。系3.12の無条件証明は残っている。
 
+## v0.19　ThetaVolume・ThetaFinal — 観測から消えた整数をどの素点が補うか
+
+[二つの曲線族を比較した](experiments/v19_theta_volume/)。[前編](experiments/v19_theta_volume/ThetaVolume/ThetaVolume.md)では、v0.18 の倍点族で正の整数シフトがどれだけ増えても、選択外の素数一つが必要な体積を供給することを示した。素数の存在は紙上で論証し、その条件から比較不等式を導く部分を Lean で検証した。
+
+[後編](experiments/v19_theta_volume/ThetaVolume/ThetaFinal.md)では、選択する素数を動かすと、選択外の体積が有界のまま必要量が発散する族を構成した。この族では選択内だけで必要量を覆える。任意の初期Θデータで使える分岐の整除条件と、外部の数体版 abc 評価を使う増加率の議論を分けて収録した。**系3.12の全称命題は未証明。**
+
 ## 再現と検算
 
 ### v0.1〜v0.3
@@ -460,4 +466,12 @@ python3 -B experiments/v17_paired_labels/verify.py --replay
 
 ```sh
 python3 -B experiments/v18_theta_shift/verify.py --replay
+```
+
+### v0.19
+
+[検査手順](experiments/v19_theta_volume/ThetaVolume/)と[前後編を収めた ZIP](experiments/v19_theta_volume/ThetaVolume.zip)。Python 3.8 以上で配布物、Lean の公理依存91件の記録、数値計算4本を照合する。Lean 4.32.0 での再コンパイル手順は ZIP にも収録した。
+
+```sh
+python3 -B experiments/v19_theta_volume/verify.py --replay
 ```

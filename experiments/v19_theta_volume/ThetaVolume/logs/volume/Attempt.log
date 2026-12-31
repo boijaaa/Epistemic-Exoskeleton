@@ -1,0 +1,118 @@
+ERROR
+'Iut.Local21.shell_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Local21.credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Three21.unity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Three21.mean_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Three21.mean_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Arch21.archMean_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Sparse21.packet_loss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Sparse21.literal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Sparse21.literal_of_adjusted' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Sparse21.literal_of_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Sparse21.literal_of_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Sparse21.single_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Sparse21.concentrated_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Sparse21.minimum_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Sparse21.minimum_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Sparse21.literal_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Sparse21.literal_iff_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Sparse21.literal_iff_variant_of_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Sparse21.label_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Sparse21.no_gain_of_single_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Global21.exact_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Global21.volume_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Global21.radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Global21.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Global21.weighted_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Global21.level_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Global21.small_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Global21.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Global21.constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Global21.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Global21.shared_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Global21.universal_iff_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Global21.no_fixed_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Residue21.tables' depends on axioms: [propext]
+
+'Iut.Residue21.exclusion' depends on axioms: [propext, Quot.sound]
+
+'Iut.Dilute21.large_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Dilute21.concentrated_if_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Trial.lean:1941:2: error: linarith failed to find a contradiction
+case neg
+D : InitialThetaData
+h : ¬Corollary312Variant (concreteVariantData D)
+hs :
+  Module.finrank ℚ D.Fmod < ⌈T D / (6 * (B + Real.log Real.pi))⌉₊ ∧
+    D.ℓ < ⌈Real.exp (T D / 3)⌉₊ ∧
+      ∀ (S : Finset Nat.Primes),
+        (∀ p ∈ S, active D p) → ∏ p ∈ S, ↑p < ⌈Real.exp (T D / 3 - d D * (2 * B + 2 * Real.log Real.pi))⌉₊
+hh : finiteMass D + Real.log Real.pi < C D * D.qPilot.logQ
+he : Real.log ↑D.ℓ < 2 * d D * finiteMass D
+hm : B ≤ finiteMass D
+hv : V D = meanLabels D * (finiteMass D + archRate D)
+ht : ∀ (S : Finset Nat.Primes), (∀ p ∈ S, active D p) → logRad S + d D * (2 * B + 2 * R D) < 2 * C D * T D
+hw : ∀ (S : Finset Nat.Primes), bank D S ≤ finiteMass D
+hbank : ∀ (S : Finset Nat.Primes), bank D S + R D < C D * D.qPilot.logQ
+h0 : bank D ∅ + R D < C D * D.qPilot.logQ
+h1 : finiteMass D + R D < C D * D.qPilot.logQ
+⊢ False
+failed
+
+Trial.lean:1959:2: error: linarith failed to find a contradiction
+D : InitialThetaData
+h : ¬Corollary312Variant (concreteVariantDataLit D)
+hIV : ¬Corollary312Variant (concreteVariantData D)
+hs :
+  Module.finrank ℚ D.Fmod < ⌈T D / (6 * (B + Real.log Real.pi))⌉₊ ∧
+    D.ℓ < ⌈Real.exp (T D / 3)⌉₊ ∧
+      ∀ (S : Finset Nat.Primes),
+        (∀ p ∈ S, active D p) → ∏ p ∈ S, ↑p < ⌈Real.exp (T D / 3 - d D * (2 * B + 2 * Real.log Real.pi))⌉₊
+hc :
+  2 * d D ^ 3 ≤ ↑(nC D) →
+    ∃ p, 0 < qCost D (RationalPlace.finite p) ∧ ∀ (w : EE.loc D p), IsBadK D (LocalTheory.sectPlace D.placeSect w)
+ht : (∀ (p : Nat.Primes), 0 < qCost D (RationalPlace.finite p) → factor (nC D) (share D p) ≤ ↑(nC D)) → False
+hv : V D = meanLabels D * (finiteMass D + archRate D)
+ha : logVol D (hullOf D (vcI D)) - adjustedDepth D ≤ (concreteVariantDataLit D).rhsData.rhs
+hm : B ≤ finiteMass D
+ho : (concreteVariantDataLit D).rhsData.rhs = logVol D (hullOf D (vcI D)) - meanMinimum D
+hu : (concreteVariantDataLit D).rhsData.rhs - (concreteVariantData D).rhsData.rhs = meanDepth D - meanMinimum D
+hk : V D + D.qPilot.absLogQ < meanMinimum D
+⊢ False
+failed
+

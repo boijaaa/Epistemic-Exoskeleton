@@ -1,0 +1,10 @@
+#E(F3) = 4, Frobenius discriminant = 3 mod 5
+a, e_F, e_K, depths, residues, radius = 1 3 15 (0, 0) (Fraction(1, 5), Fraction(4, 5)) 14/15
+a, e_F, e_K, depths, residues, radius = 2 3 15 (0, 1) (Fraction(2, 5), Fraction(3, 5)) 14/15
+a, e_F, e_K, depths, residues, radius = 3 1 5 (0, 2) (Fraction(3, 5), Fraction(2, 5)) 4/5
+a, e_F, e_K, depths, residues, radius = 4 3 15 (0, 3) (Fraction(4, 5), Fraction(1, 5)) 14/15
+n=0, b=4304288, t-1 prime, short=False, depth13=(1, 4)
+n=1, b=12618464, t-1 prime, short=False, depth13=(4, 16)
+n=2, b=54658592, t-1 prime, short=True, depth13=(7, 28)
+n=3, b=23381216, t-1 prime, short=True, depth13=(10, 40)
+OK. These finite checks do not establish the asymptotic sieve.
