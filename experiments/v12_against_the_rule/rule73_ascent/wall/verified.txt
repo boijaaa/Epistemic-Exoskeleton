@@ -1,0 +1,12 @@
+wall-neighborhood tests 3402
+early 93 001000 0
+orbit tests 4096
+Minimum t - 21n by n parity, pattern, C
+0 001000 0 21
+0 001000 1 23
+0 211120 0 25
+0 211120 1 25
+1 001000 0 20
+1 001000 1 28
+1 211120 0 18
+1 211120 1 18

@@ -1,0 +1,1 @@
+rule 73, exact agreement from 0 through 15757900, clocks 0..31

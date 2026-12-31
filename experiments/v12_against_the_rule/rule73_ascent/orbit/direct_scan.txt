@@ -1,0 +1,4 @@
+N 600000
+# exact_right_gaps starts first_t first_x
+4 128 58294 25468
+5 1 521289 77426

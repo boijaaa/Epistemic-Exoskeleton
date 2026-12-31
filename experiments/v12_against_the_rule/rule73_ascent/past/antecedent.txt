@@ -1,0 +1,2 @@
+target 001000 depth 4 mask 001111111001 states 715 failed 590 tail 4 lost 2
+target 211120 depth 5 mask 010010100100 states 877 failed 763 tail 4 lost 1

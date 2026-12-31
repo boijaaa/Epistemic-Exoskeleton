@@ -1,0 +1,5 @@
+511 all 64 clocks OK
+512 all 64 clocks OK
+513 all 64 clocks OK
+4095 all 64 clocks OK
+10487 all 64 clocks OK
