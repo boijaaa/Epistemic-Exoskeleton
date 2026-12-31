@@ -1,0 +1,39 @@
+width 3 vertices 38
+parity 0 missing
+parity 1 missing
+width 4 vertices 91
+parity 0 missing
+parity 1 missing
+width 5 vertices 216
+parity 0 missing
+parity 1 missing
+width 6 vertices 499
+parity 0 missing
+parity 1 missing
+width 7 vertices 1166
+parity 0 missing 8
+parity 1 missing
+width 8 vertices 2707
+parity 0 missing 8
+parity 1 missing
+width 9 vertices 6255
+parity 0 missing 8
+parity 1 missing
+width 10 vertices 14411
+parity 0 missing 8
+parity 1 missing
+width 11 vertices 33148
+parity 0 missing 8
+parity 1 missing
+width 12 vertices 75917
+parity 0 missing 8
+parity 1 missing
+width 13 vertices 173470
+parity 0 missing 8 17
+parity 1 missing
+width 14 vertices 396244
+parity 0 missing 8 17
+parity 1 missing
+width 15 vertices 902624
+parity 0 missing 8 17
+parity 1 missing

@@ -192,6 +192,8 @@ v0.9 の README は、37規則を入れ子22、不規則15と分けていた。�
 
 [Conspiracy](experiments/v12_against_the_rule/conspiracy/)では、規則73に型があるときに壁の内側で広がるはずの「静かな並び」を、1組32マスまで全部数えた。126種類あり、どれも、隣が口裏を合わせてくれないと広がれない。80種類は、隣をどんなに都合よく選んでも、壁と同じ速さでは広がれない。残る46種類には見込みがある。型があるかどうかは、未決のままである。
 
+[Rule73-Joint　中心の時計と動く壁](experiments/v12_against_the_rule/rule73_joint/)では、中心の隣の時計が2段おきに鳴り続けたあと、どこで途切れるかを調べた。前後が3段間隔で、最初の発火が偶数段なら、**ちょうど8、17、26、35、… 回では終われない**。時計6個ぶん右を新しい中心にすると、連続回数が9回減ることを使った。[証明と検算](experiments/v12_against_the_rule/rule73_joint/streaks/Nine.md)を載せた。連続回数に上限があるか、規則73に足す型があるかは未決である。
+
 ## v0.13　Carry the One
 
 [例題1問に要る長さを調べた記録](experiments/v13_carry_the_one/)。v0.6 では、途中式つきで1回見せるだけで、足し算が全部決まる例題があった。答えだけでは、65,536問のどれも足りなかった。もっと長い例題なら、答えだけでも決まるのか。
@@ -347,6 +349,12 @@ cc -O2 -o left_columns_64 experiments/v12_against_the_rule/left_columns_64.c && 
 
 ```sh
 python -B experiments/v12_against_the_rule/classification/check.py --repo
+```
+
+Rule73-Joint の保存表は Python の標準ライブラリで照合できる。個別の再計算は[各実験の手順](experiments/v12_against_the_rule/rule73_joint/)を参照。
+
+```sh
+python -B experiments/v12_against_the_rule/rule73_joint/check.py
 ```
 
 ### v0.13
