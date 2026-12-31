@@ -1,0 +1,21 @@
+{
+  "cases": {
+    "d_positive_no": 1536,
+    "d_positive_yes": 1536,
+    "d_zero": 256
+  },
+  "positive_groups": {
+    "all_mixed": 1500,
+    "all_no": 3000,
+    "all_yes": 3000,
+    "empty_mixed": 12,
+    "full_no": 1536,
+    "full_yes": 1536
+  },
+  "positive_yes_minimum": {
+    "1": 670,
+    "2": 486,
+    "3": 282,
+    "4": 98
+  }
+}

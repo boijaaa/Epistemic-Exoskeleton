@@ -1,0 +1,33 @@
+
+-- Expected to fail. This is not a theorem in the checked file.
+namespace Iut.CarryBridge
+open Wall WallEquiv
+example : Cor312LiteralHolds := by
+  intro D
+  apply (literal_iff_witnesses D).mpr
+  -- Try to certify all D with no additional local witnesses.
+  refine ⟨∅, (witnesses_iff D ∅ _).mpr ?_⟩
+  rw [Finset.sum_empty, needed, max_le_iff, and_iff_right le_rfl, raw]
+  have pos := EE.guaranteed_pos D
+  have baseBound := Joint.sandwich D
+  have gain := gain_nonneg D
+  have gapBound := gap_nonneg D
+  have qa := absLogQ_pos D
+  linarith only [pos,baseBound.1,baseBound.2,gain,gapBound,qa]
+end Iut.CarryBridge
+
+-- All sites may be used, but the arithmetic lower bound still has to be proved.
+namespace Iut.CarryBridge
+open Wall WallEquiv
+example : Cor312LiteralHolds := by
+  intro D
+  apply (literal_iff_evidence D).mpr
+  refine ⟨D.badChars.attach, (evidence_iff D _).mpr ?_⟩
+  have hn := Finset.sum_nonneg (s := D.badChars.attach) (fun q _ => amount_nonneg D q)
+  rw [needed, max_le_iff, and_iff_right hn, raw, sub_zero]
+  have lower := Joint.joint_volume D
+  have salt := Joint.sandwich D
+  have pos := EE.guaranteed_pos D
+  have hq := absLogQ_pos D
+  linarith only [hn,lower,salt.1,salt.2,pos,hq]
+end Iut.CarryBridge

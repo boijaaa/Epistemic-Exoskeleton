@@ -282,6 +282,12 @@ Shanti-Return の回路、規則73の中心と壁、v0.15 の `Rigid.dual` を A
 
 [後編](experiments/v19_theta_volume/ThetaVolume/ThetaFinal.md)では、選択する素数を動かすと、選択外の体積が有界のまま必要量が発散する族を構成した。この族では選択内だけで必要量を覆える。任意の初期Θデータで使える分岐の整除条件と、外部の数体版 abc 評価を使う増加率の議論を分けて収録した。**系3.12の全称命題は未証明。**
 
+## v0.20　CarryBridge — 不等式を確かめるには、何か所を見ればよいか
+
+[筆算の200桁と300桁の差](experiments/v13_carry_the_one/)を示した方法を、[LANA が形式化した系3.12の判定](experiments/v20_carry_bridge/)に応用した。ラベルの置換を含む版では、各組で必要な補正を保証するラベルが一つ見つかれば、その組の証拠になる。
+
+[研究報告](experiments/v20_carry_bridge/CarryBridge/CarryBridge.md)では、局所証拠を素数ごとに足し合わせる方式で、成立を保証する最小件数を調べた。4か所を全15通りに分けた人工データでは、成立23,040例のうち17,646例で、グループ内の差を先に知ると追加で確認する絶対値が減った。**任意の初期Θデータで必要な証拠がそろうことは未証明。**
+
 ## 再現と検算
 
 ### v0.1〜v0.3
@@ -474,4 +480,12 @@ python3 -B experiments/v18_theta_shift/verify.py --replay
 
 ```sh
 python3 -B experiments/v19_theta_volume/verify.py --replay
+```
+
+### v0.20
+
+[検査手順](experiments/v20_carry_bridge/)と[再現用 ZIP](experiments/v20_carry_bridge/CarryBridge.zip)。Python 3.12 の標準ライブラリで配布物と保存済みの公理依存73件を照合し、全列挙2本を再実行する。[Lean 4.32.0 での再検査](experiments/v20_carry_bridge/CarryBridge/README.md)には固定版の LANA を使う。
+
+```sh
+python3 -B experiments/v20_carry_bridge/verify.py --replay
 ```

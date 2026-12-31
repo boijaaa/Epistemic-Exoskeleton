@@ -1,0 +1,147 @@
+OK
+'Iut.CarryMinimum.proj_lit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryMinimum.scale_vol' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryMinimum.arch_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryMinimum.packet_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryMinimum.orbit_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryMinimum.orbit_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryMinimum.minimum_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryMinimum.minimum_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryMinimum.exists_lowest' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryMinimum.lowest_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryMinimum.minimum_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryMinimum.literal_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryMinimum.literal_iff_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryMinimum.homogeneous_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryMinimum.literal_iff_variant_of_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryMinimum.label_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryMinimum.no_gain_of_single_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.same_volume_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.strong_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.agrees_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.agrees_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.splits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.least_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.pair_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.literal_splits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.literal_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.cert_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.omitted_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.smaller_loses' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.minimum_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.weighted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.relative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.relative_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.excess_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.correction_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.correction_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.excess_eq_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.credit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.gain_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.variant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.literal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.certify_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.certify_variant' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.site_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.via_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.via_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.witnesses_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.witnesses_iff_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.variant_iff_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.literal_iff_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.fixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.remaining_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.only_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.all_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.sum_over_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.min_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.labelGain_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.tuple_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.one_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.literalAmount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.amount_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.literal_by_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.evidence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.literal_iff_evidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.literal_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.evidence_iff_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.zero_evidence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.literal_homogeneous_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.CarryBridge.literal_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+
