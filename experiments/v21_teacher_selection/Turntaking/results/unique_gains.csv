@@ -1,0 +1,7 @@
+id,seed,fold,only_arm
+219,0,1,fixedA
+2,1,0,blockA
+2,7,0,blockA
+261,8,2,fixedH
+40,12,0,fixedH
+227,15,0,blockH

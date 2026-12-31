@@ -1,0 +1,10 @@
+strict predict seed 0 fold 0: roles, isolation, six previous controls passed.
+strict probe seed 0 fold 0: roles, isolation, six previous controls passed.
+near predict seed 0 fold 0: roles, isolation, six previous controls passed.
+near probe seed 0 fold 0: roles, isolation, six previous controls passed.
+Local role diagnostics matched in all phases.
+No lookahead in 16 prefix tests.
+1992 seed-level rows independently reconstructed, including all individual arms.
+Matched six controls on all 192 train/test jobs to archived Turntaking outputs.
+Replayed 32/32 additional trials with teacher-specific diagnostic counts. All original trial arrays matched.
+147 interactive report configurations checked via Node with a simulated DOM.

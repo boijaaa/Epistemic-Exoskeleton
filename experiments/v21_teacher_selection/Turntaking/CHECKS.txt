@@ -1,0 +1,11 @@
+git sources 4/4. Distinct rows 264 120 nonmonotone 96
+Role schedule, teacher independence, update effects, hidden-label and prefix tests passed.
+Independent inference 32/32 arrays matched.
+All 128 split, seed and schedule files checked; paired controls matched.
+Retrained and matched 1 runs.
+Adaptive observations: unseen labels can be inverted without changing queries or predictions.
+results 1536 groups rescored. All matched.
+probes 384 groups rescored. All matched.
+strict_results 128 groups rescored. All matched.
+strict_probes 384 groups rescored. All matched.
+Retrained and matched 128 runs.

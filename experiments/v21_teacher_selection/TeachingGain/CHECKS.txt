@@ -1,0 +1,3 @@
+gain passed: three-pair replay, role timing, assessment and exam isolation
+trial passed: three-pair replay, role timing, assessment and exam isolation
+Reconciled 1152 seed-level scores and 61440 potential effects and decisions. Disjoint function groups confirmed.

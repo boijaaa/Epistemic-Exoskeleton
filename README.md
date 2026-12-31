@@ -290,6 +290,12 @@ Shanti-Return の回路、規則73の中心と壁、v0.15 の `Rigid.dual` を A
 
 [研究報告](experiments/v20_carry_bridge/CarryBridge/CarryBridge.md)では、局所証拠を素数ごとに足し合わせる方式で、成立を保証する最小件数を調べた。4か所を全15通りに分けた人工データでは、成立23,040例のうち17,646例で、グループ内の差を先に知ると追加で確認する絶対値が減った。**任意の初期Θデータで必要な証拠がそろうことは未証明。**
 
+## v0.21　自分より正確な相手を教えられるか
+
+[v0.5 の例の選び方](experiments/v05_circuit_transfer/)と [Aion-Kairos の回路](https://github.com/boijaaa/Aion-Kairos/tree/607041149d998cc0753221b9783c07817cfe7241/v0.8)を使い、[二つの学習器が教師を交代する3実験](experiments/v21_teacher_selection/)を行った。学習後はそれぞれが単独で未知の回路に挑んだ。
+
+第3実験で、教師を選ぶ基準を予想誤答率から過去の介入効果に変えると、回答履歴を読み返せない学習器 H の[担当率](experiments/v21_teacher_selection/TeachingGain/results/assignment.csv)は0.07%から43.33%に上がった。H の完答数が相手より少ない回に限ると、H が教えて相手が自習より伸びるときの[選択率](experiments/v21_teacher_selection/TeachingGain/results/targeting.csv)は45.05%、伸びないときは44.93%だった。各自が観測場所を選ぶ最終試験で、二者の単独成績がそろって旧基準を上回ったのは16組の初期値のうち0組だった。
+
 ## 再現と検算
 
 ### v0.1〜v0.3
@@ -490,4 +496,13 @@ python3 -B experiments/v19_theta_volume/verify.py --replay
 
 ```sh
 python3 -B experiments/v20_carry_bridge/verify.py --replay
+```
+
+### v0.21
+
+[3実験のレポート、再現用ZIPと検査手順](experiments/v21_teacher_selection/)。Python 3.12 の標準ライブラリで5個のZIPと主要な集計値を照合する。次のコマンドでは NumPy 2.3.5 を使って個別予測を再採点し、代表条件も再計算する。
+
+```sh
+python3 -m pip install -r experiments/v21_teacher_selection/TeachingGain/requirements.txt
+python3 -B experiments/v21_teacher_selection/verify.py --replay
 ```

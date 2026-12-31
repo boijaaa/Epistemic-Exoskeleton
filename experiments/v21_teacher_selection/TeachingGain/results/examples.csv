@@ -1,0 +1,5 @@
+seed,fold,method,update,teacher,selected,own_full,peer_full,own_errors,peer_errors,estimated_delta,validation_delta,audit_delta,audit_solo,audit_taught,audit_bit_delta
+0,0,gain,16,H,1,1,2,110,83,0.20190619638593907,1,2,12,14,5
+0,0,gain,108,H,1,0,1,88,75,0.0729568043124803,3,-1,21,20,-2
+10,1,gain,31,A,1,0,1,116,92,0.17813562778926836,2,1,4,5,3
+9,1,gain,45,A,1,0,1,124,119,0.029656235174130283,1,-1,1,0,-1

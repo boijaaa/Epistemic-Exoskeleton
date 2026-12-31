@@ -1,0 +1,18 @@
+{
+  "gate_audit.py": {
+    "source": "https://github.com/boijaaa/Epistemic-Exoskeleton/blob/e055d5762eb2307ff20e5fde3733a3e9ce602638/experiments/v05_circuit_transfer/gate_audit.py",
+    "blob": "dce0382f317ecd06a86ac53d82231b3aa0368d3f"
+  },
+  "select_third.py": {
+    "source": "https://github.com/boijaaa/Epistemic-Exoskeleton/blob/e055d5762eb2307ff20e5fde3733a3e9ce602638/experiments/v05_circuit_transfer/select_third.py",
+    "blob": "17f1eff40d1759093423df1162eb2b19737e69c7"
+  },
+  "experiment.py": {
+    "source": "https://github.com/boijaaa/Aion-Kairos/blob/607041149d998cc0753221b9783c07817cfe7241/v0.8/experiment.py",
+    "blob": "ceff8c5dab9941648c7264f07043c16f59e75327"
+  },
+  "circuits.py": {
+    "source": "https://github.com/boijaaa/Aion-Kairos/blob/607041149d998cc0753221b9783c07817cfe7241/v0.8/circuits.py",
+    "blob": "eda46ac63b2588bba51ddc639ffd2ff965521a4b"
+  }
+}

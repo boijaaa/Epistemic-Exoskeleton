@@ -1,0 +1,114 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自分より正答率が高い相手を教えられるか</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f8f5;color:#193543;margin:0;font:16px/1.8 "Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div,footer{max-width:1010px;padding:0 34px;margin:auto}header{background:#103744;border-bottom:6px solid #9dd6bd;color:white}header>div{padding-block:38px}header p{color:#dfeded;max-width:830px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,39px);line-height:1.45;margin:10px 0 16px}h2{font-size:23px;line-height:1.5;margin-bottom:14px}h3{font-size:17px;margin-bottom:5px}
+.tag{font-size:12px;color:#a3e2cd;letter-spacing:.13em;font-weight:700}.id{color:#087260;font-size:14px;margin-right:14px}
+section{padding:29px 0;border-bottom:1px solid #cddbd7}p+p{margin-top:12px}.note,small,footer{font-size:14px;line-height:1.7;color:#516976}strong,summary{color:#006b5c}summary{cursor:pointer;font-weight:700;padding-block:9px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:15px 0}.box{border:1px solid #d3dedc;border-radius:10px;background:white;padding:18px 20px}
+.focus{font-size:30px;color:#076857;display:block;font-weight:750;line-height:1.45}.bad{color:#a74427}.wrap{overflow:auto;margin:15px 0}table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:15px;text-align:right}
+th,td{padding:9px 12px;border-bottom:1px solid #dce6e3}th{font-size:14px;color:#455f6c;background:#e9f0ef}td:first-child,th:first-child{text-align:left}.chosen td{background:#dcf3e8;font-weight:700}.old td{background:#f7efd9}
+.legend{display:flex;flex-wrap:wrap;gap:7px 20px;font-size:14px;margin-bottom:10px}.legend span:before{display:inline-block;width:10px;height:10px;background:#087666;border-radius:2px;margin-right:6px;content:""}.legend span:nth-child(2):before,.c1{background:#33589e}.legend span:nth-child(3):before,.c2{background:#d4dedd;color:#233846}
+.line{display:grid;grid-template-columns:100px auto;align-items:center;gap:10px;font-size:14px;margin-top:9px}.bar{display:flex;overflow:hidden;border-radius:4px;color:white;text-align:center}.bar i{font-style:normal;line-height:2}.c0{background:#087666}
+aside{background:#eaf2ef;border-left:4px solid #218477;margin:16px 0;padding:14px 18px}
+label{font-weight:650;font-size:14px;min-width:0}select{margin:4px 0;display:block;font:inherit;font-weight:500;color:#193543;width:100%;padding:8px 4px;border:1px solid #9aaeae;background:white;border-radius:5px}
+.diff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 8px}.diff div{border-top:2px solid #193543;padding-top:7px}.diff b{font-size:25px;display:block}.plus{color:#006b5c}
+a{color:#1f587a;text-underline-offset:3px}footer{padding-block:25px}
+@media(max-width:690px){main,header>div,footer{padding-inline:16px}header>div{padding-block:25px}section{padding:23px 0}body{font-size:15px}h2{font-size:20px}.grid{grid-template-columns:1fr;gap:10px}td,th{font-size:12px;padding:7px 5px}.box{padding:13px}.line{grid-template-columns:75px 1fr;font-size:12px}.diff{gap:6px}.diff b{font-size:20px}.diff small{font-size:11px}.focus{font-size:26px}}
+@media print{header,header p,.tag{background:white;color:#193543}*{print-color-adjust:exact}section,.box{break-inside:avoid}}
+</style></head><body>
+<header><div><div class="tag">EPISTEMIC EXOSKELETON　×　AION-KAIROS　／　03</div>
+<h1>自分より正答率が高い相手を教えられるか</h1>
+<p>自分の完答率が低くても、相手の成績を上げた例がありました。ただし、過去の効果から次の成功を見分けるのは難しく、最終試験で二者がそろって旧基準を上回ることはありませんでした。</p></div></header>
+<main>
+<section>
+<h2><span class="id">01</span>教師に選ばれた理由を変える</h2>
+<p>H は観測履歴を直接読み返せない12次元の学習器で、直前に調べた例から一条件だけ変えた候補を優先します。A は64次元で、見た答えの履歴も使います。どちらも再帰型ニューラルネットです。</p>
+<div class="grid">
+<div class="box"><h3>旧基準　どちらが正確に答えるか</h3><p>過去の正誤と最初の観測を手掛かりに、二者はそれぞれ自分と相手の誤答率を予測します。推薦が一致すればその側が教師になります。</p><b class="focus">H の担当率　0.07%</b></div>
+<div class="box"><h3>新基準　どちらが相手を伸ばせるか</h3><p>自習した場合と、相手が選んだ例から学んだ場合で、別の回路を一人で解けた数を比較します。過去の効果から、次にどちらが教わるかを決めます。</p><b class="focus">H の担当率　43.33%</b></div>
+</div>
+<p class="note">同じ訓練例に対する担当の比率です。旧基準は問題ごと、新基準は64問の更新ごとに選択します。旧基準の単位を64問にそろえると H の担当は0%でした。今回の分割に合わせ旧基準も訓練し直しました。</p>
+<div class="box" style="margin-top:16px"><h3>新基準での役割の推移</h3>
+<div class="legend"><span>H が教師</span><span>A が教師</span><span>それぞれ自習</span></div>
+@@PLOT@@
+<p class="note" style="margin-top:12px">初期値16組 × 4分割。各期間3,840回の更新。全期間では H が6,655回、A が4,833回、自習が3,872回です。交代の時期も回数も設定していません。</p></div>
+</section>
+<section>
+<h2><span class="id">02</span>役に立つ回を選べていたか</h2>
+<p>更新前の H と A に、同じ33題の同じ16例を見せて完答数を比べました。H が A より少ない7,508回のうち、H が教師になったのは<strong>3,377回</strong>でした。</p>
+<p>毎回、同じ学習状態から自習と両方向の授業を試しています。H が実際には教師にならなかった回も、もし教えていたら A が伸びたかを確認できます。以下は教師選びに使っていない確認用33題での結果です。</p>
+<div class="wrap"><table><thead><tr><th>H が教えた場合の A</th><th>H を選択</th><th>H を選択せず</th><th>H の選択率</th></tr></thead><tbody>
+<tr><td>自習より改善</td><td>1,297</td><td>1,582</td><td>45.05%</td></tr>
+<tr><td>自習と同じか悪化</td><td>2,080</td><td>2,549</td><td>44.93%</td></tr></tbody></table></div>
+<aside>選択率の差はわずか＋0.12ポイント。初期値ごとの変動を反映した95%区間は −1.97～＋2.26ポイントです。H が役立つ回を事前に見分けられたという証拠は得られませんでした。</aside>
+<p>H が選ばれた3,377回のうち、A が自習を上回ったのは1,297回、同点824回、下回ったのは1,256回。全回の平均で A は自習より＋0.17ポイントでした。短期の小さな平均差と、役立つ場面を選び出せるかは別の評価です。</p>
+<div class="grid">
+<div class="box"><h3>伸びた例　16回目</h3><p class="note">更新前の共通例で H は1題、A は2題完答。H が調べる場所を決めた場合と自習を比べると、A の確認用の完答数は次のようになりました。</p><b class="focus">自習 12題 → H から 14題</b></div>
+<div class="box"><h3>下がった例　108回目</h3><p class="note">更新前の共通例で H は0題、A は1題完答。選択用の33題では H が教えると A は3題多く解けましたが、確認用では1題減りました。</p><b class="focus bad">自習 21題 → H から 20題</b></div>
+</div>
+<p class="note">初期値0・分割0で、H が完答率と1回答ごとの正答率の両方で低く、選択用の効果が正だった場面から、確認用で改善・悪化した最初の事例をそれぞれ掲載。矢印は同一の出発点から分けた二通りの結果を表します。</p>
+</section>
+<section>
+<h2><span class="id">03</span>最後に両者を切り離すとどうなったか</h2>
+<p>最終試験では、通常の出力表まで訓練・教師選択・効果確認のすべてと重複しない回路を使いました。相手や教師選びの成績表は使えません。各自で16か所を調べ、残り16か所をすべて当てて1題成功です。</p>
+<div class="wrap"><table><thead><tr><th>学習方法</th><th>H 単独</th><th>A 単独</th><th>両者とも成功</th></tr></thead>
+<tbody><tr><td>自習</td><td>7.74%</td><td>56.57%</td><td>6.88%</td></tr>
+<tr><td>毎回交代</td><td>8.15%</td><td>55.07%</td><td>6.99%</td></tr>
+<tr class="old"><td>旧基準</td><td>8.45%</td><td>56.59%</td><td>7.56%</td></tr>
+<tr><td>旧基準・64問単位</td><td>8.50%</td><td>56.57%</td><td>7.48%</td></tr>
+<tr class="chosen"><td>新基準</td><td>7.46%</td><td>54.91%</td><td>6.46%</td></tr>
+<tr><td>新基準の順を変更</td><td>7.71%</td><td>54.22%</td><td>6.54%</td></tr></tbody></table></div>
+<p>主試験で、新基準が旧基準を二者の単独成績で同時に上回った初期値は <strong>16組中0組</strong>。H の平均差は −0.99ポイント、A は −1.67ポイントでした。A の差の95%区間は0を含むため、A の低下が安定して起きたとは言い切れません。</p>
+<p>一方、全員に同じ16例を渡す副試験では、H は1.52%から1.85%、A は4.33%から4.92%に上がりました。ただし担当の順番を入れ替えた対照でも H は1.87%、A は4.97%です。新しい基準が選んだタイミングの優位は確認できませんでした。</p>
+</section>
+<section>
+<h2><span class="id">04</span>条件を切り替えて比較する</h2>
+<div class="box">
+<div class="grid" style="margin-top:0">
+<label>試験中の観測方法<select id="mode"><option value="active">各自で観測する場所を選ぶ</option><option value="same">全員に同じ16例を渡す</option></select></label>
+<label>問題の種類<select id="task"><option value="ordinary">未見の回路264型</option><option value="xor">未学習の演算 XOR を含む120型</option><option value="nonmono">XOR のうち非単調な96型</option></select></label>
+</div>
+<label>新基準と比べる条件<select id="control">
+<option value="old">旧基準・問題ごとに誤答率で選ぶ</option><option value="oldBatch">旧基準・64問単位で誤答率を比べる</option><option value="solo">自習</option><option value="pre">予備学習直後</option><option value="fixedH">H が教師</option><option value="fixedA">A が教師</option><option value="alt">毎回交代・開始順の平均</option><option value="permute">新基準の担当順を入れ替える</option><option value="trial">今回の仮更新を試してから選ぶ</option>
+</select></label>
+<div aria-live="polite">
+<div class="diff" id="diff"></div><p class="note" id="caption"></p>
+<div class="wrap"><table><thead><tr><th>完答率</th><th>H 単独</th><th>A 単独</th><th>両者とも</th></tr></thead><tbody id="rates"></tbody></table></div>
+<details><summary>1回答ごとの正答率と、開始順による違い</summary>
+<div class="wrap"><table><thead><tr><th>条件</th><th>H 完答</th><th>A 完答</th><th>H 1回答</th><th>A 1回答</th></tr></thead><tbody id="bits"></tbody></table></div></details>
+</div></div>
+<p class="note" style="margin-top:14px">「試して選択」はその回の仮更新で改善が大きい教師を選びます。通常の新基準が使うのは前回までの効果のみです。未学習の演算を含む120型では、新旧どちらの基準でも主試験で同じ問題を二者がそろって完答した割合は0%でした。</p>
+</section>
+<section>
+<h2><span class="id">05</span>設計と検算</h2>
+<details open><summary>どの情報をいつ使ったか</summary>
+<p>回路264型を、訓練132型、教師を選ぶための33型、選択が役立ったかを確認する33型、最後の単独試験66型に分けました。通常出力が同じ回路はすべて同じ組に入れます。各試行で教師選択と効果確認の回路は繰り返し使い、初問を変えます。最後の66型を4分割で一巡させました。</p>
+<p>同じ重みと最適化の履歴をコピーし、両者が自習する、H が調べる場所を決める、A が決める、の3通りを試します。評価時にはそれぞれが初問から自分で調べます。共通の初問から始めても、その後の観測場所は変わり得ます。成績差には観測の選び方も含みます。</p>
+<p>教師候補それぞれの効果を0で初期化し、過去の見積もりの90%と、今回の教師選び用33題で測った完答数差の10%を足します。次回は正の効果が大きい向きに教えます。同点または両方向とも0以下なら自習します。判断基準は人が与えました。どちらが教師になるかや交代の回数は与えません。</p>
+</details>
+<details><summary>対照実験、計算量、限界</summary>
+<p>各初期値に対して4分割。予備学習64更新、追加学習240更新、各更新64問です。全条件で訓練する問題、初問、重みの初期状態をそろえました。新基準には仮更新と教師選択用の採点という追加の計算・情報が必要です。実際に引き継ぐ重み更新は1回です。</p>
+<p>順序対照は20更新ごとに各役の回数を保ち、順番だけを無作為に入れ替えて再学習しました。参考として、新基準を使って得たモデル状態に対し、H が A より低い回での H の選択率を効果別に比較しました。未選択の分岐の結果も保存しています。先々の学習経路まで含む因果効果は、1回ごとの比較からは分かりません。</p>
+<p>主試験は初問を4通り変えて平均し、共通例での副試験は1通りです。区間は、各初期値内で分割と初問を平均した後、16初期値の対応を保って2万回復元抽出した記述的な95%区間です。多重比較補正はありません。初期値0・分割0では2方式各240更新について3組の複製を別実装で再生し、試験中の相手と未観測の正解を変更しても個別の予測が変わらないことを確認しました。全1,152行の成績と61,440件の効果・役割も再照合しました。</p>
+<p>H の記憶制約と一条件ずつ変える方針は設計上の仮定です。実験の対象は合成回路で訓練した二つの小型モデルです。</p></details>
+</section></main>
+<footer><a href="https://github.com/boijaaa/Epistemic-Exoskeleton/tree/e055d5762eb2307ff20e5fde3733a3e9ce602638/experiments/v05_circuit_transfer">Epistemic Exoskeleton v0.5</a>　／　<a href="https://github.com/boijaaa/Aion-Kairos/tree/607041149d998cc0753221b9783c07817cfe7241/v0.8">Aion-Kairos v0.8</a></footer>
+<script>
+const db=@@DATA@@;
+const el=k=>document.getElementById(k);
+const tags={pre:'予備学習直後',solo:'自習',fixedH:'H が教師',fixedA:'A が教師',alt:'毎回交代',altH:'毎回・H から',altA:'毎回・A から',old:'旧基準',oldBatch:'旧基準・64問',gain:'新基準',permute:'担当順を変更',trial:'試して選択'};
+const fmt=x=>Math.abs(x)<.005?'0.00':(x>0?'+':'')+x.toFixed(2);
+function render(){
+ const record=db[el('mode').value+'-'+el('task').value],k=el('control').value;
+ el('diff').innerHTML=['H','A','joint'].map((v,i)=>{
+ const [x,l,h]=record.diff[k][v];return '<div><small>'+['H 単独','A 単独','両者とも'][i]+'</small><b class="'+(x<0?'bad':'plus')+'">'+fmt(x)+'</b><small>'+fmt(l)+' ～ '+fmt(h)+'</small></div>';}).join('');
+ el('caption').textContent='新基準から「'+tags[k]+'」を引いた差（ポイント）。下段は初期値16組に基づく95%区間です。';
+ const row=(a,col)=>'<tr class="'+(a==='gain'?'chosen':a===k?'old':'')+'"><td>'+tags[a]+'</td>'+col.map(j=>'<td>'+record.mean[a][j].toFixed(2)+'%</td>').join('')+'</tr>';
+ el('rates').innerHTML=Object.keys(tags).filter(a=>a!=='altH'&&a!=='altA').map(k=>row(k,[0,1,2])).join('');
+ el('bits').innerHTML=Object.keys(tags).map(k=>row(k,[0,1,3,4])).join('');
+}
+['mode','task','control'].forEach(id=>el(id).addEventListener('change',render));render();
+</script></body></html>
