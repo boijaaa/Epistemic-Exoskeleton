@@ -1,0 +1,3 @@
+d 0 columns 7 repeat at 13 19 active 28 outputs 47
+d 3 columns 16 repeat at 14 20 active 144 outputs 72
+d 5 columns 28 repeat at 15 27 active 196 outputs 104

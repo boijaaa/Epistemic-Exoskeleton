@@ -1,0 +1,18 @@
+N=80000000 odd0002=464503 oddW=1959 evenW=586
+ready T=4528863 prior=1101100 now=220221000 m=20 g=59
+ready T=9680233 prior=1101101 now=220220211 m=21 g=55
+ready T=15757805 prior=1101102 now=220220000 m=25 g=69
+ready T=69838343 prior=1101100 now=220221000 m=20 g=59
+ready T=71122581 prior=1101100 now=220221012 m=20 g=63
+same history T=9680233,73834393 clocks 10..15 length 25
+same history T=9680233,73834393 clocks 1..15 length 23
+same history T=9680233,73834393 clocks 1..20 length 0
+same history T=9680233,73834393 clocks 1..21 length 0
+same history T=15757805,71122581 clocks 10..15 length 6
+same history T=15757805,71122581 clocks 1..15 length 6
+same history T=15757805,71122581 clocks 1..20 length 5
+same history T=15757805,71122581 clocks 1..21 length 0
+prepared=5
+preceding_gap_2=3418167 completed_oddW=1959
+k=1 Wk=1959 sync=275 pair=2 nextW=1
+k=2 Wk=1 sync=0 pair=0 nextW=0

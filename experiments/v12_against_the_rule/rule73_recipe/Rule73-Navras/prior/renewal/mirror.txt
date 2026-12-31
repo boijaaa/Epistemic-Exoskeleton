@@ -1,0 +1,18 @@
+d 1 D 4 tau 1 prep 0 at v 20 gap 6
+d 2 D 5 tau 1 prep 02 at v 211 gap 8
+d 3 D 7 tau 1 prep 021 at v 2100 gap 10
+d 4 D 10 tau 2 prep 2000 at v 12120 gap 15
+d 5 D 11 tau 2 prep 20002 at v 121211 gap 17
+d 6 D 13 tau 2 prep 200021 at v 1212100 gap 19
+d 7 D 16 tau 1 prep 0212000 at v 21012120 gap 24
+d 8 D 17 tau 1 prep 02120002 at v 210121211 gap 26
+d 9 D 19 tau 1 prep 021200021 at v 2101212100 gap 28
+d 10 D 22 tau 2 prep 2000212000 at v 12121012120 gap 33
+d 11 D 23 tau 2 prep 20002120002 at v 121210121211 gap 35
+d 12 D 25 tau 2 prep 200021200021 at v 1212101212100 gap 37
+start 1149 0..D 000010000010001000
+gap 26 start of cycle 33 period 36 later max gap 9 cyclic max gap 9 later max L 2
+same half rows 23 same x=3 rows 41 true later gap 11007 11035 28
+start 15757804 0..D 10101010000010000010101010101010000010000010101
+gap 69 start of cycle 18871 period 162 later max gap 32 cyclic max gap 18 later max L 10
+same half rows 19 same x=3 rows 83 true later gap 15843349 15843385 36

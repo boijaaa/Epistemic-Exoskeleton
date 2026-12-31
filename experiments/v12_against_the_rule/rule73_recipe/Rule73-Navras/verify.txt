@@ -1,0 +1,9 @@
+spatial 23951 [('AA', 16085), ('AAA', 2), ('BB', 4920), ('CC', 2507), ('CD', 188), ('EB', 249)]
+4746824 64730 38 AAA middle black [3, 5, 54, 57]
+9709787 1449217 37 AAA middle black [3, 5, 54, 62]
+gap thresholds OK
+period 12 witness depth 13
+period 24 witness depth 34
+period 36 witness depth 114
+period 48 witness depth 2369
+period 60 witness depth 18

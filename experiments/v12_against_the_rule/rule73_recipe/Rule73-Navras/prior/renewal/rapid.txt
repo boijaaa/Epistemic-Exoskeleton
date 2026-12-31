@@ -1,0 +1,18 @@
+steps 1 states 30
+steps 2 states 27
+steps 3 states 26
+steps 4 states 24
+steps 5 states 23
+steps 6 states 21
+steps 7 states 19
+steps 8 states 18
+offset 2 new hits 0 remaining next 23
+offset 3 new hits 11 remaining next 16
+offset 4 new hits 0 remaining next 16
+offset 5 new hits 9 remaining next 9
+offset 6 new hits 0 remaining next 12
+offset 7 new hits 12 remaining next 0
+tau 1153 sigma 1179 L 8 first 3
+tau 9604 sigma 9631 L 8 first 5
+tau 12277 sigma 12303 L 8 first 7
+tau 116328 sigma 116351 L 7 first 11

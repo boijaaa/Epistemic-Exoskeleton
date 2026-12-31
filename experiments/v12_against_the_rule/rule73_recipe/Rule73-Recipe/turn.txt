@@ -1,0 +1,21 @@
+same T 13 in 3 out 1 minimum 1
+same T 487 in 2 out 3 minimum 2
+lower witness 6963 out 9 in52 5 out54 0
+same T 9505 in 4 out 4 minimum 4
+same T 26775 in 5 out 5 minimum 5
+lower witness 135027 out 8 in52 -1 out54 -1
+same T 1120583 in 6 out 6 minimum 6
+lower witness 1720723 out 10 in52 5 out54 1
+same T 2880573 in 7 out 9 minimum 7
+same T 42901243 in 8 out 11 minimum 8
+lower witness 48610369 out 11 in52 5 out54 4
+same T 50876485 in 10 out 9 minimum 9
+8 launches 633 inward>=5 at +52 326
+9 launches 230 inward>=5 at +52 230
+10 launches 85 inward>=5 at +52 85
+11 launches 19 inward>=5 at +52 19
+12 launches 11 inward>=5 at +52 11
+13 launches 1 inward>=5 at +52 1
+14 launches 1 inward>=5 at +52 1
+15 launches 1 inward>=5 at +52 1
+trailing candidates 79999971

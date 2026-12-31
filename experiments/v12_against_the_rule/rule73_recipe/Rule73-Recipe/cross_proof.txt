@@ -1,0 +1,51 @@
+outward 9 forced at 27 11011010100
+no inward 6 at 34
+inward 5 37 17
+inward 4 40 31
+inward 3 43 55
+inward 2 46 105
+inward 1 49 202
+no outward step immediately at 52
+inward 0 52 408
+outward again 0 54 653
+not forced in the relaxed test 1 57
+outward 10 forced at 30 011111010000
+no inward 6 at 34
+inward 5 37 9
+inward 4 40 16
+inward 3 43 29
+inward 2 46 57
+inward 1 49 117
+no outward step immediately at 52
+inward 0 52 231
+outward again 0 54 366
+outward again 1 57 711
+not forced in the relaxed test 2 60
+outward 11 forced at 33 1100011002200
+no inward 6 at 34
+inward 5 37 4
+inward 4 40 9
+inward 3 43 19
+inward 2 46 36
+inward 1 49 64
+no outward step immediately at 52
+inward 0 52 130
+outward again 0 54 209
+outward again 1 57 421
+outward again 2 60 827
+outward 12 forced at 36 01010110022000
+inward 5 37 2
+inward 4 40 4
+inward 3 43 9
+inward 2 46 19
+inward 1 49 42
+no outward step immediately at 52
+inward 0 52 91
+outward again 0 54 143
+outward again 1 57 293
+outward again 2 60 588
+no outward 3 at 63
+inward 26 surviving configurations at outward steps 0..4 [176, 93, 118, 44, 42]
+inward 27 surviving configurations at outward steps 0..4 [170, 80, 88, 24, 0]
+inward 34 surviving configurations at outward steps 0..4 [144, 77, 88, 24, 0]
+inward 35 surviving configurations at outward steps 0..4 [142, 72, 76, 0, 0]

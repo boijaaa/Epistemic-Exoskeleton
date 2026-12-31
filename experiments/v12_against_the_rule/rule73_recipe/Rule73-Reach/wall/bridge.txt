@@ -1,0 +1,23 @@
+sums 2 closure [9, 0]
+sums 3 closure [15, 0]
+sums 4 closure [25, 4, 1, 0]
+sums 5 closure [35, 5, 0]
+sums 6 closure [49, 16]
+avoid 245
+recurrent graph 2
+cycle 010101 101010
+counts 2 closure [9, 0]
+counts 3 closure [18, 0]
+counts 4 closure [36, 4, 1, 0]
+counts 5 closure [60, 0]
+counts 6 closure [100, 25, 9, 4, 0]
+counts 7 closure [150, 30, 10, 0]
+counts 8 closure [225, 81, 36, 27, 18, 12, 8, 0]
+counts 9 closure [315, 105, 45, 21, 14, 11, 8, 4, 0]
+counts 10 closure [441, 196, 100, 89, 76, 72]
+avoid 33024
+recurrent graph 16
+cycle 0000000000 1111111111
+cycle 0001000100 2120212021 1011101110 0100010001 2021202120 1110111011
+cycle 0010001000 1202120212 0111011101 1000100010 0212021202 1101110111
+cycle 0101010101 1010101010

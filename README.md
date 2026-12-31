@@ -204,6 +204,8 @@ v0.9 の README は、37規則を入れ子22、不規則15と分けていた。�
 
 [#SPILL!](experiments/v12_against_the_rule/spill/)では、中心で隣り合う2つの時計が同時に鳴ったあと、その「同時」が3段ごとに1つずつ右へ渡っていく動きを調べた。**いくらでも遠くまで渡るなら、規則73に足す型はない**ことを証明した。渡り続けるのは、前方に 1, 0, 1, 0, … と交互に並んだ待ち時間の列が1本あるときである。1600万段までの最長は12回だった。いくらでも遠くまで渡るか、足す型があるかは未決である。
 
+[Rule73-Recipe　そろった時計は、次の列も作れるか](experiments/v12_against_the_rule/rule73_recipe/)では、同時発火が外向きに12回以上進むと、開始の52段後に内向きちょうど5回の伝播が中心に着き、54段後からは外向きちょうど2回で止まることを示した。黒1マスから8,000万段までに完結した最長は**外向き15回、内向き22回**だった。[6時計の再同期](experiments/v12_against_the_rule/rule73_recipe/Rule73-Navras/Rule73-Navras.md)と[初出時刻の上下界](experiments/v12_against_the_rule/rule73_recipe/Rule73-Recipe/Rule73-Recipe.md)を含む5件を収録した。任意長の伝播と足す型の有無は未決である。
+
 ## v0.13　Carry the One
 
 [例題1問に要る長さを調べた記録](experiments/v13_carry_the_one/)。v0.6 では、途中式つきで1回見せるだけで、足し算が全部決まる例題があった。答えだけでは、65,536問のどれも足りなかった。もっと長い例題なら、答えだけでも決まるのか。
@@ -426,6 +428,12 @@ python -B experiments/v12_against_the_rule/rule73_extensions/check.py --certify
 
 ```sh
 python3 -B experiments/v12_against_the_rule/rule73_pulse/check.py
+```
+
+[Rule73-Recipe の5件の記録](experiments/v12_against_the_rule/rule73_recipe/)は Python 3.10 以降で配布物、同じ時刻の記録、両方向の初出を照合する。`--replay` で標準検査、`--full` で8,000万段の系列を使う長い検査も実行する。
+
+```sh
+python3 -B experiments/v12_against_the_rule/rule73_recipe/check.py
 ```
 
 ### v0.13

@@ -1,0 +1,27 @@
+periodic 0 000220220000
+periodic 1 112111112111
+periodic 2 001000001000
+periodic 3 120211120211
+periodic 4 011100011100
+periodic 5 200021200021
+periodic 6 121210121210
+periodic 7 010101010101
+periodic 8 101010101010
+periodic 9 010101010101
+vertical traces 28
+prefix 1 33 42 42
+gate [(0, '220221'), (1, '220220'), (2, '220220')] T-3 negative readings 329 shortest masks ['23567', '24567']
+prefix 2 55 51 42
+gate [(0, '220221'), (1, '220220'), (2, '220220')] T-3 negative readings 371 shortest masks ['23567', '24567']
+prefix 3 55 51 42
+same complete set after 2 and 3 copies
+sender last wait at T-1 0 receiver at T 120220
+sender last wait at T-1 1 receiver at T 220220
+sender last wait at T-1 2 receiver at T 220220
+OK
+anywhere A 55 to A
+anywhere B 42 to B
+anywhere C 21 to CD
+anywhere D 7 to stop
+anywhere E 36 to B
+all certificates OK

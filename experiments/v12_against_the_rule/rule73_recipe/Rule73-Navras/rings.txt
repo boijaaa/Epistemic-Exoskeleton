@@ -1,0 +1,10 @@
+period 12
+first empty depth 14, previous count 4, witness [0..6] 1020021
+period 24
+first empty depth 35, previous count 41, witness [0..12] 0202000110210
+period 36
+first empty depth 115, previous count 7, witness [0..18] 0120020110010000002
+period 48
+first empty depth 2370, previous count 16, witness [0..24] 1001000211111110021021001
+period 60
+first empty depth 19, previous count 180, witness [0..30] 0010110211101000020200110000210

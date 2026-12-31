@@ -1,0 +1,16 @@
+001021 {0}
+220022 {1}
+022002 {2}
+102200 {3}
+002120 {4}
+220101 {5}
+021201 {6}
+101022 {7}
+words 2187 edges 2511
+mod 2 width 1
+mod 4 width 2
+mod 8 width 7
+counts [128, 506, 250, 250, 115, 466, 236, 236]
+eight transfers 149 delays (7, 3, 5, 3, 7, 3, 5, 3)
+sixteen transfers 68 next [(5, 5), (0, 8), (3, 5), (0, 6), (5, 9), (0, 8), (3, 5), (0, 6)]
+twenty transfers 57 agrees with four-clock code

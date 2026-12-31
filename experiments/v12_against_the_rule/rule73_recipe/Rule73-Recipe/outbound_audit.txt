@@ -1,0 +1,1 @@
+Nmax 15 t 16287327 starts 982104 anomalies 0 triangle checks 30284659
