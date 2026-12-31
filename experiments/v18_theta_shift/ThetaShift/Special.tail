@@ -1,0 +1,17 @@
+
+namespace Iut.Shift20
+open Wall WallEquiv
+/-- The profile alone, without an extra support estimate. -/
+theorem attempted_profile {D : InitialThetaData.{0}} {k : ℕ} (h : Profile D k) :
+    Corollary312Variant (concreteVariantData D) := by
+  by_cases hz : k = 0
+  · exact first_case h hz
+  · apply (exact_target h).mpr
+    have hm := Origin.global_volume_lower D
+    rw [size h,mass_eq h] at hm
+    obtain ⟨n,hn⟩ := shift_dvd h
+    rw [hn]
+    norm_num at hm ⊢
+    linarith only [hm,Real.log_pos (show (1:ℝ) < 13 by norm_num)]
+
+end Iut.Shift20

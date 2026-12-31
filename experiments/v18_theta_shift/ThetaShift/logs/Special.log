@@ -1,0 +1,14 @@
+ERROR
+Trial.lean:497:4: error: linarith failed to find a contradiction
+case neg
+D : InitialThetaData
+k : ℕ
+h : Profile D k
+hz : ¬k = 0
+n : ℕ
+hn : k = 3 * n
+hm : Real.log 13 ≤ logVol D (hullOf D (vcI D))
+a✝ : logVol D (hullOf D (vcI D)) < (3 * (3 * ↑n) / 2 + 2 / 5) * Real.log 13
+⊢ False
+failed
+

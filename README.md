@@ -270,6 +270,12 @@ Shanti-Return の回路、規則73の中心と壁、v0.15 の `Rigid.dual` を A
 
 [追加観測の追試](experiments/v17_paired_labels/split/)では、20候補を調べ、選んだ素点での答えを1ビット加えると、共役な64組と条件を変えた128組の全件を識別できた。Arise と `$A1` による候補選択の成績は全探索と分けて記録した。[同じ元の二つの値を対応づける検査](experiments/v17_paired_labels/notes/Observations.md)も収録した。3.11 の商表現だけから必要な観測を取り出す手順と、復元量を体積側の許容量で抑える一般証明は残っている。系3.12の証明や反例は得ていない。
 
+## v0.18　ThetaShift — 同じ観測値に、いくつの位数が対応するか
+
+[初期Θデータに残る整数シフト](experiments/v18_theta_shift/)では、数体と選択素数13を固定して曲線を変える。Tate 位数が 6、36、66 と増えても、2ラベルの Ind2 項を log 13 で割った値は (3/5, 2/5) のままになる。位数が 6 + 10k と書けるとき、この族で可能な k は非負の3の倍数すべて。無限族の構成は[紙上の議論](experiments/v18_theta_shift/ThetaShift/ThetaShift.md)で示した。
+
+[Lean の検証](experiments/v18_theta_shift/ThetaShift/ThetaShift.lean)では、指定した初期Θデータの条件から観測値の保存と必要な体積下限を導いた。選択外の素数でその下限を満たす十分条件も証明した。一般の初期Θデータで使える補正項の下限は従来の2倍になった。系3.12の無条件証明は残っている。
+
 ## 再現と検算
 
 ### v0.1〜v0.3
@@ -446,4 +452,12 @@ python -B experiments/v16_the_invisible_shift/verify.py --replay
 
 ```sh
 python3 -B experiments/v17_paired_labels/verify.py --replay
+```
+
+### v0.18
+
+[検査手順](experiments/v18_theta_shift/)と[再現用 ZIP](experiments/v18_theta_shift/ThetaShift.zip)。Python 3 と Node.js 24 で配布ファイルと数値結果を照合する。Lean の再検査には Lean 4.32.0 と固定版の LANA を使う。
+
+```sh
+python3 -B experiments/v18_theta_shift/verify.py --replay
 ```

@@ -1,0 +1,14 @@
+ERROR
+Trial.lean:497:4: error: linarith failed to find a contradiction
+case neg
+D : InitialThetaData
+hv : 0 ≤ logVol D (hullOf D (vcI D)) - Bridge19.budget D
+hg : 0 ≤ gap D - 2 * EE.guaranteed D
+hc : ¬(sFactor (nC D) - 1) * D.qPilot.absLogQ ≤ Bridge19.budget D + 2 * EE.guaranteed D
+positive : 0 < (sFactor (nC D) - 1) * D.qPilot.absLogQ - (Bridge19.budget D + 2 * EE.guaranteed D)
+a✝ :
+  logVol D (hullOf D (vcI D)) - Bridge19.budget D + (gap D - 2 * EE.guaranteed D) <
+    (sFactor (nC D) - 1) * D.qPilot.absLogQ - (Bridge19.budget D + 2 * EE.guaranteed D)
+⊢ False
+failed
+

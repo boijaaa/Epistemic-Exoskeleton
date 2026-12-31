@@ -1,0 +1,17 @@
+
+namespace Iut.Shift20
+open Wall WallEquiv
+/-- Deliberately unfinished attempt at the unrestricted variant.
+    This block is excluded from the verified module. -/
+theorem attempted_all : Cor312VariantHolds := by
+  intro D
+  apply (remaining D).mpr
+  have hv := sub_nonneg.mpr (Bridge19.budget_le D)
+  have hg := sub_nonneg.mpr (twice_gap D)
+  by_cases hc : (sFactor (nC D) - 1)*D.qPilot.absLogQ ≤
+      Bridge19.budget D + 2*EE.guaranteed D
+  · exact (sub_nonpos.mpr hc).trans (add_nonneg hv hg)
+  · have positive := sub_pos.mpr (lt_of_not_ge hc)
+    linarith only [positive,hv,hg]
+
+end Iut.Shift20

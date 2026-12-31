@@ -1,0 +1,70 @@
+#X(F17)=18, #E(F17)=24
+n,k,v13(t),v3(t),t%17,A,m1,m2,10g1,10g2
+0,0,1,1,10,6,0,2,6,4
+1,3,6,1,10,36,3,14,6,4
+2,6,11,1,10,66,6,26,6,4
+3,9,16,1,10,96,9,38,6,4
+4,12,21,1,10,126,12,50,6,4
+5,15,26,1,10,156,15,62,6,4
+6,18,31,1,10,186,18,74,6,4
+7,21,36,1,10,216,21,86,6,4
+8,24,41,1,10,246,24,98,6,4
+9,27,46,1,10,276,27,110,6,4
+10,30,51,1,10,306,30,122,6,4
+11,33,56,1,10,336,33,134,6,4
+12,36,61,1,10,366,36,146,6,4
+13,39,66,1,10,396,39,158,6,4
+14,42,71,1,10,426,42,170,6,4
+15,45,76,1,10,456,45,182,6,4
+16,48,81,1,10,486,48,194,6,4
+17,51,86,1,10,516,51,206,6,4
+18,54,91,1,10,546,54,218,6,4
+19,57,96,1,10,576,57,230,6,4
+20,60,101,1,10,606,60,242,6,4
+21,63,106,1,10,636,63,254,6,4
+22,66,111,1,10,666,66,266,6,4
+23,69,116,1,10,696,69,278,6,4
+24,72,121,1,10,726,72,290,6,4
+25,75,126,1,10,756,75,302,6,4
+26,78,131,1,10,786,78,314,6,4
+27,81,136,1,10,816,81,326,6,4
+28,84,141,1,10,846,84,338,6,4
+29,87,146,1,10,876,87,350,6,4
+30,90,151,1,10,906,90,362,6,4
+31,93,156,1,10,936,93,374,6,4
+32,96,161,1,10,966,96,386,6,4
+Single witness for k=3, r=4463. OK.
+Forty primes. Product=332695432178454330374378402374969614217878644638624764368407614584832848106547727160637674272551575831441967
+B-family n=0, k=0, A=6, 40/40 exterior orders = -6
+B-family n=1, k=3, A=36, 40/40 exterior orders = -6
+B-family n=2, k=6, A=66, 40/40 exterior orders = -6
+B-family n=3, k=9, A=96, 40/40 exterior orders = -6
+B-family n=4, k=12, A=126, 40/40 exterior orders = -6
+B-family n=5, k=15, A=156, 40/40 exterior orders = -6
+B-family n=6, k=18, A=186, 40/40 exterior orders = -6
+B-family n=7, k=21, A=216, 40/40 exterior orders = -6
+B-family n=8, k=24, A=246, 40/40 exterior orders = -6
+B-family n=9, k=27, A=276, 40/40 exterior orders = -6
+B-family n=10, k=30, A=306, 40/40 exterior orders = -6
+B-family n=11, k=33, A=336, 40/40 exterior orders = -6
+B-family n=12, k=36, A=366, 40/40 exterior orders = -6
+B-family n=13, k=39, A=396, 40/40 exterior orders = -6
+B-family n=14, k=42, A=426, 40/40 exterior orders = -6
+B-family n=15, k=45, A=456, 40/40 exterior orders = -6
+B-family n=16, k=48, A=486, 40/40 exterior orders = -6
+B-family n=17, k=51, A=516, 40/40 exterior orders = -6
+B-family n=18, k=54, A=546, 40/40 exterior orders = -6
+B-family n=19, k=57, A=576, 40/40 exterior orders = -6
+B-family n=20, k=60, A=606, 40/40 exterior orders = -6
+B-family n=21, k=63, A=636, 40/40 exterior orders = -6
+B-family n=22, k=66, A=666, 40/40 exterior orders = -6
+B-family n=23, k=69, A=696, 40/40 exterior orders = -6
+B-family n=24, k=72, A=726, 40/40 exterior orders = -6
+B-family n=25, k=75, A=756, 40/40 exterior orders = -6
+B-family n=26, k=78, A=786, 40/40 exterior orders = -6
+B-family n=27, k=81, A=816, 40/40 exterior orders = -6
+B-family n=28, k=84, A=846, 40/40 exterior orders = -6
+B-family n=29, k=87, A=876, 40/40 exterior orders = -6
+B-family n=30, k=90, A=906, 40/40 exterior orders = -6
+B-family n=31, k=93, A=936, 40/40 exterior orders = -6
+B-family n=32, k=96, A=966, 40/40 exterior orders = -6
