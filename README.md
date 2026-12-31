@@ -256,6 +256,14 @@ v0.14 では、11進から先の×5以上の最短桁数が課題として残っ
 
 [Lean 4.13.0 による証明](experiments/v15_general_multipliers/lean/)で、上の表の全行を基数に上限を置かずに検証した。さらに、整数流による最小化と候補を同時に動かす探索が同じ最短値を返すこと、m ≥ 9 かつ b ≥ 64m² なら一意な分割の最大組数から最短値が決まることを証明した。[一般定理](experiments/v15_general_multipliers/lean/Results.lean)と、[×9〜×40の開始例を使う定理](experiments/v15_general_multipliers/lean/native/CheckedTable.lean)を分け、後者の有限表だけに `native_decide` を使っている。
 
+## v0.16　The Invisible Shift — 観測できない整数部分
+
+[初期Θデータにおける保存量の発見と、その識別限界](experiments/v16_the_invisible_shift/)では、観測する場所を増やしても見えない変化を調べた。例えば 3/5 と 8/5 は、小数部分と分母だけを読むと区別できない。どこで整数部分を記録に戻す必要があるか。
+
+Shanti-Return の回路、規則73の中心と壁、v0.15 の `Rigid.dual` を Arise と `$A1` に接続した。合成表では、異なる補助素数を混ぜた矛盾を2行で示せた。一方、分母と小数部分を変えずに、体積の評価に必要な量をいくらでも増やせる局所数値族が見つかった。質問の追加効果は今回の比較では確認できなかった。
+
+[LANA の初期Θデータから従う必要条件と体積の下限](experiments/v16_the_invisible_shift/ThetaJoint.lean)を Lean 4.32.0 で検証した。[実験報告](experiments/v16_the_invisible_shift/ThetaJoint.md)には、系3.12の変種の十分条件と、無条件で残った不等式を示した。この局所数値族の大域的な実現可能性は未解決で、系3.12の証明や反例は得ていない。
+
 ## 再現と検算
 
 ### v0.1〜v0.3
@@ -417,3 +425,11 @@ python -B experiments/v15_general_multipliers/lean/check_lean.py --with-table
 ```
 
 第7節の開始例2,192件を使う追加検査を省き、標準の3公理だけで検証する場合は `--with-table` を外す。
+
+### v0.16
+
+[検査手順](experiments/v16_the_invisible_shift/)と[再現用 ZIP](experiments/v16_the_invisible_shift/ThetaJoint.zip)。数値実験の再実行には Python 3.12、NumPy、g++、bash を使う。Lean の再検査には v0.16 用の Lean 4.32.0 と固定版の LANA が必要になる。
+
+```sh
+python -B experiments/v16_the_invisible_shift/verify.py --replay
+```

@@ -1,0 +1,76 @@
+ERROR
+trial.lean:102:25: error: Function expected at
+  List.mem_cons_self
+but this term has type
+  ?m.35 ∈ ?m.35 :: ?m.36
+
+Note: Expected a function because this term is being applied to the argument
+  _
+
+trial.lean:103:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b - c - d ≥ 1
+where
+ b := f a
+ c := g a
+ d := w a
+
+trial.lean:130:10: error(lean.unknownIdentifier): Unknown identifier `Recipe.perm_of_nodup`
+
+trial.lean:131:10: error: No goals to be solved
+
+trial.lean:160:14: error(lean.unknownIdentifier): Unknown identifier `Recipe.perm_of_nodup`
+
+trial.lean:161:14: error: No goals to be solved
+
+trial.lean:181:62: error: Function expected at
+  List.filter_sublist
+but this term has type
+  (List.filter ?m.305 ?m.306).Sublist ?m.306
+
+Note: Expected a function because this term is being applied to the argument
+  _
+
+trial.lean:212:33: error: Function expected at
+  List.nodup_range
+but this term has type
+  (List.range ?m.97).Nodup
+
+Note: Expected a function because this term is being applied to the argument
+  _
+
+trial.lean:239:51: error: Function expected at
+  List.nodup_range
+but this term has type
+  (List.range ?m.333).Nodup
+
+Note: Expected a function because this term is being applied to the argument
+  _
+
+trial.lean:251:31: error: Function expected at
+  List.mem_cons_self
+but this term has type
+  ?m.404 ∈ ?m.404 :: ?m.405
+
+Note: Expected a function because this term is being applied to the argument
+  _
+
+trial.lean:254:5: error: Function expected at
+  List.nodup_range
+but this term has type
+  (List.range ?m.417).Nodup
+
+Note: Expected a function because this term is being applied to the argument
+  _
+
+trial.lean:216:21: warning: This simp argument is unused:
+  List.mem_range.mp hp
+
+Hint: Omit it from the simp argument list.
+  simp [̵g̵,̵e̵,̵h̵p̵,̵L̵i̵s̵t̵.̵m̵e̵m̵_̵r̵a̵n̵g̵e̵.̵m̵p̵[̲g̲,̲ ̲e̲,̲ hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+'Rigid.submatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Rigid.dual' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

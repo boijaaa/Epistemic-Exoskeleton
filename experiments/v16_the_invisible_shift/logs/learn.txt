@@ -1,0 +1,17 @@
+Candidates: 30 winning (columns 1-based, scale): [((3, 5), 2)]
+Training hits: 480 / 480
+Observed (class, prediction): Counter({(1, 1): 240, (0, 0): 240})
+Row key counts: Counter({11: 676, 5: 654, 7: 652, 19: 588, 13: 588, 17: 537})
+Prefix cap, training errors
+1 240
+2 121
+3 76
+4 50
+5 28
+6 16
+7 11
+8 6
+9 4
+10 1
+11 1
+12 0

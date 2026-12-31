@@ -1,0 +1,58 @@
+ERROR
+trial.lean:211:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  massAt D t
+in the target expression
+  (fun a => ↑(↑i + 2) * (2 / 5) * (massAt D a + d a)) t = 0
+
+case refine_1
+D : InitialThetaData
+i : Fin (nC D)
+d : RationalPlace → ℝ := ⋯
+hd : (Function.support d).Finite
+hs : ∑ᶠ (t : RationalPlace), d t = 5 / 4 * Real.log 2
+t : RationalPlace
+ht : t ∈ Function.support fun a => ↑(↑i + 2) * (2 / 5) * (massAt D a + d a)
+hn : t ∉ Function.support (massAt D) ∪ Function.support d
+hm : massAt D t = 0
+hd0 : d t = 0
+⊢ (fun a => ↑(↑i + 2) * (2 / 5) * (massAt D a + d a)) t = 0
+
+trial.lean:215:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  massAt ?D dyadic
+in the target expression
+  (fun a => ↑(↑i + 2) * (2 / 5) * (massAt D a + d a)) dyadic ≤ hullPacket D i dyadic
+
+case pos
+D : InitialThetaData
+i : Fin (nC D)
+d : RationalPlace → ℝ := fun t => if t = dyadic then 5 / 4 * Real.log 2 else 0
+hd : (Function.support d).Finite
+hs : ∑ᶠ (t : RationalPlace), d t = 5 / 4 * Real.log 2
+⊢ (fun a => ↑(↑i + 2) * (2 / 5) * (massAt D a + d a)) dyadic ≤ hullPacket D i dyadic
+
+trial.lean:218:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  d t
+in the target expression
+  (fun a => ↑(↑i + 2) * (2 / 5) * (massAt D a + d a)) t ≤ hullPacket D i t
+
+case neg
+D : InitialThetaData
+i : Fin (nC D)
+d : RationalPlace → ℝ := fun t => if t = dyadic then 5 / 4 * Real.log 2 else 0
+hd : (Function.support d).Finite
+hs : ∑ᶠ (t : RationalPlace), d t = 5 / 4 * Real.log 2
+t : RationalPlace
+ht : ¬t = dyadic
+⊢ (fun a => ↑(↑i + 2) * (2 / 5) * (massAt D a + d a)) t ≤ hullPacket D i t
+
+'Iut.BlindA.global_half_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.BlindA.all_shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.BlindA.dyadic_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.BlindA.radius_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.BlindA.global_volume_with_two' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+'Iut.BlindA.variant_with_two' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

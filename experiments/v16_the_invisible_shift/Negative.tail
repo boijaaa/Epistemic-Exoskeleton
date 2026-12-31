@@ -1,0 +1,18 @@
+
+namespace Iut.Joint
+open Wall WallEquiv Origin BlindB
+/-- Deliberate test without any extra hypothesis. -/
+example (D : InitialThetaData.{0}) : Corollary312Variant (concreteVariantData D) := by
+  apply (exact312 D).mpr
+  have hE := excess_nonneg D
+  have hG := EE.guaranteed_pos D
+  have hR := sandwich D
+  have hF := finite_lower D
+  have hA := arch_bounds D
+  have hV := joint_volume D
+  have hQ := absLogQ_pos D
+  have hpacket := packet_minor D
+  have hperiod := period_from_lattice D
+  have hshell := BlindA.all_shells D
+  try linarith only [hE,hG,hR.1,hR.2,hF,hA.1,hA.2,hV,hQ]
+end Iut.Joint

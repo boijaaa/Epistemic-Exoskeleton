@@ -1,0 +1,2881 @@
+/- EE v0.15 and the LANA Ind2 bound, Lean 4.32.0.
+   Epistemic-Exoskeleton 8797b1a0545fe4c415f3dfd027956053dce00549
+   LANA 2a0dc7ab2249ef2e2a156e50760d0bf9e43944a1
+   Quantitative lower bound and conditional tests, not a complete proof of 3.12.
+   See accompanying licenses. -/
+/- Ind2 in the LANA concrete model (2a0dc7ab), Lean 4.32.0.
+   Part of the tensor inclusion proof adapts the LANA Project ShellBound.lean.
+   Copyright (c) 2026 LANA Project, Apache License 2.0. See accompanying LICENSE-LANA.
+   No assertion of Corollary 3.12. -/
+import Iut.WallEquiv.Gap
+import Iut.WallEquiv.VcI
+import Iut.Reconstruction.Local.LogVolume
+import Iut.Multiradial.Thm311
+import Iut.Multiradial.MonoTheta.GaussSS
+import Iut.Concrete.ThetaRegion
+import Iut.WallEquiv.NonDerivable
+import Iut.Concrete.LocalEstimate
+import Iut.Multiradial.ThetaPilotCompare
+import Iut.Multiradial.ThetaLink.Link
+import Iut.Concrete.SectionAverage
+
+/-!
+# Strictness for finite hulls and the local (Ind2) term
+
+At a finite place the hulls of admissible regions are compact and open. Proper
+inclusion leaves a nonempty open difference of positive Haar measure. Thus a
+single point escaping the scaled shell hull detects a positive (Ind2) term.
+-/
+
+namespace Iut
+
+open NumberField MeasureTheory
+open scoped Pointwise
+
+universe u
+
+namespace LocalConstruct
+
+variable {K : Type u} [Field K] [NumberField K] {ι : Type} [Fintype ι]
+  {p : Nat.Primes} {c : ι → Place K}
+
+/-- A proper inclusion of a closed set in an open set strictly increases the
+normalized log-volume, provided both measures are positive and finite. -/
+theorem componentVol_lt_of_ssubset_finite (hc : ∀ j, IsOver K p (c j))
+    {S T : Set (Tensor K (.finite p) c)} (hST : S ⊂ T)
+    (hSc : IsClosed S) (hTo : IsOpen T)
+    (hS : 0 < haar (.finite p) c S) (hT : haar (.finite p) c T < ⊤) :
+    componentVol (.finite p) c S < componentVol (.finite p) c T := by
+  obtain ⟨x, hxT, hxS⟩ := Set.exists_of_ssubset hST
+  have ho : IsOpen (T ∩ Sᶜ) := hTo.inter hSc.isOpen_compl
+  have hpos : 0 < haar (.finite p) c (T ∩ Sᶜ) := ho.measure_pos _ ⟨x, hxT, hxS⟩
+  have hd : Disjoint S (T ∩ Sᶜ) := Set.disjoint_left.mpr fun _ hs ht => ht.2 hs
+  have hfin : haar (.finite p) c S ≠ ⊤ := (lt_of_le_of_lt (measure_mono hST.1) hT).ne
+  have hlt : haar (.finite p) c S < haar (.finite p) c T := by
+    calc
+      haar (.finite p) c S < haar (.finite p) c S + haar (.finite p) c (T ∩ Sᶜ) :=
+        ENNReal.lt_add_right hfin hpos.ne'
+      _ = haar (.finite p) c (S ∪ (T ∩ Sᶜ)) := (measure_union hd ho.measurableSet).symm
+      _ ≤ haar (.finite p) c T := measure_mono (Set.union_subset hST.1 Set.inter_subset_left)
+  unfold componentVol
+  have hn : (0 : ℝ) < Module.finrank (baseField (.finite p)) (Tensor K (.finite p) c) := by
+    exact_mod_cast finrank_tensor_finite_pos p hc
+  refine div_lt_div_of_pos_right ?_ hn
+  refine Real.log_lt_log (div_pos (ENNReal.toReal_pos hS.ne' hfin) toReal_haar_integralAt_pos) ?_
+  exact div_lt_div_of_pos_right ((ENNReal.toReal_lt_toReal hfin hT.ne).mpr hlt)
+    toReal_haar_integralAt_pos
+
+end LocalConstruct
+
+namespace LocalTheory
+
+variable {K : Type u} [Field K] [NumberField K] {ι : Type} [Fintype ι]
+  {p : Nat.Primes} {c : ι → Place K}
+
+/-- Strict monotonicity on finite hulls. -/
+theorem componentVol_leastHull_lt_of_ssubset (hc : ∀ j, LocalConstruct.IsOver K p (c j))
+    {U V : Set (Tensor K (.finite p) c)}
+    (hU : U ∈ admissible K (.finite p) c) (hV : V ∈ admissible K (.finite p) c)
+    (h : leastHull (.finite p) c U ⊂ leastHull (.finite p) c V) :
+    componentVol K (.finite p) c (leastHull (.finite p) c U) <
+      componentVol K (.finite p) c (leastHull (.finite p) c V) := by
+  refine LocalConstruct.componentVol_lt_of_ssubset_finite hc h ?_ ?_
+    (LocalConstruct.admissible_haar_pos (leastHull_admissible hU))
+    (LocalConstruct.admissible_haar_lt_top (leastHull_admissible hV))
+  · obtain ⟨a, _, _, he⟩ := exists_leastHull_eq hU
+    rw [he]
+    exact (LocalConstruct.isCompact_smul_integralAt (vQ := .finite p) (c := c) a).isClosed
+  · obtain ⟨b, hb, _, he⟩ := exists_leastHull_eq hV
+    rw [he]
+    exact LocalConstruct.isOpen_smul_of_isUnit (vQ := .finite p) hb
+      (LocalConstruct.isOpen_integral p c)
+
+end LocalTheory
+
+namespace WallEquiv
+
+open Wall LocalTheory
+
+variable (D : InitialThetaData.{0}) (i : Fin (nC D)) (p : Nat.Primes)
+  (c : InitialThetaData.Lab (nC D) i → LocalTheory.Fiber D.Fmod (.finite p))
+
+/-- Any point of the theta component outside the scaled shell hull gives strict growth. -/
+theorem ind2Term_pos_of_witness
+    {x : LocalTheory.Tensor D.Kt (.finite p) (LocalTheory.tuple D.placeSect _ c)}
+    (hx : x ∈ D.thetaComponent (nC D) i (.finite p) c)
+    (hnot : x ∉ D.scaleElt (nC D) i p c •
+      leastHull (.finite p) (LocalTheory.tuple D.placeSect _ c)
+        (LocalTheory.shell D.Kt p (LocalTheory.tuple D.placeSect _ c))) :
+    0 < ind2Term D i p c := by
+  have hs := D.isUnit_scaleElt _ i p c
+  have hsh := shell_admissible p (LocalTheory.tuple D.placeSect _ c)
+  have hθ := D.thetaComponentOn_admissible _ i _ (InitialThetaData.ivLabels_nonempty _ i)
+    (.finite p) c
+  unfold ind2Term
+  rw [← leastHull_units_smul hs hsh] at hnot ⊢
+  refine sub_pos.mpr (componentVol_leastHull_lt_of_ssubset
+    (p := p) (c := LocalTheory.tuple D.placeSect _ c) (tuple_isOver D.placeSect p c)
+    (lgpComp_admissible D i (.finite p) c) hθ ?_)
+  exact (Set.ssubset_iff_of_subset (leastHull_mono (lgpComp_subset_theta D i (.finite p) c)
+    hθ)).mpr ⟨x, subset_leastHull hθ hx, hnot⟩
+
+/-- Strict growth is equivalent to the existence of a single indeterminacy
+automorphism carrying a point of the scaled shell outside its hull. -/
+theorem ind2Term_pos_iff_exists_indAut :
+    0 < ind2Term D i p c ↔
+      ∃ φ ∈ LocalTheory.indAut D.Kt (.finite p) (LocalTheory.tuple D.placeSect _ c),
+        ∃ x ∈ lgpComp D i (.finite p) c, φ x ∉ D.scaleElt (nC D) i p c •
+          leastHull (.finite p) (LocalTheory.tuple D.placeSect _ c)
+            (LocalTheory.shell D.Kt p (LocalTheory.tuple D.placeSect _ c)) := by
+  constructor
+  · intro hpos
+    have hn : ¬ D.thetaFinite (nC D) i p c ⊆ D.scaleElt (nC D) i p c •
+        leastHull (.finite p) (LocalTheory.tuple D.placeSect _ c)
+          (LocalTheory.shell D.Kt p (LocalTheory.tuple D.placeSect _ c)) := by
+      intro hsub
+      have hs := D.isUnit_scaleElt _ i p c
+      have hθ := D.thetaComponentOn_admissible _ i _ (InitialThetaData.ivLabels_nonempty _ i)
+        (.finite p) c
+      obtain ⟨a, ha, _, he⟩ := exists_leastHull_eq
+        (shell_admissible p (LocalTheory.tuple D.placeSect _ c))
+      unfold ind2Term at hpos
+      rw [he, smul_smul] at hsub hpos
+      exact (not_le_of_gt (sub_pos.mp hpos)) (LocalConstruct.componentVol_le_of_subset
+        (leastHull_subset (hs.mul ha) hsub)
+        (LocalConstruct.admissible_haar_pos (leastHull_admissible hθ))
+        (LocalConstruct.haar_smul_integralAt_lt_top (vQ := .finite p)
+          (c := LocalTheory.tuple D.placeSect _ c) _))
+    obtain ⟨y, hy, hnot⟩ := Set.not_subset.mp hn
+    rw [D.thetaFinite_eq] at hy
+    obtain ⟨φ, hφ, x, hx, rfl⟩ := Set.mem_iUnion₂.mp hy
+    exact ⟨φ, hφ, x, hx, hnot⟩
+  · rintro ⟨φ, hφ, x, hx, hnot⟩
+    refine ind2Term_pos_of_witness D i p c (x := φ x) ?_ hnot
+    change φ x ∈ D.thetaFinite (nC D) i p c
+    rw [D.thetaFinite_eq]
+    exact Set.mem_iUnion₂.mpr ⟨φ, hφ, x, hx, rfl⟩
+
+end WallEquiv
+
+end Iut
+
+namespace Iut
+
+section
+variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+
+private lemma primitive_common_form [IsLocalRing R] {x y : M}
+    (hx : ∃ f : M →ₗ[R] R, IsUnit (f x))
+    (hy : ∃ g : M →ₗ[R] R, IsUnit (g y)) :
+    ∃ f : M →ₗ[R] R, IsUnit (f x) ∧ IsUnit (f y) := by
+  obtain ⟨f, hf⟩ := hx
+  obtain ⟨g, hg⟩ := hy
+  by_cases hfy : IsUnit (f y)
+  · exact ⟨f, hf, hfy⟩
+  by_cases hgx : IsUnit (g x)
+  · exact ⟨g, hgx, hg⟩
+  have hu {a b : R} (ha : IsUnit a) (hb : ¬ IsUnit b) : IsUnit (a + b) := by
+    have h : IsUnit (a + b + -b) := by simpa only [add_assoc, add_neg_cancel, add_zero] using ha
+    exact (IsLocalRing.isUnit_or_isUnit_of_isUnit_add h).resolve_right
+      (fun h' ↦ hb ((IsUnit.neg_iff _).mp h'))
+  refine ⟨f + g, hu hf hgx, ?_⟩
+  rw [LinearMap.add_apply, add_comm]
+  exact hu hg hfy
+
+private lemma lattice_aut_of_form (x y : M) (f : M →ₗ[R] R)
+    (hx : IsUnit (f x)) (hy : IsUnit (f y)) :
+    ∃ e : M ≃ₗ[R] M, e x = y := by
+  obtain ⟨a, ha⟩ := hx.exists_left_inv
+  obtain ⟨b, hb⟩ := hy.exists_left_inv
+  let T (u : R) (s t : M) : M →ₗ[R] M := LinearMap.id + (u • f).smulRight (t - s)
+  have T_apply (u : R) (s t z : M) : T u s t z = z + (u * f z) • (t - s) := rfl
+  have hcomp (s t : M) (u v : R) (hu : u * f s = 1) (hv : v * f t = 1) :
+      (T v t s).comp (T u s t) = LinearMap.id := by
+    apply LinearMap.ext
+    intro z
+    have h : v * f (T u s t z) = u * f z := by
+      rw [T_apply, map_add, map_smul, map_sub, smul_eq_mul]
+      calc
+        _ = v * (u * f z * f t + (1 - u * f s) * f z) := by ring
+        _ = (v * f t) * (u * f z) := by rw [hu]; ring
+        _ = u * f z := by rw [hv, one_mul]
+    rw [LinearMap.comp_apply, T_apply v, h, T_apply, add_assoc, ← smul_add, sub_add_sub_cancel, sub_self, smul_zero, add_zero,
+      LinearMap.id_apply]
+  refine ⟨LinearEquiv.ofLinear (T a x y) (T b y x) (hcomp y x b a hb ha)
+    (hcomp x y a b ha hb), ?_⟩
+  rw [LinearEquiv.ofLinear_apply, T_apply, ha, one_smul, add_comm x, sub_add_cancel]
+end
+
+private lemma primitive_form (p : Nat.Primes) {M : Type*} [AddCommGroup M]
+    [Module ℤ_[p] M] [Module.Free ℤ_[p] M] [Module.Finite ℤ_[p] M]
+    (x : M) (hx : ¬ ∃ z : M, (p.val : ℤ_[p]) • z = x) :
+    ∃ f : M →ₗ[ℤ_[p]] ℤ_[p], IsUnit (f x) := by
+  classical
+  let B := Module.Free.chooseBasis ℤ_[p] M
+  by_contra hn
+  have hd (i : Module.Free.ChooseBasisIndex ℤ_[p] M) : (p.val : ℤ_[p]) ∣ B.repr x i := by
+    apply (PadicInt.norm_lt_one_iff_dvd _).mp
+    apply PadicInt.not_isUnit_iff.mp
+    exact fun h ↦ hn ⟨B.coord i, h⟩
+  choose c hc using hd
+  apply hx
+  refine ⟨∑ i, c i • B i, ?_⟩
+  rw [Finset.smul_sum]
+  simp_rw [smul_smul, ← hc]
+  exact B.sum_repr x
+
+section
+variable {R K V : Type*} [CommRing R] [Field K] [Algebra R K] [IsFractionRing R K]
+    [AddCommGroup V] [Module R V] [Module K V] [IsScalarTower R K V]
+
+private lemma lattice_basis_extension (L : Submodule R V)
+    (hL : Submodule.span K (L : Set V) = ⊤)
+    {ι : Type*} (B : Module.Basis ι R L) :
+    ∃ C : Module.Basis ι K V, ∀ i, C i = (B i : V) := by
+  have h : LinearIndependent K (L.subtype ∘ B) :=
+    (LinearIndependent.iff_fractionRing R K).mp
+      (B.linearIndependent.map' L.subtype (LinearMap.ker_eq_bot.mpr L.injective_subtype))
+  have hs : Submodule.span K (Set.range (L.subtype ∘ B)) = ⊤ := by
+    rw [← Submodule.span_span_of_tower R, Set.range_comp, Submodule.span_image,
+      B.span_eq, Submodule.map_subtype_top, hL]
+  exact ⟨Module.Basis.mk h hs.ge, fun i ↦ Module.Basis.mk_apply _ _ i⟩
+
+private lemma lattice_aut_extension (L : Submodule R V) [Module.Free R L]
+    (hL : Submodule.span K (L : Set V) = ⊤) (e : L ≃ₗ[R] L) :
+    ∃ g : V ≃ₗ[K] V, g '' (L : Set V) = (L : Set V) ∧ ∀ z : L, g z = (e z : V) := by
+  let B := Module.Free.chooseBasis R L
+  obtain ⟨C, hC⟩ := lattice_basis_extension L hL B
+  obtain ⟨D, hD⟩ := lattice_basis_extension L hL (B.map e)
+  let g := C.equiv D (Equiv.refl _)
+  have he : (g.toLinearMap.restrictScalars R).comp L.subtype = L.subtype.comp e.toLinearMap := by
+    apply B.ext
+    intro i
+    change C.equiv D (Equiv.refl _) (B i : V) = (e (B i) : V)
+    rw [← hC, Module.Basis.equiv_apply, hD, Equiv.refl_apply, Module.Basis.map_apply]
+  have hge (z : L) : g z = (e z : V) := LinearMap.congr_fun he z
+  refine ⟨g, Set.Subset.antisymm ?_ ?_, hge⟩
+  · rintro _ ⟨z, hz, rfl⟩
+    exact (hge ⟨z, hz⟩).symm ▸ (e ⟨z, hz⟩).property
+  · intro z hz
+    obtain ⟨w, hw⟩ := e.surjective ⟨z, hz⟩
+    exact ⟨w, w.property, (hge w).trans (congrArg Subtype.val hw)⟩
+end
+
+/-- The stabilizer of a full lattice acts transitively on the vectors outside pL. -/
+theorem primitive_lattice_aut (p : Nat.Primes) {V : Type*} [AddCommGroup V]
+    [Module ℚ_[p] V] [Module ℤ_[p] V] [IsScalarTower ℤ_[p] ℚ_[p] V]
+    (L : Submodule ℤ_[p] V) [Module.Free ℤ_[p] L] [Module.Finite ℤ_[p] L]
+    (hL : Submodule.span ℚ_[p] (L : Set V) = ⊤) {x y : V}
+    (hx : x ∈ L) (hy : y ∈ L)
+    (hnx : ¬ ∃ z ∈ L, (p.val : ℤ_[p]) • z = x)
+    (hny : ¬ ∃ z ∈ L, (p.val : ℤ_[p]) • z = y) :
+    ∃ g : V ≃ₗ[ℚ_[p]] V, g '' (L : Set V) = (L : Set V) ∧ g x = y := by
+  let X : L := ⟨x, hx⟩
+  let Y : L := ⟨y, hy⟩
+  have hX := primitive_form p X (by
+    rintro ⟨z, hz⟩
+    exact hnx ⟨z, z.property, congrArg Subtype.val hz⟩)
+  have hY := primitive_form p Y (by
+    rintro ⟨z, hz⟩
+    exact hny ⟨z, z.property, congrArg Subtype.val hz⟩)
+  obtain ⟨f, hfx, hfy⟩ := primitive_common_form hX hY
+  obtain ⟨e, he⟩ := lattice_aut_of_form X Y f hfx hfy
+  obtain ⟨g, hg, hge⟩ := lattice_aut_extension L hL e
+  exact ⟨g, hg, (hge X).trans (congrArg Subtype.val he)⟩
+
+end Iut
+
+/-!
+# The factor log-shell as a full lattice
+
+The closed additive subgroup in the completion is stable under ℤ_p by
+density. A bound on coordinates supplies finite generation, and rescaled
+basis vectors give the full ℚ_p-span.
+-/
+
+namespace Iut.LocalConstruct
+
+open NumberField
+open scoped Valued
+
+universe u
+
+variable {K : Type u} [Field K] [NumberField K] (p : Nat.Primes) (v : Place K)
+
+/-- Restrict scalars from the same ℚ_p-action used in the packet. -/
+noncomputable instance instAlgebraPadicIntFactor : Algebra ℤ_[p] (Factor K p v) where
+  smul r x := (r : ℚ_[p]) • x
+  algebraMap := (algebraMap ℚ_[p] (Factor K p v)).comp (algebraMap ℤ_[p] ℚ_[p])
+  commutes' r x := Algebra.commutes (r : ℚ_[p]) x
+  smul_def' r x := Algebra.smul_def (r : ℚ_[p]) x
+
+instance instIsScalarTowerPadicIntFactor : IsScalarTower ℤ_[p] ℚ_[p] (Factor K p v) :=
+  ⟨fun r s x => by
+    change ((r : ℚ_[p]) * s) • x = (r : ℚ_[p]) • s • x
+    exact mul_smul _ _ _⟩
+
+instance instIsTorsionFreePadicIntFactor : Module.IsTorsionFree ℤ_[p] (Factor K p v) :=
+  Module.IsTorsionFree.comap (fun r : ℤ_[p] => (r : ℚ_[p]))
+    (fun _ hr => isRegular_iff_ne_zero.mpr
+      (PadicInt.coe_ne_zero.mpr (isRegular_iff_ne_zero.mp hr))) (fun _ _ => rfl)
+
+/-- The log-shell is a closed additive subgroup in the completion. Density
+of the natural numbers then gives stability under p-adic integer scalars. -/
+theorem exists_factorLogShell_submodule :
+    ∃ L : Submodule ℤ_[p] (Factor K p v), (L : Set (Factor K p v)) = factorLogShell p v := by
+  by_cases h : IsOver K p v
+  · letI := padicAlgebra h.residueChar_finPart
+    haveI : ContinuousSMul ℚ_[p] (completionAt K (finPart K v)) :=
+      continuousSMul_of_algebraMap ℚ_[p] _ (continuous_padicEmb h.residueChar_finPart)
+    have hp := norm_natCast_lt_one_completion h.residueChar_finPart
+    let A := Reconstruction.logShellSub p.2 hp
+    have hA : (A : Set (completionAt K (finPart K v))) = Iut.logShell (completionAt K (finPart K v)) p :=
+      Reconstruction.coe_logShellSub p.2 hp
+    have ho : IsOpen (A : Set (completionAt K (finPart K v))) :=
+      AddSubgroup.isOpen_mono (Reconstruction.integersSub_le p.2 hp)
+        (Reconstruction.isOpen_integersSub (k := completionAt K (finPart K v)))
+    have hc : IsClosed (A : Set (completionAt K (finPart K v))) := AddSubgroup.isClosed_of_isOpen _ ho
+    have hsmul : ∀ (r : ℤ_[p]) (y : completionAt K (finPart K v)), y ∈ A →
+        (r : ℚ_[p]) • y ∈ A := by
+      intro r y hy
+      have hcont : Continuous fun t : ℤ_[p] => (t : ℚ_[p]) • y :=
+        continuous_subtype_val.smul continuous_const
+      have hcl : IsClosed {t : ℤ_[p] | (t : ℚ_[p]) • y ∈ A} := hc.preimage hcont
+      refine PadicInt.denseRange_natCast.induction_on r hcl fun n => ?_
+      change ((n : ℤ_[p]) : ℚ_[p]) • y ∈ A
+      rw [PadicInt.coe_natCast, Nat.cast_smul_eq_nsmul]
+      exact A.nsmul_mem hy n
+    refine ⟨{ carrier := factorMk p v '' (A : Set (completionAt K (finPart K v)))
+              zero_mem' := ⟨0, A.zero_mem, map_zero _⟩
+              add_mem' := ?_
+              smul_mem' := ?_ }, by rw [factorLogShell, ← hA]; rfl⟩
+    · rintro _ _ ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩
+      exact ⟨a + b, A.add_mem ha hb, map_add _ a b⟩
+    · rintro r _ ⟨a, ha, rfl⟩
+      exact ⟨(r : ℚ_[p]) • a, hsmul r a ha, map_smul (factorMkₗ p v h) (r : ℚ_[p]) a⟩
+  · haveI := subsingleton_factor p v h
+    refine ⟨⊤, Set.Subset.antisymm (fun _ _ => ?_) (fun _ _ => Submodule.mem_top)⟩
+    exact ⟨0, zero_mem_logShell, Subsingleton.elim _ _⟩
+
+/-- Bounded coordinates put the shell inside a finitely generated module
+over the Noetherian ring ℤ_p. -/
+theorem factorLogShell_fg (L : Submodule ℤ_[p] (Factor K p v))
+    (hL : (L : Set (Factor K p v)) = factorLogShell p v) : L.FG := by
+  obtain ⟨M, -, hM⟩ := exists_factorLogShell_coord_bound p v
+  have hp1 : (1 : ℝ) < p := by exact_mod_cast p.2.one_lt
+  have hp0 : (0 : ℝ) < p := zero_lt_one.trans hp1
+  obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt M hp1
+  let q : ℚ_[p] := ((p : ℕ) : ℚ_[p]) ^ n
+  have hq0 : q ≠ 0 := pow_ne_zero _ (by exact_mod_cast p.2.ne_zero)
+  have hqnorm : ‖q‖ = ((p : ℝ) ^ n)⁻¹ := by
+    unfold q
+    rw [norm_pow, Padic.norm_p, inv_pow]
+  let b := Module.finBasis ℚ_[p] (Factor K p v)
+  let N := Submodule.span ℤ_[p] (Set.range fun k => q⁻¹ • b k)
+  have hN : N.FG := Submodule.fg_span (Set.finite_range _)
+  have hLN : L ≤ N := by
+    intro x hx
+    have hxs : x ∈ factorLogShell p v := hL ▸ (show x ∈ (L : Set (Factor K p v)) from hx)
+    rw [← b.sum_repr x]
+    refine Submodule.sum_mem _ fun k _ => ?_
+    have hk : ‖b.repr x k * q‖ ≤ 1 := by
+      rw [norm_mul, hqnorm, ← div_eq_mul_inv, div_le_one (pow_pos hp0 n)]
+      exact (hM x hxs k).trans hn.le
+    let r : ℤ_[p] := ⟨_, hk⟩
+    have hterm : b.repr x k • b k = r • (q⁻¹ • b k) := by
+      change _ = (b.repr x k * q) • (q⁻¹ • b k)
+      rw [smul_smul, mul_assoc, mul_inv_cancel₀ hq0, mul_one]
+    rw [hterm]
+    exact Submodule.smul_mem _ r (Submodule.subset_span ⟨k, rfl⟩)
+  haveI : IsNoetherian ℤ_[p] N := isNoetherian_of_fg_of_noetherian N hN
+  have h := (IsNoetherian.noetherian (L.comap N.subtype)).map N.subtype
+  rwa [Submodule.map_comap_subtype, inf_eq_right.mpr hLN] at h
+
+/-- A single power of p takes every element of the chosen basis into the shell. -/
+theorem span_factorLogShell_eq_top :
+    Submodule.span ℚ_[p] (factorLogShell p v) = ⊤ := by
+  let b := Module.finBasis ℚ_[p] (Factor K p v)
+  obtain ⟨m, hm⟩ := exists_pow_smul_finBasis_mem p v
+  let q : ℚ_[p] := ((p : ℕ) : ℚ_[p]) ^ m
+  have hq0 : q ≠ 0 := pow_ne_zero _ (by exact_mod_cast p.2.ne_zero)
+  refine (Submodule.eq_top_iff_forall_basis_mem b).mpr fun k => ?_
+  obtain ⟨y, hy, hye⟩ := hm k
+  have hmem : q • b k ∈ factorLogShell p v := by
+    change ((p : ℕ) : ℚ_[p]) ^ m • Module.finBasis ℚ_[p] (Factor K p v) k ∈ _
+    rw [← hye]
+    exact factorMk_mem_factorLogShell_of_norm_le_one p v y hy
+  have h := (Submodule.span ℚ_[p] (factorLogShell p v)).smul_mem q⁻¹
+    (Submodule.subset_span hmem)
+  rwa [inv_smul_smul₀ hq0] at h
+
+/-- Each factor log-shell is the underlying set of a full finite free lattice. -/
+theorem exists_factorLogShell_lattice :
+    ∃ L : Submodule ℤ_[p] (Factor K p v), (L : Set (Factor K p v)) = factorLogShell p v ∧
+      Module.Free ℤ_[p] L ∧ Module.Finite ℤ_[p] L ∧ Submodule.span ℚ_[p] (L : Set (Factor K p v)) = ⊤ := by
+  obtain ⟨L, hL⟩ := exists_factorLogShell_submodule p v
+  haveI : Module.Finite ℤ_[p] L := Module.Finite.iff_fg.mpr (factorLogShell_fg p v L hL)
+  refine ⟨L, hL, Module.free_of_finite_type_torsion_free', inferInstance, ?_⟩
+  rw [hL, span_factorLogShell_eq_top]
+
+end Iut.LocalConstruct
+
+noncomputable section
+namespace Iut.LocalConstruct
+open NumberField
+open scoped Pointwise
+variable {K : Type*} [Field K] [NumberField K] {p : Nat.Primes} {w : FinitePlace K}
+
+def fits (p : Nat.Primes) (w : FinitePlace K) (x : completionAt K w) (m : ℤ) : Prop :=
+  ∀ z ∈ Iut.logShell (completionAt K w) p,
+    ∃ u ∈ Iut.logShell (completionAt K w) p, x * z = ((p : ℕ) : completionAt K w) ^ m * u
+
+theorem fits_bound (hw : residueChar w = p) {x : completionAt K w} (hx : x ≠ 0)
+    {m : ℤ} (fit : fits p w x m) : (m : ℝ) ≤ ordp K w x := by
+  obtain ⟨y,hy,h0,hmax,_⟩ := exists_isGreatest_logShellRadius hw
+  obtain ⟨u,hu,e⟩ := fit y hy
+  have hu0 : u ≠ 0 := by
+    intro z
+    rw [z,mul_zero] at e
+    exact mul_ne_zero hx h0 e
+  have hD : 0 < (localDeg K w : ℝ) * Real.log (residueChar w) :=
+    mul_pos (by exact_mod_cast localDeg_pos w)
+      (Real.log_pos (by exact_mod_cast (residueChar_prime w).one_lt))
+  have hmin : ordp K w y ≤ ordp K w u := by
+    unfold ordp
+    exact div_le_div_of_nonneg_right (neg_le_neg (Real.log_le_log (norm_pos_iff.mpr hu0)
+      (hmax u hu))) hD.le
+  have he := congrArg (ordp K w) e
+  rw [← hw, ordp_mul _ _ _ hx h0,
+    ordp_mul _ _ _ (zpow_ne_zero _ (residueChar_ne_zero' w)) hu0,
+    ordp_zpow_residueChar] at he
+  linarith only [he,hmin]
+
+theorem depth_exists (hw : residueChar w = p) {x : completionAt K w} (hx : x ≠ 0) :
+    ∃ m : ℤ, fits p w x m ∧ ∀ n, fits p w x n → n ≤ m := by
+  apply Int.exists_greatest_of_bdd
+  · exact ⟨⌊ordp K w x⌋,fun _ hm => Int.le_floor.mpr (fits_bound hw hx hm)⟩
+  · refine ⟨⌊ordp K w x - (logLatticeA (residueChar w) (ramIdx K w) +
+        logLatticeB (residueChar w) (ramIdx K w))⌋, ?_⟩
+    unfold fits
+    rw [← hw]
+    exact fun z hz => exists_mul_mem_logShell w hx hz
+
+theorem primitive_at_depth {x : completionAt K w} {m : ℤ} (fit : fits p w x m)
+    (greatest : ∀ n, fits p w x n → n ≤ m) :
+    ∃ z ∈ Iut.logShell (completionAt K w) p, ∃ u ∈ Iut.logShell (completionAt K w) p,
+      x * z = ((p : ℕ) : completionAt K w)^m * u ∧
+      ¬ ∃ t ∈ Iut.logShell (completionAt K w) p, ((p : ℕ) : completionAt K w) * t = u := by
+  have hnot : ¬ fits p w x (m+1) := fun h => by have := greatest (m+1) h; omega
+  unfold fits at hnot
+  push Not at hnot
+  obtain ⟨z,hz,ne⟩ := hnot
+  obtain ⟨u,hu,e⟩ := fit z hz
+  refine ⟨z,hz,u,hu,e,?_⟩
+  rintro ⟨t,ht,rfl⟩
+  apply ne t ht
+  rw [e,zpow_add₀ (by exact_mod_cast p.2.ne_zero),zpow_one,mul_assoc]
+
+theorem max_primitive (hw : residueChar w = p) {y : completionAt K w} (hy0 : y ≠ 0)
+    (hmax : ∀ z ∈ Iut.logShell (completionAt K w) p, ‖z‖ ≤ ‖y‖) :
+    ¬ ∃ z ∈ Iut.logShell (completionAt K w) p, ((p : ℕ) : completionAt K w) * z = y := by
+  rintro ⟨z,hz,e⟩
+  have hn : 0 < ‖z‖ := norm_pos_iff.mpr fun h => hy0 (e.symm.trans (by rw [h,mul_zero]))
+  have he : ‖y‖ < ‖z‖ := by
+    rw [← e,norm_mul]
+    exact mul_lt_of_lt_one_left hn (norm_natCast_lt_one_completion hw)
+  exact (hmax z hz).not_gt he
+end Iut.LocalConstruct
+end
+
+noncomputable section
+namespace Iut.LocalConstruct
+open NumberField
+open scoped TensorProduct Pointwise
+variable {K : Type*} [Field K] [NumberField K] {p : Nat.Primes} {v : Place K}
+
+theorem primitive_move (hv : IsOver K p v)
+    {u y : completionAt K (finPart K v)}
+    (hu : u ∈ Iut.logShell (completionAt K (finPart K v)) p)
+    (hy : y ∈ Iut.logShell (completionAt K (finPart K v)) p)
+    (pu : ¬ ∃ z ∈ Iut.logShell (completionAt K (finPart K v)) p, ((p : ℕ) : completionAt K (finPart K v)) * z = u)
+    (py : ¬ ∃ z ∈ Iut.logShell (completionAt K (finPart K v)) p, ((p : ℕ) : completionAt K (finPart K v)) * z = y) :
+    ∃ g ∈ factorAut p v, g (factorMk p v u) = factorMk p v y := by
+  obtain ⟨L,hL,hfree,hfinite,hspan⟩ := exists_factorLogShell_lattice p v
+  have mem : ∀ z ∈ Iut.logShell (completionAt K (finPart K v)) p, factorMk p v z ∈ L := by
+    intro z hz
+    exact (show factorMk p v z ∈ (L : Set (Factor K p v)) by rw [hL]; exact ⟨z,hz,rfl⟩)
+  have prim : ∀ x : completionAt K (finPart K v),
+      (¬ ∃ z ∈ Iut.logShell (completionAt K (finPart K v)) p,
+        ((p : ℕ) : completionAt K (finPart K v)) * z = x) →
+      ¬ ∃ z ∈ L, ((p : ℕ) : ℤ_[p]) • z = factorMk p v x := by
+    rintro x h ⟨z,hz,e⟩
+    change z ∈ (L : Set (Factor K p v)) at hz
+    rw [hL] at hz
+    obtain ⟨b,hb,rfl⟩ := hz
+    refine h ⟨b,hb, factorMk_injective p v hv ?_⟩
+    rw [map_mul,map_natCast]
+    rw [Nat.cast_smul_eq_nsmul, nsmul_eq_mul] at e
+    exact e
+  obtain ⟨g,hg,eq⟩ := Iut.primitive_lattice_aut p L hspan
+    (mem _ hu) (mem _ hy) (prim u pu) (prim y py)
+  rw [hL] at hg
+  exact ⟨g,hg,eq⟩
+end Iut.LocalConstruct
+end
+
+noncomputable section
+namespace Iut.LocalConstruct
+open NumberField
+open scoped TensorProduct Pointwise
+variable {K : Type*} [Field K] [NumberField K] {ι : Type} [Fintype ι] {p : Nat.Primes}
+  {c : ι → Place K} (hc : ∀ j, IsOver K p (c j))
+
+def moved (l : ι) (x : completionAt K (finPart K (c l))) :=
+   ⋃ φ ∈ tensorAut p c, φ '' (incl p c l _ (hW hc l) x • tensorLogShell p c)
+
+-- Generalizes incl_smul_tensorLogShell_subset from LANA to every verified depth.
+open Classical in
+theorem fit_subset (l : ι) (x : completionAt K (finPart K (c l))) (m : ℤ)
+    (fit : fits p _ x m) :
+    incl p c l (finPart K (c l)) (hW hc l) x • tensorLogShell p c ⊆
+      (((p : ℕ) : ℚ_[p]) ^ m) • tensorLogShell p c := by
+  set t : ℚ_[p] := ((p : ℕ) : ℚ_[p]) ^ m
+  have hfac : ∀ y ∈ Iut.logShell (completionAt K (finPart K (c l))) p,
+      ∃ y' ∈ Iut.logShell (completionAt K (finPart K (c l))) p,
+        factorMk p (c l) x * factorMk p (c l) y = t • factorMk p (c l) y' := by
+    intro y hy
+    obtain ⟨y',hy',e⟩ := fit y hy
+    refine ⟨y',hy',?_⟩
+    rw [← map_mul,e,map_mul,Algebra.smul_def,
+      algebraMap_factor_apply_of_isOver p (c l) (hc l)]
+    simp only [t,map_zpow₀,map_natCast]
+  -- span induction over `⊗𝓘`
+  rintro _ ⟨z, hz, rfl⟩
+  have key : ∀ z ∈ tensorLogShell p c,
+      incl p c l (finPart K (c l)) (hW hc l) x * z ∈ t • tensorLogShell p c := by
+    intro z hz
+    induction hz using Submodule.span_induction with
+    | mem z hz =>
+      obtain ⟨b, rfl⟩ := hz
+      obtain ⟨y, hy, hyb⟩ := (b l).2
+      obtain ⟨y', hy', hfy⟩ := hfac y hy
+      rw [incl_mul_tprod, ← hyb, hfy]
+      have hupd : Function.update (fun j => (b j : Factor K p (c j))) l
+          (t • factorMk p (c l) y') =
+          Function.update (Function.update (fun j => (b j : Factor K p (c j))) l
+            (factorMk p (c l) y')) l (t • (Function.update (fun j => (b j : Factor K p (c j))) l
+              (factorMk p (c l) y')) l) := by
+        simp
+      rw [hupd, MultilinearMap.map_update_smul, Function.update_eq_self]
+      refine ⟨_, Submodule.subset_span ⟨fun j => ⟨Function.update
+        (fun j => (b j : Factor K p (c j))) l (factorMk p (c l) y') j, ?_⟩, rfl⟩, rfl⟩
+      by_cases hj : j = l
+      · subst hj; rw [Function.update_self]; exact ⟨y', hy', rfl⟩
+      · rw [Function.update_of_ne hj]; exact (b j).2
+    | zero => rw [mul_zero]; exact ⟨0, (Submodule.span ℤ_[p] _).zero_mem, smul_zero _⟩
+    | add z₁ z₂ _ _ h₁ h₂ =>
+      obtain ⟨u₁, hu₁, e₁⟩ := h₁
+      obtain ⟨u₂, hu₂, e₂⟩ := h₂
+      refine ⟨u₁ + u₂, (Submodule.span ℤ_[p] _).add_mem hu₁ hu₂, ?_⟩
+      beta_reduce at e₁ e₂ ⊢
+      rw [smul_add, e₁, e₂, mul_add]
+    | smul r z _ hz' =>
+      obtain ⟨u, hu, e⟩ := hz'
+      refine ⟨r • u, (Submodule.span ℤ_[p] _).smul_mem r hu, ?_⟩
+      beta_reduce at e ⊢
+      rw [padicInt_smul_def, padicInt_smul_def, mul_smul_comm, ← e, smul_comm]
+  exact key z hz
+
+theorem move_generator (l : ι) (x : completionAt K (finPart K (c l))) (m : ℤ)
+    (fit : fits p _ x m) (greatest : ∀ n, fits p _ x n → n ≤ m)
+    (y : ∀ j, completionAt K (finPart K (c j)))
+    (hy0 : ∀ j, y j ≠ 0)
+    (hy : ∀ j, y j ∈ Iut.logShell (completionAt K (finPart K (c j))) p)
+    (hm : ∀ j, ∀ z ∈ Iut.logShell (completionAt K (finPart K (c j))) p, ‖z‖ ≤ ‖y j‖) :
+    (((p : ℕ) : ℚ_[p]) ^ m) • (∏ j, incl p c j _ (hW hc j) (y j)) ∈ moved hc l x := by
+  classical
+  obtain ⟨z,hz,u,hu,eq,pu⟩ := primitive_at_depth fit greatest
+  obtain ⟨g,hg,gu⟩ := primitive_move (hc l) hu (hy l) pu
+    (max_primitive (hres hc l) (hy0 l) (hm l))
+  let G : ∀ j, Factor K p (c j) ≃ₗ[ℚ_[p]] Factor K p (c j) :=
+    Function.update (fun j => LinearEquiv.refl ℚ_[p] (Factor K p (c j))) l g
+  have hG : ∀ j, G j ∈ factorAut p (c j) := by
+    intro j
+    by_cases hj : j = l
+    · subst j; simpa [G] using hg
+    · simp [G,Function.update_of_ne hj,factorAut]
+  let b := fun j => factorMk p (c j) (y j)
+  let d : ∀ j, Factor K p (c j) := Function.update b l (factorMk p (c l) z)
+  have hd : PiTensorProduct.tprod ℚ_[p] d ∈ tensorLogShell p c := by
+    refine Submodule.subset_span ⟨fun j => ⟨d j, ?_⟩,rfl⟩
+    by_cases hj : j = l
+    · subst j; simp only [d, Function.update_self]; exact ⟨z,hz,rfl⟩
+    · simp only [d, Function.update_of_ne hj]; exact ⟨y j,hy j,rfl⟩
+  refine Set.mem_iUnion₂.mpr ⟨⇑(PiTensorProduct.congr G),⟨G,hG,rfl⟩,
+    incl p c l _ (hW hc l) x * PiTensorProduct.tprod ℚ_[p] d,⟨_,hd,rfl⟩,?_⟩
+  let t := ((p : ℕ) : ℚ_[p]) ^ m
+  have hxu : factorMk p (c l) x * d l = t • factorMk p (c l) u := by
+    rw [show d l = factorMk p (c l) z from Function.update_self _ _ _,← map_mul,eq,map_mul,
+      Algebra.smul_def,algebraMap_factor_apply_of_isOver p (c l) (hc l)]
+    simp only [t,map_zpow₀,map_natCast]
+  rw [incl_mul_tprod,hxu,PiTensorProduct.congr_tprod,prod_incl_eq_tprod hc]
+  have he : (fun j => G j (Function.update d l (t • factorMk p (c l) u) j)) =
+      Function.update b l (t • b l) := by
+    funext j
+    by_cases hj : j = l
+    · subst j; simp only [G,Function.update_self,map_smul,gu,b]
+    · simp [G,d,Function.update_of_ne hj]
+  rw [he,MultilinearMap.map_update_smul,Function.update_eq_self]
+end Iut.LocalConstruct
+end
+
+noncomputable section
+namespace Iut.LocalConstruct
+open NumberField
+open scoped TensorProduct Pointwise
+variable {K : Type*} [Field K] [NumberField K] {ι : Type} [Fintype ι] {p : Nat.Primes}
+  {c : ι → Place K} (hc : ∀ j, IsOver K p (c j))
+
+/-- The orbit hull is exactly the maximal common integral shift of the shell hull. -/
+theorem exact_hull (l : ι) (x : completionAt K (finPart K (c l))) (m : ℤ)
+    (fit : fits p _ x m) (greatest : ∀ n, fits p _ x n → n ≤ m) :
+    LocalTheory.leastHull (.finite p) c (moved hc l x) =
+      incl p c l _ (hW hc l) (((p : ℕ) : completionAt K (finPart K (c l)))^m) •
+      LocalTheory.leastHull (.finite p) c (tensorLogShell p c) := by
+  classical
+  choose y hy hy0 hm hrad using fun j =>
+    exists_isGreatest_logShellRadius (K:=K) (p:=p) (hres hc j)
+  let Y := ∏ j, incl p c j (finPart K (c j)) (hW hc j) (y j)
+  let t := ((p : ℕ) : ℚ_[p]) ^ m
+  let b : Tensor K (.finite p) c := incl p c l _ (hW hc l) (((p:ℕ) : completionAt K (finPart K (c l)))^m)
+  have hb : b = algebraMap ℚ_[p] (Tensor K (.finite p) c) t := by
+    rw [← incl_padicEmb hc l t]
+    simp only [b,t,map_zpow₀,map_natCast]
+  have hbu : IsUnit b := isUnit_incl p c l _ _ _ (zpow_ne_zero _ (by exact_mod_cast p.2.ne_zero))
+  have hY : IsUnit Y := isUnit_prod_incl _ (hW hc) y hy0
+  have he := leastHull_tensorLogShell_eq hc y hy0 hy hm
+  have hsub : tensorLogShell p c ⊆ Y • integralAt (.finite p) c := by
+    rw [← show LocalTheory.leastHull (.finite p) c (tensorLogShell p c) = Y • integralAt (.finite p) c from he]
+    exact LocalTheory.subset_leastHull (LocalTheory.shell_admissible p c)
+  rw [he,smul_smul]
+  refine LocalTheory.leastHull_eq (hbu.mul hY) ?_ ?_
+  · refine Set.iUnion₂_subset fun φ hφ => ?_
+    have him := Set.image_mono (f:=φ) (fit_subset hc l x m fit)
+    rw [image_smul_tensorLogShell (tensorAut_subset_latticeAut p c hφ)] at him
+    intro r hr
+    obtain ⟨s,hs,rfl⟩ := him hr
+    obtain ⟨q,hq,rfl⟩ := hsub hs
+    refine ⟨q,hq,?_⟩
+    change (b*Y)*q = t • (Y*q)
+    rw [hb, Algebra.smul_def, mul_assoc]
+  · intro a _ ha
+    have hg : b*Y ∈ moved hc l x := by
+      rw [hb,← Algebra.smul_def]
+      exact move_generator hc l x m fit greatest y hy0 hy hm
+    obtain ⟨o,ho,e⟩ := ha hg
+    change a * o = b*Y at e
+    rintro _ ⟨r,hr,rfl⟩
+    refine ⟨o*r,mul_mem_integral p c ho hr,?_⟩
+    change a * (o*r) = (b*Y)*r
+    rw [← mul_assoc,e]
+
+theorem vol_shift (l : ι) (x : completionAt K (finPart K (c l))) (hx : x ≠ 0) :
+    componentVol (.finite p) c (incl p c l _ (hW hc l) x •
+      LocalTheory.leastHull (.finite p) c (tensorLogShell p c)) =
+    componentVol (.finite p) c (LocalTheory.leastHull (.finite p) c (tensorLogShell p c)) -
+      ordp K _ x * Real.log p := by
+  classical
+  choose y hy hy0 hm hrad using fun j =>
+    exists_isGreatest_logShellRadius (K:=K) (p:=p) (hres hc j)
+  let W j := finPart K (c j)
+  have hWi : ∀ j,c j=Place.finite (W j) := hW hc
+  let Y := ∏ j, incl p c j (W j) (hWi j) (y j)
+  have ha : incl p c l (W l) (hWi l) x * Y = ∏ j, incl p c j (W j) (hWi j)
+      (Function.update y l (x * y l) j) := by
+    rw [prod_incl_update, map_mul]
+    unfold Y
+    rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ l), mul_assoc]
+  have hB0 := update_ne_zero W y hy0 l _ (mul_ne_zero hx (hy0 l))
+  rw [leastHull_tensorLogShell_eq hc y hy0 hy hm,smul_smul,ha]
+  change componentVol (.finite p) c (_ • integral p c) =
+      componentVol (.finite p) c (_ • integral p c) - _
+  rw [componentVol_prod_incl_smul_integral hc W hWi _ hB0,
+    componentVol_prod_incl_smul_integral hc W hWi _ hy0,sum_ordp_update,ordp_mul _ _ _ hx (hy0 l)]
+  ring
+
+/-- Exact excess over the hull scaled by x, without summing over automorphisms. -/
+theorem orbit_excess (l : ι) (x : completionAt K (finPart K (c l))) (hx : x ≠ 0)
+    (m : ℤ) (fit : fits p _ x m) (greatest : ∀ n, fits p _ x n → n ≤ m) :
+    componentVol (.finite p) c (LocalTheory.leastHull (.finite p) c (moved hc l x)) -
+    componentVol (.finite p) c (incl p c l _ (hW hc l) x •
+      LocalTheory.leastHull (.finite p) c (tensorLogShell p c)) =
+    (ordp K _ x - (m : ℝ)) * Real.log p := by
+  have he : ordp K (finPart K (c l)) (((p : ℕ) : completionAt K (finPart K (c l))) ^ m) = m := by
+    rw [← hres hc l, ordp_zpow_residueChar]
+  rw [exact_hull hc l x m fit greatest,
+    vol_shift hc l _ (zpow_ne_zero _ (by exact_mod_cast p.2.ne_zero)), vol_shift hc l x hx, he]
+  ring
+
+end Iut.LocalConstruct
+end
+
+/-!
+# Nonintegral valuations at bad places
+
+At a bad place the normalized valuation of the chosen root is
+qOrder / (2 ℓ e). The coprimality condition on the initial Θ-data keeps
+the factor ℓ in the denominator after multiplication by any n prime to ℓ.
+-/
+
+namespace Iut.InitialThetaData
+
+open NumberField
+
+universe u
+
+variable (D : InitialThetaData.{u})
+
+/-- In particular one may take n = j² whenever ℓ does not divide j. -/
+theorem not_integer_mul_ordp_qroot_of_bad (v : FinitePlace D.Kt)
+    (hv : IsBadK D v) (n : ℕ) (hn : Nat.Coprime D.ℓ n) :
+    ¬ ∃ m : ℤ, (m : ℝ) = (n : ℝ) * ordp D.Kt v (D.qroot v) := by
+  obtain ⟨w, hw, hvw⟩ := exists_liesOver_of_isBadPlace D.E D.prime.torsionField hv
+  have hprime : Nat.Prime D.ℓ := D.prime.ℓ_prime
+  have hcop : Nat.Coprime D.ℓ (n * D.qOrder w hw) :=
+    Nat.Coprime.mul_right hn (D.coprime_qOrder w hw)
+  have hℓ : (D.ℓ : ℝ) ≠ 0 := by exact_mod_cast hprime.ne_zero
+  have he : (ramIdx D.F w : ℝ) ≠ 0 := by exact_mod_cast (ramIdx_pos' w).ne'
+  have hden : (2 * (D.ℓ : ℝ) * ramIdx D.F w) ≠ 0 :=
+    mul_ne_zero (mul_ne_zero two_ne_zero hℓ) he
+  rintro ⟨m, hm⟩
+  rw [D.ordp_qroot v w hvw hw, ← mul_div_assoc, eq_div_iff hden] at hm
+  have heq : (n : ℝ) * D.qOrder w hw =
+      (D.ℓ : ℝ) * ((m : ℝ) * 2 * ramIdx D.F w) := by
+    rw [← hm]
+    ring
+  have hd : (D.ℓ : ℤ) ∣ (n : ℤ) * D.qOrder w hw := by
+    refine ⟨m * 2 * ramIdx D.F w, ?_⟩
+    exact_mod_cast heq
+  apply (hprime.coprime_iff_not_dvd.mp hcop)
+  exact_mod_cast hd
+
+/-- Every initial Θ-datum has a section place with nonintegral root valuation. -/
+theorem exists_noninteger_ordp_qroot_sect :
+    ∃ (p : Nat.Primes) (w : LocalTheory.Fiber D.Fmod (.finite p)),
+      ¬ ∃ m : ℤ, (m : ℝ) = ordp D.Kt (LocalTheory.sectPlace D.placeSect w)
+        (D.qroot (LocalTheory.sectPlace D.placeSect w)) := by
+  obtain ⟨u, hu⟩ := D.global.bad_nonempty
+  let p : Nat.Primes := ⟨residueChar u, Iut.residueChar_prime u⟩
+  let w : LocalTheory.Fiber D.Fmod (.finite p) := ⟨Place.finite u, rfl⟩
+  have hv : IsBadK D (D.V.sectFin u) := ⟨u, hu, D.V.sectFin_liesOver u⟩
+  refine ⟨p, w, ?_⟩
+  change ¬ ∃ m : ℤ, (m : ℝ) = ordp D.Kt (D.V.sectFin u) (D.qroot (D.V.sectFin u))
+  simpa only [Nat.cast_one, one_mul] using
+    (D.not_integer_mul_ordp_qroot_of_bad (D.V.sectFin u) hv 1 (Nat.coprime_one_right _))
+
+end Iut.InitialThetaData
+
+noncomputable section
+namespace Iut.WallEquiv
+open Wall LocalTheory NumberField
+open scoped Pointwise
+variable (D : InitialThetaData) (i : Fin (nC D)) (p : Nat.Primes)
+
+def rootRate (w : Fiber D.Fmod (.finite p)) : ℝ :=
+  ordp D.Kt (sectPlace D.placeSect w) (D.qroot (sectPlace D.placeSect w) ^ (i.val+1)^2)
+
+def rootFits (w : Fiber D.Fmod (.finite p)) (m : ℤ) : Prop :=
+  LocalConstruct.fits p (sectPlace D.placeSect w) (D.qroot (sectPlace D.placeSect w) ^ (i.val+1)^2) m
+
+theorem rootDepth_exists (w : Fiber D.Fmod (.finite p)) :
+    ∃ m : ℤ, rootFits D i p w m ∧ ∀ n, rootFits D i p w n → n ≤ m :=
+  LocalConstruct.depth_exists (residueChar_sectPlace D.placeSect w)
+    (pow_ne_zero _ (D.qroot_ne_zero _))
+
+def rootDepth (w : Fiber D.Fmod (.finite p)) : ℤ :=
+  (rootDepth_exists D i p w).choose
+
+theorem rootDepth_le (w : Fiber D.Fmod (.finite p)) :
+    (rootDepth D i p w : ℝ) ≤ rootRate D i p w :=
+  LocalConstruct.fits_bound (residueChar_sectPlace D.placeSect w)
+    (pow_ne_zero _ (D.qroot_ne_zero _)) (rootDepth_exists D i p w).choose_spec.1
+
+theorem excess_at {K : Type*} [Field K] [NumberField K] {ι : Type} [Fintype ι]
+    {C : ι → Place K} (hc : ∀ j, LocalConstruct.IsOver K p (C j)) (l : ι)
+    (w : FinitePlace K) (hw : C l = Place.finite w) (x : completionAt K w) (hx : x ≠ 0)
+    (m : ℤ) (hf : LocalConstruct.fits p w x m) (hg : ∀ n, LocalConstruct.fits p w x n → n ≤ m) :
+    componentVol K (.finite p) C (leastHull (.finite p) C
+      (⋃ φ ∈ indAut K (.finite p) C, φ '' (incl K p C l w hw x • shell K p C))) -
+    componentVol K (.finite p) C (incl K p C l w hw x • leastHull (.finite p) C (shell K p C)) =
+      (ordp K w x - (m : ℝ)) * Real.log p := by
+  obtain rfl : w = LocalConstruct.finPart K (C l) := LocalConstruct.eq_finPart hw
+  exact LocalConstruct.orbit_excess hc l x hx m hf hg
+
+theorem ind2Term_exact
+    (c : InitialThetaData.Lab (nC D) i → Fiber D.Fmod (.finite p)) :
+    ind2Term D i p c =
+    (rootRate D i p (c (InitialThetaData.distinguished (nC D) i)) -
+      (rootDepth D i p (c (InitialThetaData.distinguished (nC D) i)) : ℝ)) * Real.log p := by
+  let l := InitialThetaData.distinguished (nC D) i
+  let C := LocalTheory.tuple D.placeSect (.finite p) c
+  let w := sectPlace D.placeSect (c l)
+  let x := D.qroot w ^ (i.val+1)^2
+  have hc : ∀ j, LocalConstruct.IsOver D.Kt p (C j) := tuple_isOver D.placeSect p c
+  have he : D.thetaComponent (nC D) i (.finite p) c = D.thetaFinite (nC D) i p c := rfl
+  unfold ind2Term
+  rw [he, D.thetaFinite_eq]
+  have hs := (rootDepth_exists D i p (c l)).choose_spec
+  exact excess_at p hc l w (tuple_finite D.placeSect c l) x (pow_ne_zero _ (D.qroot_ne_zero _))
+    (rootDepth D i p (c l)) hs.1 hs.2
+
+theorem rootRate_not_integer (w : Fiber D.Fmod (.finite p))
+    (hv : IsBadK D (sectPlace D.placeSect w)) :
+    ¬ ∃ m : ℤ, (m : ℝ) = rootRate D i p w := by
+  unfold rootRate
+  rw [ordp_pow']
+  apply D.not_integer_mul_ordp_qroot_of_bad _ hv
+  apply Nat.Coprime.pow_right
+  apply D.prime.ℓ_prime.coprime_iff_not_dvd.mpr
+  apply Nat.not_dvd_of_pos_of_lt (Nat.succ_pos _)
+  have hi := i.isLt
+  change i.val + 1 < D.ℓ
+  unfold nC at hi
+  omega
+end Iut.WallEquiv
+end
+
+noncomputable section
+namespace Iut.WallEquiv
+open Wall LocalTheory NumberField
+variable (D : InitialThetaData.{0}) (i : Fin (nC D)) (p : Nat.Primes)
+
+theorem depth_zero_of_good (w : Fiber D.Fmod (.finite p))
+    (hv : ¬ IsBadK D (sectPlace D.placeSect w)) :
+    rootRate D i p w = 0 ∧ rootDepth D i p w = 0 := by
+  have h : D.qroot (sectPlace D.placeSect w) = 1 := qrootOf_of_not D hv
+  have h0 : rootRate D i p w = 0 := by simp [rootRate,h,ordp]
+  refine ⟨h0, le_antisymm ?_ ?_⟩
+  · have hle := rootDepth_le D i p w
+    rw [h0] at hle
+    exact_mod_cast hle
+  · apply (rootDepth_exists D i p w).choose_spec.2
+    intro z hz
+    exact ⟨z,hz,by rw [h,one_pow,zpow_zero]⟩
+
+theorem ind2Term_lower
+    (c : InitialThetaData.Lab (nC D) i → Fiber D.Fmod (.finite p)) :
+    Int.fract (rootRate D i p (c (InitialThetaData.distinguished _ i))) * Real.log p ≤
+      ind2Term D i p c := by
+  rw [ind2Term_exact]
+  apply mul_le_mul_of_nonneg_right _ (Real.log_pos (by exact_mod_cast p.2.one_lt)).le
+  unfold Int.fract
+  exact sub_le_sub_left (Int.cast_le.mpr (Int.le_floor.mpr (rootDepth_le D i p _))) _
+
+/-- Only the distinguished factor matters, even for mixed tuples over a bad characteristic. -/
+theorem ind2Term_pos_iff_bad
+    (c : InitialThetaData.Lab (nC D) i → Fiber D.Fmod (.finite p)) :
+    0 < ind2Term D i p c ↔
+      IsBadK D (sectPlace D.placeSect (c (InitialThetaData.distinguished _ i))) := by
+  let w := c (InitialThetaData.distinguished (nC D) i)
+  constructor
+  · intro h
+    by_contra hv
+    obtain ⟨h1,h2⟩ := depth_zero_of_good D i p w hv
+    rw [ind2Term_exact,h1,h2] at h
+    simp at h
+  · intro hv
+    refine lt_of_lt_of_le (mul_pos ?_ (Real.log_pos (by exact_mod_cast p.2.one_lt)))
+      (ind2Term_lower D i p c)
+    exact Int.fract_pos.mpr fun e => rootRate_not_integer D i p w hv ⟨_,e.symm⟩
+
+theorem gapHullAt_single :
+    gapHullAt D i (.finite p) =
+    ∑ w : Fiber D.Fmod (.finite p), weight D.Fmod (.finite p) w *
+      ((rootRate D i p w - (rootDepth D i p w : ℝ)) * Real.log p) := by
+  classical
+  rw [gapHullAt]
+  simp_rw [ind2Term_exact]
+  exact sum_prod_tuple_mul_coord (weight D.Fmod (.finite p)) (weight_sum_one D.Fmod _)
+    (fun w => (rootRate D i p w - (rootDepth D i p w : ℝ)) * Real.log p)
+    (InitialThetaData.distinguished _ i)
+
+theorem gapHullAt_pos_of_bad (w : Fiber D.Fmod (.finite p))
+    (hv : IsBadK D (sectPlace D.placeSect w)) :
+    0 < gapHullAt D i (.finite p) := by
+  let c : InitialThetaData.Lab (nC D) i → Fiber D.Fmod (.finite p) := fun _ => w
+  rw [gapHullAt]
+  have hn : ∀ d : InitialThetaData.Lab (nC D) i → Fiber D.Fmod (.finite p),
+      0 ≤ tupleWeight (.finite p) d * ind2Term D i p d :=
+    fun d => mul_nonneg (Finset.prod_nonneg fun _ _ => (weight_pos _ _ _).le)
+      (ind2Term_nonneg D i p d)
+  exact (mul_pos (show 0 < tupleWeight (.finite p) c from
+    Finset.prod_pos fun _ _ => weight_pos _ _ _) ((ind2Term_pos_iff_bad D i p c).mpr hv)).trans_le
+    (Finset.single_le_sum (fun d _ => hn d) (Finset.mem_univ c))
+
+/-- Strictness of the hull gap, at every admissible initial datum. -/
+theorem gap_pos : 0 < gap D := by
+  obtain ⟨u, hu⟩ := D.global.bad_nonempty
+  let q : Nat.Primes := ⟨residueChar u, Iut.residueChar_prime u⟩
+  let w : Fiber D.Fmod (.finite q) := ⟨Place.finite u, rfl⟩
+  have hv : IsBadK D (sectPlace D.placeSect w) := ⟨u, hu, D.V.sectFin_liesOver u⟩
+  rw [gap_eq]
+  refine div_pos (Finset.sum_pos (fun j _ => ?_) ⟨⟨0, nC_pos D⟩, Finset.mem_univ _⟩)
+    (by exact_mod_cast nC_pos D)
+  exact (gapHullAt_pos_of_bad D j q w hv).trans_le
+    (single_le_finsum _ (finite_support_gapHullAt D j) (gapHullAt_nonneg D j))
+
+end Iut.WallEquiv
+end
+
+noncomputable section
+namespace Iut.WallEquiv
+open Wall LocalTheory NumberField
+variable (D : InitialThetaData.{0})
+
+/-- The remaining weighted integer shifts after the valuation terms cancel. -/
+def depthAt (i : Fin (nC D)) : RationalPlace → ℝ
+  | .finite p => ∑ w : Fiber D.Fmod (.finite p),
+      weight D.Fmod (.finite p) w * ((rootDepth D i p w : ℝ) * Real.log p)
+  | .infinite => 0
+
+def meanDepth : ℝ :=
+  (∑ i : Fin (nC D), ∑ᶠ v, depthAt D i v) / nC D
+
+theorem depthAt_eq (i : Fin (nC D)) (v : RationalPlace) :
+    depthAt D i v =
+    -((vol D.placeSect (nC D)).packetVol i v ((lgp D (integralRegion D) i).region v)) -
+      gapHullAt D i v := by
+  rcases v with p | _
+  · rw [depthAt, packetVol_lgp_integral_finite, gapHullAt_single, D.logQAt_eq_sect]
+    have hℓ : (D.ℓ : ℝ) ≠ 0 := by exact_mod_cast D.prime.ℓ_prime.ne_zero
+    rw [eq_sub_iff_add_eq, ← Finset.sum_add_distrib]
+    have he : ∀ w : Fiber D.Fmod (.finite p),
+        weight D.Fmod (.finite p) w * ((rootDepth D i p w : ℝ) * Real.log p) +
+        weight D.Fmod (.finite p) w * ((rootRate D i p w - (rootDepth D i p w : ℝ)) * Real.log p) =
+        (((i.val+1 : ℕ) : ℝ)^2 * Real.log p) * (weight D.Fmod (.finite p) w *
+          ordp D.Kt (sectPlace D.placeSect w) (D.qroot (sectPlace D.placeSect w))) := by
+      intro w
+      rw [rootRate, ordp_pow', Nat.cast_pow]
+      ring
+    rw [Finset.sum_congr rfl (fun w _ => he w), ← Finset.mul_sum]
+    field_simp
+  · have h := (vol D.placeSect (nC D)).packetVol_integral i .infinite
+    change 0 = -((vol D.placeSect (nC D)).packetVol i .infinite _) - 0
+    rw [show (vol D.placeSect (nC D)).packetVol i .infinite
+      ((lgp D (integralRegion D) i).region .infinite) = 0 from h]
+    ring
+
+theorem depthAt_zero (i : Fin (nC D)) (p : Nat.Primes) (h : (p : ℕ) ∉ D.badChars) :
+    depthAt D i (.finite p) = 0 := by
+  rw [depthAt_eq, gapHullAt_eq_zero D i p h, packetVol_lgp_integral_finite, logQAt_eq_zero D p h]
+  ring
+
+theorem finite_support_depthAt (i : Fin (nC D)) : (Function.support (depthAt D i)).Finite := by
+  have hf := (vol D.placeSect (nC D)).finite_support_packetVol (lgp D (integralRegion D) i)
+  refine (hf.union (finite_support_gapHullAt D i)).subset ?_
+  intro v hv
+  by_contra hn
+  simp only [Set.mem_union,Function.mem_support,not_or,not_not] at hn
+  exact hv (by rw [depthAt_eq,hn.1,hn.2]; ring)
+
+theorem meanDepth_eq :
+    meanDepth D = sFactor (nC D) * D.qPilot.absLogQ - gap D := by
+  rw [← neg_neg (sFactor _ * _), ← logVol_lgp_integral, gap_eq]
+  unfold meanDepth logVol LogVolumeData.processionVol
+  change _ = -( (∑ i : Fin (nC D), (vol D.placeSect (nC D)).globalVol (lgp D (integralRegion D) i)) / (nC D : ℝ)) - _
+  rw [← neg_div, ← sub_div, ← Finset.sum_neg_distrib, ← Finset.sum_sub_distrib]
+  refine congrArg₂ (· / ·) (Finset.sum_congr rfl fun i _ => ?_) rfl
+  unfold LogVolumeData.globalVol
+  rw [← finsum_neg_distrib]
+  have hf := (vol D.placeSect (nC D)).finite_support_packetVol (lgp D (integralRegion D) i)
+  refine Eq.trans ?_ (finsum_sub_distrib (Function.HasFiniteSupport.neg hf)
+    (finite_support_gapHullAt D i))
+  exact finsum_congr fun v => depthAt_eq D i v
+
+theorem rhs_eq_container_sub_meanDepth :
+    (concreteVariantData D).rhsData.rhs = logVol D (hullOf D (vcI D)) - meanDepth D := by
+  rw [meanDepth_eq, gap_eq_rhs_add]
+  ring
+
+theorem variant_iff_depth :
+    Corollary312Variant (concreteVariantData D) ↔
+      meanDepth D ≤ logVol D (hullOf D (vcI D)) + D.qPilot.absLogQ := by
+  rw [variant_iff_le_rhs, rhs_eq_container_sub_meanDepth]
+  constructor <;> intro h <;> linarith
+
+theorem variant_of_break_even
+    (h : (sFactor (nC D) - 1) * D.qPilot.absLogQ ≤ logVol D (hullOf D (vcI D))) :
+    -D.qPilot.absLogQ < (concreteVariantData D).rhsData.rhs := by
+  linarith only [gap_eq_rhs_add D, gap_pos D, h]
+
+end Iut.WallEquiv
+end
+
+noncomputable section
+namespace Iut.WallEquiv
+open Wall LocalTheory NumberField
+variable (D : InitialThetaData.{0}) (i : Fin (nC D)) (p : Nat.Primes)
+
+/-- The interval uses only a valuation, the residue characteristic and the ramification index. -/
+theorem rootDepth_bounds (w : Fiber D.Fmod (.finite p)) :
+    let e := ramIdx D.Kt (sectPlace D.placeSect w)
+    ⌊rootRate D i p w - (logLatticeA p e + logLatticeB p e)⌋ ≤ rootDepth D i p w ∧
+    rootDepth D i p w ≤ ⌊rootRate D i p w⌋ := by
+  refine ⟨?_,Int.le_floor.mpr (rootDepth_le D i p w)⟩
+  apply (rootDepth_exists D i p w).choose_spec.2
+  have fit : ∀ (v : FinitePlace D.Kt) (x : completionAt D.Kt v) (_ : x ≠ 0)
+      (_ : residueChar v = p),
+      LocalConstruct.fits p v x ⌊ordp D.Kt v x - (logLatticeA p (ramIdx D.Kt v) +
+        logLatticeB p (ramIdx D.Kt v))⌋ := by
+    intro v x hx hv
+    unfold LocalConstruct.fits
+    rw [← hv]
+    exact fun z hz => LocalConstruct.exists_mul_mem_logShell v hx hz
+  exact fit _ _ (pow_ne_zero _ (D.qroot_ne_zero _)) (residueChar_sectPlace D.placeSect w)
+
+theorem rootDepth_eq_floor (w : Fiber D.Fmod (.finite p))
+    (hp : (p : ℕ) ≠ 2) (he : ramIdx D.Kt (sectPlace D.placeSect w) ≤ (p : ℕ) - 2) :
+    rootDepth D i p w = ⌊rootRate D i p w⌋ := by
+  obtain ⟨hl,hu⟩ := rootDepth_bounds D i p w
+  rw [logLatticeA_add_B_eq_zero hp (ramIdx_pos' _) he, sub_zero] at hl
+  exact le_antisymm hu hl
+
+theorem ind2Term_tame
+    (c : InitialThetaData.Lab (nC D) i → Fiber D.Fmod (.finite p))
+    (hp : (p : ℕ) ≠ 2)
+    (he : ramIdx D.Kt (sectPlace D.placeSect (c (InitialThetaData.distinguished _ i))) ≤
+      (p : ℕ) - 2) :
+    ind2Term D i p c =
+      Int.fract (rootRate D i p (c (InitialThetaData.distinguished _ i))) * Real.log p := by
+  rw [ind2Term_exact, rootDepth_eq_floor D i p _ hp he]
+  rfl
+
+theorem rootDepth_zero_of_small (w : Fiber D.Fmod (.finite p))
+    (hp : (p : ℕ) ≠ 2) (he : ramIdx D.Kt (sectPlace D.placeSect w) ≤ (p : ℕ) - 2)
+    (hs : rootRate D i p w < 1) : rootDepth D i p w = 0 := by
+  rw [rootDepth_eq_floor D i p w hp he]
+  exact Int.floor_eq_zero_iff.mpr ⟨D.ordp_pow_nonneg _ _,hs⟩
+
+end Iut.WallEquiv
+end
+
+noncomputable section
+namespace Iut.WallEquiv
+open Wall LocalTheory NumberField
+variable (D : InitialThetaData.{0})
+
+abbrev DepthTable := ∀ (_ : Fin (nC D)) (p : Nat.Primes), Fiber D.Fmod (.finite p) → ℤ
+
+/-- A finite sum, indexed only by the bad characteristics and the places over them. -/
+def totalShift (f : DepthTable D) : ℝ :=
+  (∑ i : Fin (nC D), ∑ q ∈ D.badChars.attach,
+    let p : Nat.Primes := ⟨q.val, D.badChars_prime _ q.property⟩
+    ∑ w : Fiber D.Fmod (.finite p),
+      weight D.Fmod (.finite p) w * ((f i p w : ℝ) * Real.log p)) / nC D
+
+theorem meanDepth_finite : meanDepth D = totalShift D (rootDepth D) := by
+  classical
+  refine congrArg₂ (· / ·) (Finset.sum_congr rfl fun i _ => ?_) rfl
+  have hs : Function.support (depthAt D i) ⊆ ↑(badPrimePlaces D) := by
+    intro v hv
+    rcases v with p | _
+    · by_contra h
+      apply hv
+      apply depthAt_zero
+      intro hp
+      apply h
+      simp only [badPrimePlaces, Finset.coe_image, Set.mem_image, Finset.mem_coe,
+        Finset.mem_attach, true_and, Subtype.exists]
+      exact ⟨p,hp,rfl⟩
+    · exact absurd rfl hv
+  rw [finsum_eq_sum_of_support_subset _ hs, badPrimePlaces, Finset.sum_image]
+  · rfl
+  · intro p _ q _ h
+    have he := congrArg Subtype.val (RationalPlace.finite.inj h)
+    exact Subtype.ext he
+
+theorem totalShift_mono {f g : DepthTable D} (h : ∀ i p w, f i p w ≤ g i p w) :
+    totalShift D f ≤ totalShift D g := by
+  unfold totalShift
+  apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
+  refine Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun q _ => ?_
+  let p : Nat.Primes := ⟨q.val, D.badChars_prime _ q.property⟩
+  exact Finset.sum_le_sum fun w _ =>
+    mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (Int.cast_le.mpr (h i p w))
+      (Real.log_pos (by exact_mod_cast p.2.one_lt)).le) (weight_pos _ _ _).le
+
+def highDepth : DepthTable D := fun i p w => ⌊rootRate D i p w⌋
+open scoped Classical in
+def lowDepth : DepthTable D := fun i p w =>
+  if IsBadK D (sectPlace D.placeSect w) then
+    let e := ramIdx D.Kt (sectPlace D.placeSect w)
+    ⌊rootRate D i p w - (logLatticeA p e + logLatticeB p e)⌋
+  else 0
+
+theorem meanDepth_bounds :
+    totalShift D (lowDepth D) ≤ meanDepth D ∧ meanDepth D ≤ totalShift D (highDepth D) := by
+  rw [meanDepth_finite]
+  refine ⟨totalShift_mono D ?_, totalShift_mono D fun i p w => (rootDepth_bounds D i p w).2⟩
+  intro i p w
+  unfold lowDepth
+  split
+  · exact (rootDepth_bounds D i p w).1
+  · rename_i hv
+    exact (depth_zero_of_good D i p w hv).2.ge
+
+theorem variant_of_floor_bound
+    (h : totalShift D (highDepth D) ≤ logVol D (hullOf D (vcI D)) + D.qPilot.absLogQ) :
+    Corollary312Variant (concreteVariantData D) :=
+  (variant_iff_depth D).mpr ((meanDepth_bounds D).2.trans h)
+
+theorem not_variant_of_lower_bound
+    (h : logVol D (hullOf D (vcI D)) + D.qPilot.absLogQ < totalShift D (lowDepth D)) :
+    ¬ Corollary312Variant (concreteVariantData D) :=
+  fun hv => (not_le.mpr h) ((meanDepth_bounds D).1.trans ((variant_iff_depth D).mp hv))
+
+end Iut.WallEquiv
+end
+
+namespace Iut.WallEquiv
+open Wall LocalTheory NumberField
+variable (D : InitialThetaData.{0}) (i : Fin (nC D)) (p : Nat.Primes)
+
+/-- The sign of the weighted packet, as opposed to the sign at a single tuple. -/
+theorem gapHullAt_pos_iff_badChar :
+    0 < gapHullAt D i (.finite p) ↔ (p : ℕ) ∈ D.badChars := by
+  classical
+  constructor
+  · intro h
+    by_contra hgood
+    exact h.ne' (gapHullAt_eq_zero D i p hgood)
+  · intro hp
+    obtain ⟨a,ha,hchar⟩ := Finset.mem_image.mp hp
+    obtain ⟨u,hu,hau⟩ := D.bad_finite.mem_toFinset.mp ha
+    have eq : (⟨residueChar u, Iut.residueChar_prime u⟩ : Nat.Primes) = p :=
+      Subtype.ext ((residueChar_eq_of_liesOver hau).symm.trans hchar)
+    subst p
+    exact gapHullAt_pos_of_bad D i _ ⟨Place.finite u,rfl⟩ ⟨u,hu,D.V.sectFin_liesOver u⟩
+
+theorem variant_iff_finite :
+    Corollary312Variant (concreteVariantData D) ↔
+    totalShift D (rootDepth D) ≤ logVol D (hullOf D (vcI D)) + D.qPilot.absLogQ := by
+  rw [variant_iff_depth, meanDepth_finite]
+
+end Iut.WallEquiv
+
+-- Dependency audit
+#print axioms Iut.LocalConstruct.componentVol_lt_of_ssubset_finite
+#print axioms Iut.LocalTheory.componentVol_leastHull_lt_of_ssubset
+#print axioms Iut.WallEquiv.ind2Term_pos_of_witness
+#print axioms Iut.WallEquiv.ind2Term_pos_iff_exists_indAut
+#print axioms Iut.primitive_lattice_aut
+#print axioms Iut.LocalConstruct.instAlgebraPadicIntFactor
+#print axioms Iut.LocalConstruct.instIsScalarTowerPadicIntFactor
+#print axioms Iut.LocalConstruct.instIsTorsionFreePadicIntFactor
+#print axioms Iut.LocalConstruct.exists_factorLogShell_submodule
+#print axioms Iut.LocalConstruct.factorLogShell_fg
+#print axioms Iut.LocalConstruct.span_factorLogShell_eq_top
+#print axioms Iut.LocalConstruct.exists_factorLogShell_lattice
+#print axioms Iut.LocalConstruct.fits_bound
+#print axioms Iut.LocalConstruct.depth_exists
+#print axioms Iut.LocalConstruct.primitive_at_depth
+#print axioms Iut.LocalConstruct.max_primitive
+#print axioms Iut.LocalConstruct.primitive_move
+#print axioms Iut.LocalConstruct.fit_subset
+#print axioms Iut.LocalConstruct.move_generator
+#print axioms Iut.LocalConstruct.exact_hull
+#print axioms Iut.LocalConstruct.vol_shift
+#print axioms Iut.LocalConstruct.orbit_excess
+#print axioms Iut.InitialThetaData.not_integer_mul_ordp_qroot_of_bad
+#print axioms Iut.InitialThetaData.exists_noninteger_ordp_qroot_sect
+#print axioms Iut.WallEquiv.rootDepth_exists
+#print axioms Iut.WallEquiv.rootDepth_le
+#print axioms Iut.WallEquiv.excess_at
+#print axioms Iut.WallEquiv.ind2Term_exact
+#print axioms Iut.WallEquiv.rootRate_not_integer
+#print axioms Iut.WallEquiv.depth_zero_of_good
+#print axioms Iut.WallEquiv.ind2Term_lower
+#print axioms Iut.WallEquiv.ind2Term_pos_iff_bad
+#print axioms Iut.WallEquiv.gapHullAt_single
+#print axioms Iut.WallEquiv.gapHullAt_pos_of_bad
+#print axioms Iut.WallEquiv.gap_pos
+#print axioms Iut.WallEquiv.depthAt_eq
+#print axioms Iut.WallEquiv.depthAt_zero
+#print axioms Iut.WallEquiv.finite_support_depthAt
+#print axioms Iut.WallEquiv.meanDepth_eq
+#print axioms Iut.WallEquiv.rhs_eq_container_sub_meanDepth
+#print axioms Iut.WallEquiv.variant_iff_depth
+#print axioms Iut.WallEquiv.variant_of_break_even
+#print axioms Iut.WallEquiv.rootDepth_bounds
+#print axioms Iut.WallEquiv.rootDepth_eq_floor
+#print axioms Iut.WallEquiv.ind2Term_tame
+#print axioms Iut.WallEquiv.rootDepth_zero_of_small
+#print axioms Iut.WallEquiv.meanDepth_finite
+#print axioms Iut.WallEquiv.totalShift_mono
+#print axioms Iut.WallEquiv.meanDepth_bounds
+#print axioms Iut.WallEquiv.variant_of_floor_bound
+#print axioms Iut.WallEquiv.not_variant_of_lower_bound
+#print axioms Iut.WallEquiv.gapHullAt_pos_iff_badChar
+#print axioms Iut.WallEquiv.variant_iff_finite
+
+/- Epistemic Exoskeleton v0.14 and v0.15. Extracted declarations.
+   any_base.lean (blob daa017e2dfa01641889074999428a6b1e2259203)
+   Arbitrary.lean (blob 28c03b1a12689b52360f206e0e00db96e43a6d34)
+   Context reduced to the dependencies of run_div and zeroes_read. -/
+namespace Multiplication
+/-- 1桁ずつ読む筆算。`S` は記憶(かけ算なら繰り上がり)、`Q` は1桁の問題、`D` は答えの1桁 -/
+structure Machine (S Q D : Type) where
+  next : S → Q → S
+  out  : S → Q → D
+
+section
+variable {S Q D : Type}
+
+/-- 問題を読み終えたときの記憶 -/
+def run (M : Machine S Q D) : S → List Q → S
+  | s, [] => s
+  | s, p :: w => run M (M.next s p) w
+
+/-- 答え。読んだ順に並べる(右端の桁から) -/
+def answer (M : Machine S Q D) : S → List Q → List D
+  | _, [] => []
+  | s, p :: w => M.out s p :: answer M (M.next s p) w
+theorem answer_length (M : Machine S Q D) (w : List Q) (s : S) : (answer M s w).length = w.length := by
+  induction w generalizing s with
+  | nil => rfl
+  | cons p u ih => simp [answer, ih]
+end
+/-- 並べた数字が表す数。右端の桁から並べる -/
+def value {b : Nat} : List (Fin b) → Nat
+  | [] => 0
+  | d :: w => d.val + b * value w
+end Multiplication
+
+open Multiplication
+namespace Arbitrary
+
+variable {b m k : Nat}
+
+/-- v0.14 の times から倍率の上限を外したもの。 -/
+def mulMachine (b m : Nat) (hb : 0 < b) : Machine (Fin m) (Fin b) (Fin b) where
+  next c d := ⟨(m * d.val + c.val) / b, by
+    apply Nat.div_lt_of_lt_mul
+    have h := Nat.mul_le_mul_left m d.isLt
+    rw [Nat.mul_succ, Nat.mul_comm m b] at h
+    have := c.isLt
+    omega⟩
+  out c d := ⟨(m * d.val + c.val) % b, Nat.mod_lt _ hb⟩
+
+/-- v0.14 の times_correct の計算は m > b でも通用する。 -/
+theorem mul_correct (hb : 0 < b) : ∀ (w : List (Fin b)) (c : Fin m),
+    value (answer (mulMachine b m hb) c w) + b ^ w.length * (run (mulMachine b m hb) c w).val = m * value w + c.val
+  | [], c => by simp [answer, run, value]
+  | d :: w, c => by
+    let A := mulMachine b m hb
+    have ih := mul_correct hb w (A.next c d)
+    have h1 : (A.out c d).val + b * (A.next c d).val = m * d.val + c.val := Nat.mod_add_div _ _
+    change (A.out c d).val + b * value (answer A (A.next c d) w) +
+      b ^ (w.length + 1) * (run A (A.next c d) w).val = m * (d.val + b * value w) + c.val
+    have h3 := congrArg (fun x => b * x) ih
+    simp only [Nat.mul_add] at h3
+    rw [Nat.pow_succ, Nat.mul_comm (b ^ w.length) b, Nat.mul_assoc, Nat.mul_add, ← Nat.mul_left_comm b m (value w)]
+    dsimp only [A] at *
+    omega
+
+theorem value_lt : ∀ w : List (Fin b), value w < b ^ w.length
+  | [] => by simp [value]
+  | d::w => by
+    have h := Nat.mul_le_mul_left b (value_lt w)
+    rw [Nat.mul_succ] at h
+    rw [value, List.length_cons, Nat.pow_succ, Nat.mul_comm _ b]
+    have := d.isLt
+    omega
+
+theorem run_div (hb : 0 < b) (w : List (Fin b)) (c : Fin m) :
+    (run (mulMachine b m hb) c w).val = (m * value w + c.val) / (b ^ w.length) := by
+  have h := mul_correct hb w c
+  have hv := value_lt (answer (mulMachine b m hb) c w)
+  rw [answer_length] at hv
+  rw [Nat.mul_comm (b^w.length)] at h
+  symm
+  apply Nat.div_eq_of_lt_le
+  · omega
+  · rw [Nat.succ_mul]; omega
+
+/-- 長さ k の基数 b 表現。 -/
+def expand (b : Nat) (hb : 0 < b) : Nat → Nat → List (Fin b)
+  | 0, _ => []
+  | n+1, x => ⟨x%b, Nat.mod_lt _ hb⟩ :: expand b hb n (x/b)
+
+theorem expand_length (hb : 0 < b) : ∀ n x, (expand b hb n x).length = n
+  | 0, _ => rfl
+  | n+1, x => by simp [expand, expand_length hb n]
+
+theorem expand_value (hb : 0 < b) : ∀ n x, x < b^n → value (expand b hb n x) = x
+  | 0, x, h => by simp at h; simp [expand, value, h]
+  | n+1, x, h => by
+    rw [Nat.pow_succ] at h
+    rw [expand, value, expand_value hb n (x/b) ((Nat.div_lt_iff_lt_mul hb).mpr h)]
+    exact Nat.mod_add_div _ _
+
+def zeroes (b : Nat) (hb : 0 < b) (k : Nat) : List (Fin b) := List.replicate k ⟨0,hb⟩
+
+theorem zeroes_value (hb : 0 < b) : ∀ k, value (zeroes b hb k) = 0
+  | 0 => rfl
+  | k+1 => by
+    change 0 + b * value (zeroes b hb k) = 0
+    simp [zeroes_value hb k]
+
+theorem zeroes_read (hb : 0 < b) (hk : m ≤ b^k) (r : Fin m) :
+    value (answer (mulMachine b m hb) r (zeroes b hb k)) = r.val ∧
+    (run (mulMachine b m hb) r (zeroes b hb k)).val = 0 := by
+  have h := mul_correct hb (zeroes b hb k) r
+  have hr : (run (mulMachine b m hb) r (zeroes b hb k)).val = 0 := by
+    rw [run_div, zeroes_value, Nat.mul_zero, Nat.zero_add]
+    have hl : (zeroes b hb k).length = k := List.length_replicate ..
+    rw [hl]
+    exact Nat.div_eq_of_lt (Nat.lt_of_lt_of_le r.isLt hk)
+  rw [hr, Nat.mul_zero, Nat.add_zero, zeroes_value, Nat.mul_zero, Nat.zero_add] at h
+  exact ⟨h, hr⟩
+
+
+end Arbitrary
+
+
+/- EE v0.15, ProductGraph.lean (10bf3bbb2e8b8a07cd4c6b138f372e6e87c28a24)
+   and ShortestBFS.lean (3d1268bd20ccc97826a94d1a6d9b01e0d05626db).
+   List.bind and List.mem_bind updated to flatMap and mem_flatMap in Lean 4.32. -/
+namespace ProductGraph
+section Closure
+variable {V Q : Type} [DecidableEq V]
+
+/-- One deterministic transition for each symbol. -/
+def expand (step : V → Q → V) (alphabet : List Q) (L : List V) :=
+  L.flatMap fun x => alphabet.map (step x)
+
+omit [DecidableEq V] in
+theorem in_expand {step : V → Q → V} {alphabet : List Q} {L : List V} {y : V} :
+    y ∈ expand step alphabet L ↔ ∃ x ∈ L, ∃ p ∈ alphabet, step x p = y := by
+  simp [expand,List.mem_flatMap]
+
+
+end Closure
+end ProductGraph
+namespace ShortestBFS
+open ProductGraph
+
+section Search
+variable {V Q : Type} (step : V → Q → V) (alphabet : List Q) (goal : V → Bool)
+
+/-- The same vertex may appear several times in a layer. This does not
+affect the first accepting layer. No ordering on functions is required. -/
+def walk : V → List Q → V
+  | x,[] => x
+  | x,p::w => walk (step x p) w
+
+theorem walk_append (x : V) (u v : List Q) :
+    walk step x (u ++ v) = walk step (walk step x u) v := by
+  induction u generalizing x with
+  | nil => rfl
+  | cons _ _ ih => exact ih _
+
+/-- Search at most n layers forward from L. Sentinel n+1 means failure. -/
+def seek : Nat → List V → Nat
+  | 0,L => if L.any goal then 0 else 1
+  | n+1,L => if L.any goal then 0 else 1 + seek n (expand step alphabet L)
+
+def Hit (L : List V) (n : Nat) : Prop :=
+  ∃ x ∈ L, ∃ w, w.length = n ∧ goal (walk step x w) = true
+
+theorem hit_zero (L : List V) : Hit step goal L 0 ↔ L.any goal = true := by
+  simp [Hit,walk,List.any_eq_true]
+
+theorem hit_succ (full : ∀ d, d ∈ alphabet) (L : List V) (n : Nat) :
+    Hit step goal L (n+1) ↔ Hit step goal (expand step alphabet L) n := by
+  constructor
+  · rintro ⟨x,hx,w,hn,h⟩
+    cases w with
+    | nil => simp at hn
+    | cons p w =>
+      rw [List.length_cons] at hn
+      exact ⟨_,in_expand.mpr ⟨x,hx,p,full _,rfl⟩,w,Nat.succ.inj hn,h⟩
+  · rintro ⟨y,hy,w,hn,h⟩
+    obtain ⟨x,hx,p,_,rfl⟩ := in_expand.mp hy
+    exact ⟨x,hx,p::w,by rw [List.length_cons,hn],h⟩
+
+theorem seek_first (full : ∀ d, d ∈ alphabet) {L : List V} {n fuel : Nat}
+    (ok : Hit step goal L n) (low : ∀ t, Hit step goal L t → n ≤ t) (room : n ≤ fuel) :
+    seek step alphabet goal fuel L = n := by
+  induction n generalizing L fuel with
+  | zero =>
+    have := (hit_zero step goal L).mp ok
+    cases fuel <;> simp [seek,this]
+  | succ n ih =>
+    cases fuel with
+    | zero => omega
+    | succ k =>
+      have miss : L.any goal ≠ true := by
+        intro a
+        have := low _ ((hit_zero step goal L).mpr a)
+        omega
+      have next := (hit_succ step alphabet goal full L n).mp ok
+      have best : ∀ t, Hit step goal (expand step alphabet L) t → n ≤ t := by
+        intro t ht
+        have := low _ ((hit_succ step alphabet goal full L t).mpr ht)
+        omega
+      rw [seek,if_neg miss,ih next best (by omega),Nat.add_comm]
+
+end Search
+
+
+end ShortestBFS
+
+namespace Iut.EE
+open Multiplication Arbitrary ShortestBFS
+open Iut.Wall Iut.WallEquiv Iut.LocalTheory NumberField
+
+/-- Read the high part of N*A/B directly from the output, even when N > B.
+    A/B may itself exceed 1. The digit fed to the machine is A % B. -/
+def readHigh (B N A : ℕ) (hb : 0 < B) (hn : 0 < N) : ℕ :=
+  let F := mulMachine B N hb
+  let digit : Fin B := ⟨A % B, Nat.mod_lt A hb⟩
+  let carry := run F ⟨0,hn⟩ [digit]
+  N * (A / B) + value (answer F carry (zeroes B hb 2))
+
+theorem readHigh_eq (B N A : ℕ) (hb : 0 < B) (hn : 0 < N) (hk : N ≤ B^2) :
+    readHigh B N A hb hn = (N*A)/B := by
+  unfold readHigh
+  dsimp only
+  rw [(zeroes_read hb hk _).1, run_div]
+  simp only [List.length_cons,List.length_nil,value,Nat.zero_add,Nat.pow_one,Nat.mul_zero,Nat.add_zero]
+  have he : N*A = N*(A%B) + B*(N*(A/B)) := by
+    calc
+      _ = N*(A%B+B*(A/B)) := by rw [Nat.mod_add_div]
+      _ = _ := by ring
+  rw [he,Nat.add_mul_div_left _ _ hb, Nat.add_comm]
+
+theorem readHigh_floor (B N A : ℕ) (hb : 0 < B) (hn : 0 < N) (hk : N ≤ B^2) :
+    (readHigh B N A hb hn : ℤ) = ⌊(N : ℝ) * A / B⌋ := by
+  rw [readHigh_eq B N A hb hn hk, ← Nat.cast_mul, ← Int.natCast_floor_eq_floor (by positivity),
+    Nat.floor_div_eq_div]
+
+abbrev loc (D : InitialThetaData.{0}) (p : Nat.Primes) := Fiber D.Fmod (.finite p)
+
+noncomputable def den (D : InitialThetaData.{0}) (v : FinitePlace D.F) := 2 * D.ℓ * ramIdx D.F v
+
+theorem den_ge (D : InitialThetaData.{0}) (v : FinitePlace D.F) :
+    D.ℓ ≤ den D v := by
+  unfold den
+  exact le_trans (by omega : D.ℓ ≤ 2 * D.ℓ) (Nat.le_mul_of_pos_right _ (ramIdx_pos' v))
+
+theorem den_pos (D : InitialThetaData.{0}) (v : FinitePlace D.F) : 0 < den D v :=
+  lt_of_lt_of_le D.prime.ℓ_prime.pos (den_ge D v)
+
+theorem slots (D : InitialThetaData.{0}) (i : Fin (nC D)) : i.val+1 < D.ℓ := by
+  have := i.isLt
+  unfold nC at this
+  omega
+
+section Local
+variable (D : InitialThetaData.{0}) (i : Fin (nC D)) (p : Nat.Primes)
+    (w : loc D p) (v : FinitePlace D.F) (hv : v ∈ badPlacesOver D.F D.E D.VBad)
+    (h : FinitePlace.LiesOver (sectPlace D.placeSect w) v)
+
+noncomputable def topDigit (D : InitialThetaData.{0}) (i : Fin (nC D)) (v : FinitePlace D.F)
+    (hv : v ∈ badPlacesOver D.F D.E D.VBad) : ℕ :=
+  readHigh (den D v) ((i.val+1)^2) (D.qOrder v hv) (den_pos D v) (by positivity)
+
+include h in
+theorem rate_eq :
+    rootRate D i p w = (((i.val+1)^2 : ℕ) : ℝ) * D.qOrder v hv / den D v := by
+  rw [rootRate,ordp_pow',D.ordp_qroot _ v h hv, ← mul_div_assoc]
+  simp only [den,Nat.cast_mul,Nat.cast_ofNat]
+
+include h in
+theorem topDigit_eq :
+    (topDigit D i v hv : ℤ) = highDepth D i p w := by
+  unfold highDepth topDigit
+  rw [rate_eq D i p w v hv h]
+  exact readHigh_floor _ _ _ _ _ (Nat.pow_le_pow_left ((slots D i).le.trans (den_ge D v)) _)
+
+include h in
+theorem depth_le_read : rootDepth D i p w ≤ (topDigit D i v hv : ℤ) := by
+  rw [topDigit_eq D i p w v hv h]
+  exact (rootDepth_bounds D i p w).2
+
+include h in
+theorem depth_eq_read (hp : (p : ℕ) ≠ 2)
+    (he : ramIdx D.Kt (sectPlace D.placeSect w) ≤ (p : ℕ) - 2) :
+    rootDepth D i p w = (topDigit D i v hv : ℤ) := by
+  rw [topDigit_eq D i p w v hv h]
+  exact rootDepth_eq_floor D i p w hp he
+end Local
+end Iut.EE
+
+namespace Iut.EE
+open ShortestBFS Wall WallEquiv LocalTheory NumberField
+
+def down (x : ℤ) (_ : Unit) := x-1
+
+theorem down_walk (x : ℤ) (w : List Unit) :
+    walk down x w = x - (w.length : ℤ) := by
+  induction w generalizing x with
+  | nil => simp [walk]
+  | cons _ _ ih =>
+    rw [walk,ih,List.length_cons]
+    unfold down
+    omega
+
+/-- A bounded search over possible integer shifts, with a specified Boolean test. -/
+def correction (lo hi : ℤ) (test : ℤ → Bool) : ℕ :=
+  seek down [()] test (hi-lo).toNat [hi]
+
+theorem correct_shift {lo hi m : ℤ} {test : ℤ → Bool} (hl : lo ≤ m) (hu : m ≤ hi)
+    (yes : test m = true) (best : ∀ n, test n = true → n ≤ m) :
+    hi - (correction lo hi test : ℤ) = m := by
+  have ok : Hit down test [hi] (hi-m).toNat := by
+    refine ⟨hi, by simp, List.replicate (hi-m).toNat (), List.length_replicate .., ?_⟩
+    rw [down_walk,List.length_replicate,show hi - (↑(hi-m).toNat : ℤ) = m by omega]
+    exact yes
+  have low : ∀ t, Hit down test [hi] t → (hi-m).toNat ≤ t := by
+    rintro t ⟨x,hx,w,hw,ht⟩
+    simp only [List.mem_singleton] at hx
+    rw [hx,down_walk,hw] at ht
+    have := best _ ht
+    omega
+  have eq : correction lo hi test = (hi-m).toNat :=
+    seek_first down [()] test (by simp) ok low (by omega)
+  rw [eq]
+  omega
+
+variable (D : InitialThetaData.{0})
+abbrev Tests := ∀ (_ : Fin (nC D)) (p : Nat.Primes), loc D p → ℤ → Bool
+def faithful (T : Tests D) : Prop :=
+  ∀ i p w n, T i p w n = true ↔ rootFits D i p w n
+
+noncomputable def scan (T : Tests D) : DepthTable D := fun i p w =>
+  highDepth D i p w - (correction (lowDepth D i p w) (highDepth D i p w) (T i p w) : ℤ)
+
+theorem shift_interval (i : Fin (nC D)) (p : Nat.Primes) (w : loc D p) :
+    lowDepth D i p w ≤ rootDepth D i p w ∧ rootDepth D i p w ≤ highDepth D i p w := by
+  refine ⟨?_,(rootDepth_bounds D i p w).2⟩
+  unfold lowDepth
+  split
+  · exact (rootDepth_bounds D i p w).1
+  · rename_i hv
+    exact (depth_zero_of_good D i p w hv).2.ge
+
+theorem scan_exact (T : Tests D) (ht : faithful D T) : scan D T = rootDepth D := by
+  funext i p w
+  have h := (rootDepth_exists D i p w).choose_spec
+  obtain ⟨hl,hu⟩ := shift_interval D i p w
+  exact correct_shift hl hu ((ht i p w _).mpr h.1) (fun n hn => h.2 n ((ht i p w n).mp hn))
+
+theorem variant_by_scan (T : Tests D) (ht : faithful D T) :
+    Corollary312Variant (concreteVariantData D) ↔
+      totalShift D (scan D T) ≤ logVol D (hullOf D (vcI D)) + D.qPilot.absLogQ := by
+  rw [scan_exact D T ht,variant_iff_finite]
+
+/- No effective access to membership is presumed by this logical instance. -/
+open scoped Classical in
+noncomputable def oracle : Tests D := fun i p w n => decide (rootFits D i p w n)
+
+theorem oracle_correct : faithful D (oracle D) := by
+  intro i p w n
+  simp [oracle]
+
+theorem unconditional_scan :
+    meanDepth D = totalShift D (scan D (oracle D)) := by
+  rw [scan_exact D _ (oracle_correct D),meanDepth_finite]
+
+end Iut.EE
+
+namespace Iut.EE
+open Wall WallEquiv NumberField LocalTheory
+open scoped BigOperators
+
+/-- Minimum sum of distinct, strictly positive naturals. -/
+theorem distinct_sum (s : Finset ℕ) (hp : ∀ x ∈ s, 0 < x) :
+    s.card * (s.card + 1) ≤ 2 * ∑ x ∈ s, x := by
+  induction s using Finset.strongInductionOn with
+  | _ s ih =>
+    by_cases hs : s.Nonempty
+    · obtain ⟨m,hm,hmax⟩ := Finset.exists_max_image s id hs
+      have hs' : s ⊆ Finset.Icc 1 m := fun a ha => Finset.mem_Icc.mpr ⟨hp a ha,hmax a ha⟩
+      have hcard := Finset.card_le_card hs'
+      rw [Nat.card_Icc] at hcard
+      have h := ih (s.erase m) (Finset.erase_ssubset hm) (fun x hx => hp x (Finset.mem_of_mem_erase hx))
+      have he := Finset.card_erase_add_one hm
+      have hu := Finset.sum_erase_add _ (fun x : ℕ => x) hm
+      rw [← hu,← he]
+      have hm2 : (s.erase m).card + 1 ≤ m := by omega
+      nlinarith only [hm2,h]
+    · simp [Finset.not_nonempty_iff_eq_empty.mp hs]
+
+theorem squares_inj {ℓ B A n : ℕ} (hl : ℓ.Prime) (hd : ℓ ∣ B) (ha : Nat.Coprime ℓ A)
+    (hn : 2*n < ℓ) :
+    Function.Injective (fun i : Fin n => ((i.val+1)^2*A)%B) := by
+  intro i j eq
+  have he : (i.val+1)^2 ≡ (j.val+1)^2 [MOD ℓ] :=
+    Nat.ModEq.cancel_right_of_coprime ha (Nat.ModEq.of_dvd hd eq)
+  have lt : ∀ u v : Fin n, (u.val+1)^2 ≡ (v.val+1)^2 [MOD ℓ] → ¬ u.val < v.val := by
+    intro u v h huv
+    have hdv := (Nat.modEq_iff_dvd' (Nat.pow_le_pow_left (by omega) 2)).mp h
+    rw [Nat.sq_sub_sq] at hdv
+    rcases hl.dvd_mul.mp hdv with h1|h1
+    · exact (Nat.not_dvd_of_pos_of_lt (by omega) (by omega)) h1
+    · exact (Nat.not_dvd_of_pos_of_lt (by omega) (by omega)) h1
+  exact Fin.ext (by have := lt i j he; have := lt j i he.symm; omega)
+
+theorem residue_sum {ℓ B A n : ℕ} (hl : ℓ.Prime) (hd : ℓ ∣ B) (ha : Nat.Coprime ℓ A)
+    (hn : 2*n < ℓ) :
+    n*(n+1) ≤ 2 * ∑ i : Fin n, ((i.val+1)^2*A)%B := by
+  let r := fun i : Fin n => ((i.val+1)^2*A)%B
+  have inj : Function.Injective r := squares_inj hl hd ha hn
+  have hp : ∀ x ∈ Finset.univ.image r, 0 < x := by
+    intro x hx
+    obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hx
+    apply Nat.pos_of_ne_zero
+    intro hz
+    have dv := hd.trans (Nat.dvd_of_mod_eq_zero hz)
+    have hi : Nat.Coprime ℓ (i.val+1) :=
+      hl.coprime_iff_not_dvd.mpr (Nat.not_dvd_of_pos_of_lt (by omega) (by omega))
+    exact (hl.coprime_iff_not_dvd.mp ((hi.pow_right 2).mul_right ha)) dv
+  have h := distinct_sum _ hp
+  rw [Finset.card_image_of_injective _ inj,Finset.card_univ,Fintype.card_fin,
+    Finset.sum_image inj.injOn] at h
+  exact h
+end Iut.EE
+
+namespace Iut.EE
+open Wall WallEquiv NumberField LocalTheory
+
+variable (D : InitialThetaData.{0}) (p : Nat.Primes) (w : loc D p)
+    (v : FinitePlace D.F) (hv : v ∈ badPlacesOver D.F D.E D.VBad)
+    (h : FinitePlace.LiesOver (sectPlace D.placeSect w) v)
+
+theorem readHigh_balance (B N A : ℕ) (hb : 0 < B) (hn : 0 < N) (hk : N ≤ B^2) :
+    ((N : ℝ)*A/B - (readHigh B N A hb hn : ℝ))* B = ((N*A)%B : ℕ) := by
+  rw [readHigh_eq B N A hb hn hk, sub_mul, div_mul_cancel₀ _ (by positivity)]
+  have eq : (((N*A)%B : ℕ) : ℝ) + (B : ℝ)*((N*A/B : ℕ) : ℝ) = (N : ℝ)*A := by
+    exact_mod_cast Nat.mod_add_div (N*A) B
+  linarith only [eq]
+
+include h in
+theorem remainder_eq (i : Fin (nC D)) :
+    (rootRate D i p w - (topDigit D i v hv : ℝ)) * den D v =
+      (((i.val+1)^2 * D.qOrder v hv)%den D v : ℕ) := by
+  rw [rate_eq D i p w v hv h]
+  exact readHigh_balance _ _ _ _ _ (Nat.pow_le_pow_left ((slots D i).le.trans (den_ge D v)) _)
+
+theorem residue_floor :
+    nC D * (nC D + 1) ≤ 2 * ∑ i : Fin (nC D), ((i.val+1)^2*D.qOrder v hv)%den D v := by
+  have h5 : 5 ≤ D.ℓ := D.prime.five_le
+  have hl : Nat.Prime D.ℓ := D.prime.ℓ_prime
+  refine residue_sum hl ?_ (D.coprime_qOrder v hv) ?_
+  · unfold den
+    exact dvd_mul_of_dvd_left (dvd_mul_left _ _) _
+  · unfold nC
+    omega
+
+/- Quantitative bound even before any lattice membership queries. -/
+include h in
+theorem carry_cost (hv : v ∈ badPlacesOver D.F D.E D.VBad) :
+    (nC D : ℝ) * ((nC D : ℝ)+1) / (2 * den D v) ≤
+    ∑ i : Fin (nC D), (rootRate D i p w - (topDigit D i v hv : ℝ)) := by
+  have hd : (0:ℝ) < den D v := by exact_mod_cast den_pos D v
+  rw [div_le_iff₀ (by positivity), mul_left_comm, ← mul_assoc]
+  have hu := residue_floor D v hv
+  have he : (nC D : ℝ) * ((nC D : ℝ)+1) ≤ 2 *
+      ∑ i : Fin (nC D), ((((i.val+1)^2*D.qOrder v hv)%den D v : ℕ) : ℝ) := by
+    exact_mod_cast hu
+  simp_rw [← remainder_eq D p w v hv h] at he
+  rw [← Finset.sum_mul] at he
+  linarith only [he]
+
+include h in
+theorem charged_floor (hv : v ∈ badPlacesOver D.F D.E D.VBad) :
+    (nC D : ℝ) * ((nC D : ℝ)+1) / (2 * den D v) ≤
+    ∑ i : Fin (nC D), (rootRate D i p w - (rootDepth D i p w : ℝ)) := by
+  refine le_trans (carry_cost D p w v h hv) (Finset.sum_le_sum fun i _ => sub_le_sub_left ?_ _)
+  exact_mod_cast depth_le_read D i p w v hv h
+end Iut.EE
+
+noncomputable section
+namespace Iut.EE
+open Wall WallEquiv NumberField LocalTheory
+open scoped Classical
+variable (D : InitialThetaData.{0}) (p : Nat.Primes) (w : loc D p)
+
+theorem above_bad (h : IsBadK D (sectPlace D.placeSect w)) :
+    ∃ v ∈ badPlacesOver D.F D.E D.VBad, FinitePlace.LiesOver (sectPlace D.placeSect w) v :=
+  exists_liesOver_of_isBadPlace D.E D.prime.torsionField h
+
+def digits : DepthTable D := fun i p w =>
+  if h : IsBadK D (sectPlace D.placeSect w) then
+    (topDigit D i (above_bad D p w h).choose (above_bad D p w h).choose_spec.1 : ℤ)
+  else 0
+
+theorem digits_eq : digits D = highDepth D := by
+  funext i p w
+  unfold digits
+  split
+  · rename_i h
+    exact topDigit_eq D i p w _ _ (above_bad D p w h).choose_spec.2
+  · rename_i h
+    simp [highDepth,(depth_zero_of_good D i p w h).1]
+
+def readAndSearch (T : Tests D) : DepthTable D := fun i p w =>
+  digits D i p w - (correction (lowDepth D i p w) (digits D i p w) (T i p w) : ℤ)
+
+theorem combined_exact (T : Tests D) (ht : faithful D T) :
+    readAndSearch D T = rootDepth D := by
+  unfold readAndSearch
+  rw [digits_eq]
+  exact scan_exact D T ht
+
+theorem variant_iff_combined (T : Tests D) (ht : faithful D T) :
+    Corollary312Variant (concreteVariantData D) ↔
+      totalShift D (readAndSearch D T) ≤ logVol D (hullOf D (vcI D)) + D.qPilot.absLogQ := by
+  rw [combined_exact D T ht,variant_iff_finite]
+
+def allowance : ℝ :=
+  if h : IsBadK D (sectPlace D.placeSect w) then
+    ((nC D : ℝ) + 1) / (2 * den D (above_bad D p w h).choose) * Real.log p
+  else 0
+
+theorem allowance_pos (h : IsBadK D (sectPlace D.placeSect w)) : 0 < allowance D p w := by
+  rw [allowance,dif_pos h]
+  have hd := den_pos D (above_bad D p w h).choose
+  exact mul_pos (by positivity) (Real.log_pos (by exact_mod_cast p.2.one_lt))
+
+theorem allowance_nonneg : 0 ≤ allowance D p w := by
+  by_cases h : IsBadK D (sectPlace D.placeSect w)
+  · exact (allowance_pos D p w h).le
+  · rw [allowance,dif_neg h]
+
+theorem point_bound :
+    (nC D : ℝ) * allowance D p w ≤
+      ∑ i : Fin (nC D), ((rootRate D i p w - (rootDepth D i p w : ℝ)) * Real.log p) := by
+  by_cases h : IsBadK D (sectPlace D.placeSect w)
+  · have hh := (above_bad D p w h).choose_spec
+    rw [allowance,dif_pos h,← Finset.sum_mul,← mul_assoc,← mul_div_assoc]
+    exact mul_le_mul_of_nonneg_right (charged_floor D p w _ hh.2 hh.1)
+      (Real.log_pos (by exact_mod_cast p.2.one_lt)).le
+  · rw [allowance,dif_neg h,mul_zero]
+    exact Finset.sum_nonneg fun i _ => mul_nonneg (sub_nonneg.mpr (rootDepth_le D i p w))
+      (Real.log_pos (by exact_mod_cast p.2.one_lt)).le
+
+def primeBound : ℝ := ∑ w : loc D p, weight D.Fmod (.finite p) w * allowance D p w
+
+theorem prime_bound :
+    (nC D : ℝ) * primeBound D p ≤ ∑ i : Fin (nC D), gapHullAt D i (.finite p) := by
+  simp_rw [gapHullAt_single]
+  rw [primeBound, Finset.mul_sum,Finset.sum_comm]
+  refine Finset.sum_le_sum fun w _ => ?_
+  rw [mul_left_comm, ← Finset.mul_sum]
+  exact mul_le_mul_of_nonneg_left (point_bound D p w) (weight_pos _ _ _).le
+
+theorem primeBound_pos (hp : (p : ℕ) ∈ D.badChars) : 0 < primeBound D p := by
+  obtain ⟨a,ha,hchar⟩ := Finset.mem_image.mp hp
+  obtain ⟨u,hu,hau⟩ := D.bad_finite.mem_toFinset.mp ha
+  have eq : (⟨residueChar u, Iut.residueChar_prime u⟩ : Nat.Primes) = p :=
+    Subtype.ext ((residueChar_eq_of_liesOver hau).symm.trans hchar)
+  subst p
+  let q : Nat.Primes := ⟨residueChar u, Iut.residueChar_prime u⟩
+  let z : loc D q := ⟨Place.finite u, rfl⟩
+  have h := allowance_pos D q z ⟨u,hu,D.V.sectFin_liesOver u⟩
+  exact (mul_pos (weight_pos D.Fmod (.finite q) z) h).trans_le
+    (Finset.single_le_sum (fun x _ => mul_nonneg (weight_pos D.Fmod (.finite q) x).le
+      (allowance_nonneg D q x)) (Finset.mem_univ z))
+
+def guaranteed : ℝ :=
+  ∑ q ∈ D.badChars.attach, primeBound D ⟨q.val,D.badChars_prime _ q.property⟩
+
+theorem guaranteed_pos : 0 < guaranteed D := by
+  obtain ⟨u, hu⟩ := D.global.bad_nonempty
+  let b := D.V.sectFin u
+  have hv : IsBadK D b := ⟨u,hu,D.V.sectFin_liesOver u⟩
+  obtain ⟨v,hv',_⟩ := exists_liesOver_of_isBadPlace D.E D.prime.torsionField hv
+  exact Finset.sum_pos (fun q _ => primeBound_pos D _ q.property)
+    ⟨⟨residueChar v, D.bad_residueChar_mem _ hv'⟩, Finset.mem_attach _ _⟩
+
+theorem gap_finite (i : Fin (nC D)) :
+    (∑ᶠ t, gapHullAt D i t) =
+      ∑ q ∈ D.badChars.attach, gapHullAt D i (.finite ⟨q.val,D.badChars_prime _ q.property⟩) := by
+  have hs : Function.support (gapHullAt D i) ⊆ ↑(badPrimePlaces D) := by
+    intro t ht
+    rcases t with p | _
+    · by_contra h
+      apply ht
+      apply gapHullAt_eq_zero
+      intro hp
+      apply h
+      simp only [badPrimePlaces, Finset.coe_image, Set.mem_image, Finset.mem_coe,
+        Finset.mem_attach, true_and, Subtype.exists]
+      exact ⟨p,hp,rfl⟩
+    · exact absurd rfl ht
+  rw [finsum_eq_sum_of_support_subset _ hs,badPrimePlaces,Finset.sum_image]
+  · rfl
+  · intro p _ q _ h
+    have he := congrArg Subtype.val (RationalPlace.finite.inj h)
+    exact Subtype.ext he
+
+theorem guaranteed_le_gap : guaranteed D ≤ gap D := by
+  rw [gap_eq, le_div_iff₀ (by exact_mod_cast nC_pos D),mul_comm,guaranteed,Finset.mul_sum]
+  simp_rw [gap_finite]
+  rw [Finset.sum_comm (s := Finset.univ) (t := D.badChars.attach)]
+  exact Finset.sum_le_sum fun q _ => prime_bound D _
+
+theorem meanDepth_upper :
+    meanDepth D ≤ sFactor (nC D) * D.qPilot.absLogQ - guaranteed D := by
+  rw [meanDepth_eq]
+  exact sub_le_sub_left (guaranteed_le_gap D) _
+
+theorem variant_of_guarantee
+    (h : (sFactor (nC D) - 1) * D.qPilot.absLogQ - logVol D (hullOf D (vcI D)) ≤ guaranteed D) :
+    Corollary312Variant (concreteVariantData D) := by
+  rw [variant_iff_depth]
+  linarith only [meanDepth_upper D,h]
+
+end Iut.EE
+end
+
+namespace Iut.EE
+open Wall WallEquiv NumberField LocalTheory
+open scoped Pointwise
+
+section Closure
+variable {K : Type*} [Field K] [NumberField K] {p : Nat.Primes} {w : FinitePlace K}
+  {x : completionAt K w}
+
+theorem fits_down (hres : residueChar w = p) {a b : ℤ} (hab : a ≤ b)
+    (fit : LocalConstruct.fits p w x b) : LocalConstruct.fits p w x a := by
+  intro z hz
+  obtain ⟨u,hu,h⟩ := fit z hz
+  let k : ℕ := (b-a).toNat
+  have he : b = a + (k : ℤ) := by unfold k; omega
+  have hp := LocalConstruct.norm_natCast_lt_one_completion hres
+  let L := Reconstruction.logShellSub p.2 hp
+  have hl : (L : Set (completionAt K w)) = logShell (completionAt K w) p :=
+    Reconstruction.coe_logShellSub p.2 hp
+  rw [←hl] at hu
+  refine ⟨((p : ℕ)^k) • u,?_,?_⟩
+  · rw [←hl]
+    exact L.nsmul_mem hu _
+  · rw [h,he,zpow_add₀ (by exact_mod_cast p.2.ne_zero),zpow_natCast,mul_assoc,
+      nsmul_eq_mul,Nat.cast_pow]
+end Closure
+
+variable (D : InitialThetaData.{0}) (i : Fin (nC D)) (p : Nat.Primes) (w : loc D p)
+
+theorem fits_iff (b : ℤ) :
+    rootFits D i p w b ↔ b ≤ rootDepth D i p w := by
+  have hm := (rootDepth_exists D i p w).choose_spec
+  exact ⟨hm.2 b,fun h => fits_down (residueChar_sectPlace D.placeSect w) h hm.1⟩
+
+/-- To lower an upper bound to b, it suffices to request a single escaping element. -/
+def escape (b : ℤ) : Prop :=
+  let v := sectPlace D.placeSect w
+  let L := logShell (completionAt D.Kt v) p
+  ∃ z ∈ L, ∀ u ∈ L, D.qroot v ^ (i.val+1)^2 * z ≠ ((p : ℕ) : completionAt D.Kt v)^(b+1) * u
+
+theorem escape_iff (b : ℤ) : escape D i p w b ↔ rootDepth D i p w ≤ b := by
+  have he : escape D i p w b ↔ ¬ rootFits D i p w (b+1) := by
+    unfold rootFits LocalConstruct.fits
+    push Not
+    rfl
+  rw [he,fits_iff]
+  omega
+
+abbrev Requests := ∀ (_ : Fin (nC D)) (p : Nat.Primes), loc D p → ℕ
+
+noncomputable def proposed (k : Requests D) : DepthTable D :=
+  fun i p w => digits D i p w - (k i p w : ℤ)
+
+def certified (k : Requests D) : Prop :=
+  ∀ i p w, k i p w = 0 ∨
+    ((p : ℕ) ∈ D.badChars ∧ escape D i p w (proposed D k i p w))
+
+theorem proposed_upper {k : Requests D} (hk : certified D k) :
+    meanDepth D ≤ totalShift D (proposed D k) := by
+  rw [meanDepth_finite]
+  refine totalShift_mono D fun i p w => ?_
+  rcases hk i p w with h|h
+  · rw [proposed,digits_eq,h,Int.ofNat_zero,sub_zero]
+    exact (shift_interval D i p w).2
+  · exact (escape_iff D i p w _).mp h.2
+
+theorem variant_iff_witnesses :
+    Corollary312Variant (concreteVariantData D) ↔
+    ∃ k : Requests D, certified D k ∧
+      totalShift D (proposed D k) ≤ logVol D (hullOf D (vcI D)) + D.qPilot.absLogQ := by
+  constructor
+  · intro h
+    let k : Requests D := fun i p w => (digits D i p w - rootDepth D i p w).toNat
+    have eq : proposed D k = rootDepth D := by
+      funext i p w
+      have h1 := (shift_interval D i p w).2
+      unfold proposed k
+      rw [digits_eq]
+      omega
+    refine ⟨k,?_,by rw [eq]; exact (variant_iff_finite D).mp h⟩
+    intro i p w
+    by_cases hp : (p : ℕ) ∈ D.badChars
+    · exact Or.inr ⟨hp,(escape_iff D i p w _).mpr (by rw [eq])⟩
+    · have hn : ¬ IsBadK D (sectPlace D.placeSect w) :=
+        not_isBadK_of_notMem D (by rw [residueChar_sectPlace D.placeSect]; exact hp)
+      obtain ⟨hr,hd⟩ := depth_zero_of_good D i p w hn
+      left
+      simp [k,digits_eq,highDepth,hd,hr]
+  · rintro ⟨k,hk,he⟩
+    exact (variant_iff_depth D).mpr ((proposed_upper D hk).trans he)
+end Iut.EE
+
+namespace Iut.EE
+open Multiplication Arbitrary
+
+/-- In radix 26 the first output after the multiplication 36*25 is 16.
+    Appending zeros exposes the carry as the two digits 8 and 1. -/
+theorem example_digits :
+    (answer (mulMachine 26 36 (by decide)) ⟨0,by decide⟩
+      [⟨25,by decide⟩,⟨0,by decide⟩,⟨0,by decide⟩]).map Fin.val = [16,8,1] := by decide
+
+theorem example_high : readHigh 26 36 25 (by decide) (by decide) = 34 := by decide
+
+theorem example_scan : correction 31 34 (fun m => decide (m ≤ 32)) = 2 := by decide
+
+end Iut.EE
+
+-- Additional dependency audit
+#print axioms Multiplication.answer_length
+#print axioms Arbitrary.mul_correct
+#print axioms Arbitrary.value_lt
+#print axioms Arbitrary.run_div
+#print axioms Arbitrary.expand_length
+#print axioms Arbitrary.expand_value
+#print axioms Arbitrary.zeroes_value
+#print axioms Arbitrary.zeroes_read
+#print axioms ProductGraph.in_expand
+#print axioms ShortestBFS.walk_append
+#print axioms ShortestBFS.hit_zero
+#print axioms ShortestBFS.hit_succ
+#print axioms ShortestBFS.seek_first
+#print axioms Iut.EE.readHigh_eq
+#print axioms Iut.EE.readHigh_floor
+#print axioms Iut.EE.den_ge
+#print axioms Iut.EE.den_pos
+#print axioms Iut.EE.slots
+#print axioms Iut.EE.rate_eq
+#print axioms Iut.EE.topDigit_eq
+#print axioms Iut.EE.depth_le_read
+#print axioms Iut.EE.depth_eq_read
+#print axioms Iut.EE.down_walk
+#print axioms Iut.EE.correct_shift
+#print axioms Iut.EE.shift_interval
+#print axioms Iut.EE.scan_exact
+#print axioms Iut.EE.variant_by_scan
+#print axioms Iut.EE.oracle_correct
+#print axioms Iut.EE.unconditional_scan
+#print axioms Iut.EE.distinct_sum
+#print axioms Iut.EE.squares_inj
+#print axioms Iut.EE.residue_sum
+#print axioms Iut.EE.readHigh_balance
+#print axioms Iut.EE.remainder_eq
+#print axioms Iut.EE.residue_floor
+#print axioms Iut.EE.carry_cost
+#print axioms Iut.EE.charged_floor
+#print axioms Iut.EE.above_bad
+#print axioms Iut.EE.digits_eq
+#print axioms Iut.EE.combined_exact
+#print axioms Iut.EE.variant_iff_combined
+#print axioms Iut.EE.allowance_pos
+#print axioms Iut.EE.allowance_nonneg
+#print axioms Iut.EE.point_bound
+#print axioms Iut.EE.prime_bound
+#print axioms Iut.EE.primeBound_pos
+#print axioms Iut.EE.guaranteed_pos
+#print axioms Iut.EE.gap_finite
+#print axioms Iut.EE.guaranteed_le_gap
+#print axioms Iut.EE.meanDepth_upper
+#print axioms Iut.EE.variant_of_guarantee
+#print axioms Iut.EE.fits_down
+#print axioms Iut.EE.fits_iff
+#print axioms Iut.EE.escape_iff
+#print axioms Iut.EE.proposed_upper
+#print axioms Iut.EE.variant_iff_witnesses
+#print axioms Iut.EE.example_digits
+#print axioms Iut.EE.example_high
+#print axioms Iut.EE.example_scan
+
+/-
+Epistemic Exoskeleton excerpts
+MIT License
+
+Copyright (c) 2026 boijaaa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-/
+
+/-
+  規則 73　時計の列
+
+  黒 1 マスから始めた規則 73 の模様は、次の「時計の列」と同じものである。
+
+    ・時計が横にずっと並んでいる。まん中の時計だけ段 1 に鳴り、ほかは全部、段 0 に鳴る。
+    ・鳴った瞬間に、両どなりのうちちょうど 1 つが同時に鳴っていたら、次は 3 段後に鳴る。
+      そうでなければ(両方鳴った、または両方鳴らなかったら)、次は 2 段後に鳴る。
+
+  ■ 証明していること(すべての段 t、すべての時計 i について)
+  1. even_cells   偶数番目のマス 2i は、時計 i が鳴っている段だけ白い
+  2. odd_cells    奇数番目のマス 2i+1 は、1 つ前の段で両どなりの時計 i と i+1 が同時に鳴ったときだけ黒い
+                  (段 0 では白。odd_start)
+  3. next_ring    時計は、鳴ってから 2 段後か 3 段後に必ずまた鳴り、そのあいだは鳴らない。
+                  3 段後になるのは、ちょうど 1 つのとなりが同時に鳴ったとき
+  4. edge_four    右端から 4 番目のマスは、段を 4 で割った余りが 0 か 1 のときだけ黒い
+                  だから、行の右端の並びがもとに戻る周期は、4 の倍数に限る(period_four)
+
+  ■ 証明していないこと
+     時計の鳴り方が、いつか決まったくり返しに落ち着くかどうか。
+
+  ■ 確かめ方
+       lean clocks73.lean
+     Lean 4.13.0。外部パッケージなし。エラーが出ず、末尾の公理の一覧に sorryAx がなければ成立。
+-/
+
+namespace Clocks
+
+/-- Wolfram の番号付け。左・中・右の 3 マスを 2 進数と見て、規則番号のその桁を次の状態にする。 -/
+def rule (R : Nat) (l c r : Bool) : Bool := R.testBit (4 * l.toNat + 2 * c.toNat + r.toNat)
+
+/-- 時刻 t のマス x。時刻 0 では x = 0 だけが ON(黒)。 -/
+def cell (R : Nat) : Nat → Int → Bool
+  | 0, x => decide (x = 0)
+  | t + 1, x => rule R (cell R t (x - 1)) (cell R t x) (cell R t (x + 1))
+
+/-- 段 t で、時計 i が次に鳴るまでの残りの段数。0 なら、いま鳴っている。 -/
+def wait : Nat → Int → Nat
+  | 0, i => if i = 0 then 1 else 0
+  | t + 1, i =>
+    match wait t i with
+    | 0 => if decide (wait t (i - 1) = 0) = decide (wait t (i + 1) = 0) then 1 else 2
+    | n + 1 => n
+
+/-- 段 t に時計 i が鳴っているか。 -/
+def rings (t : Nat) (i : Int) : Bool := decide (wait t i = 0)
+
+/-- 奇数番目のマス 2i+1 の色を、時計で書いたもの。 -/
+def both : Nat → Int → Bool
+  | 0, _ => false
+  | t + 1, i => rings t i && rings t (i + 1)
+
+theorem wait_zero (t : Nat) (i : Int) (h : wait t i = 0) :
+    wait (t + 1) i = if rings t (i - 1) = rings t (i + 1) then 1 else 2 := by
+  simp only [wait, h, rings]
+  rfl
+
+theorem wait_succ (t : Nat) (i : Int) (n : Nat) (h : wait t i = n + 1) : wait (t + 1) i = n := by
+  simp only [wait, h]
+
+theorem wait_le (t : Nat) (i : Int) : wait t i ≤ 2 := by
+  induction t with
+  | zero => simp only [wait]; split <;> omega
+  | succ t ih =>
+    cases h : wait t i with
+    | zero => rw [wait_zero t i h]; split <;> omega
+    | succ n => rw [wait_succ t i n h]; omega
+
+theorem rule_ends : ∀ a b o : Bool, (o = true → a = false ∧ b = false) → rule 73 (!a) o (!b) = (a && b) := by decide
+
+theorem rule_xor : ∀ a b : Bool, rule 73 a true b = !decide (a = b) := by decide
+
+/-- 奇数番目のマスが黒なら、その両どなりの時計は、いまは鳴っていない。 -/
+theorem both_quiet (t : Nat) (i : Int) (h : both t i = true) : rings t i = false ∧ rings t (i + 1) = false := by
+  cases t with
+  | zero => cases h
+  | succ t =>
+    simp only [both, Bool.and_eq_true] at h
+    obtain ⟨h1, h2⟩ := h
+    simp only [rings, decide_eq_true_eq] at h1 h2
+    constructor
+    · simp only [rings, decide_eq_false_iff_not]; rw [wait_zero t i h1]; split <;> omega
+    · simp only [rings, decide_eq_false_iff_not]; rw [wait_zero t (i + 1) h2]; split <;> omega
+
+/-- 時計が鳴っているとき、その両どなりの奇数番目のマスは白い。 -/
+theorem ringing_white (t : Nat) (i : Int) (h : rings t i = true) : both t (i - 1) = false ∧ both t i = false := by
+  constructor
+  · cases h2 : both t (i - 1) with
+    | false => rfl
+    | true => have := (both_quiet t (i - 1) h2).2; rw [show i - 1 + 1 = i by omega, h] at this; cases this
+  · cases h2 : both t i with
+    | false => rfl
+    | true => have := (both_quiet t i h2).1; rw [h] at this; cases this
+
+/-- 鳴っていない時計は、両どなりのマスの色が同じなら次に鳴り、違うなら次も鳴らない。 -/
+theorem quiet_step (t : Nat) (i : Int) (h : rings t i = false) :
+    rings (t + 1) i = decide (both t (i - 1) = both t i) := by
+  have hw : wait t i ≠ 0 := by simpa only [rings, decide_eq_false_iff_not] using h
+  cases t with
+  | zero =>
+    have hi : i = 0 := by
+      by_cases e : i = 0
+      · exact e
+      · exact absurd (by simp only [wait, if_neg e]) hw
+    subst hi; decide
+  | succ s =>
+    have e1 : both (s + 1) (i - 1) = (rings s (i - 1) && rings s i) := by
+      show (rings s (i - 1) && rings s (i - 1 + 1)) = _
+      rw [show i - 1 + 1 = i by omega]
+    have e2 : both (s + 1) i = (rings s i && rings s (i + 1)) := rfl
+    rw [e1, e2]
+    cases hs : wait s i with
+    | zero =>
+      have r : rings s i = true := by simp only [rings, hs, decide_true]
+      simp only [r, Bool.and_true, Bool.true_and]
+      have hz := wait_zero s i hs
+      by_cases e : rings s (i - 1) = rings s (i + 1)
+      · rw [if_pos e] at hz
+        rw [decide_eq_true e]; simp only [rings, wait_succ (s + 1) i 0 hz, decide_true]
+      · rw [if_neg e] at hz
+        rw [decide_eq_false e]; simp only [rings, wait_succ (s + 1) i 1 hz]; decide
+    | succ n =>
+      have r : rings s i = false := by simp only [rings, hs]; exact decide_eq_false (by omega)
+      simp only [r, Bool.and_false, Bool.false_and]
+      have hn := wait_succ s i n hs
+      have hle := wait_le s i
+      have : n = 1 := by omega
+      subst this
+      simp only [rings, wait_succ (s + 1) i 0 hn]
+
+theorem main (t : Nat) : (∀ i : Int, cell 73 t (2 * i) = !rings t i) ∧ (∀ i : Int, cell 73 t (2 * i + 1) = both t i) := by
+  induction t with
+  | zero =>
+    constructor
+    · intro i
+      by_cases h : i = 0
+      · subst h; decide
+      · have a : cell 73 0 (2 * i) = false := by simp only [cell]; exact decide_eq_false (by omega)
+        have b : rings 0 i = true := by simp only [rings, wait, if_neg h, decide_true]
+        rw [a, b]; rfl
+    · intro i
+      simp only [cell, both]; exact decide_eq_false (by omega)
+  | succ t ih =>
+    obtain ⟨he, ho⟩ := ih
+    constructor
+    · intro i
+      show rule 73 (cell 73 t (2 * i - 1)) (cell 73 t (2 * i)) (cell 73 t (2 * i + 1)) = _
+      rw [show 2 * i - 1 = 2 * (i - 1) + 1 by omega, ho (i - 1), he i, ho i]
+      cases r : rings t i with
+      | true =>
+        obtain ⟨a, b⟩ := ringing_white t i r
+        rw [a, b]
+        have hw : wait t i = 0 := by simpa only [rings, decide_eq_true_eq] using r
+        have : rings (t + 1) i = false := by
+          simp only [rings, decide_eq_false_iff_not]; rw [wait_zero t i hw]; split <;> omega
+        rw [this]; decide
+      | false => rw [quiet_step t i r, Bool.not_false, rule_xor]
+    · intro i
+      show rule 73 (cell 73 t (2 * i + 1 - 1)) (cell 73 t (2 * i + 1)) (cell 73 t (2 * i + 1 + 1)) = _
+      rw [show 2 * i + 1 - 1 = 2 * i by omega, show 2 * i + 1 + 1 = 2 * (i + 1) by omega, he i, ho i, he (i + 1)]
+      exact rule_ends _ _ _ (both_quiet t i)
+
+/-- 1. 偶数番目のマス 2i は、時計 i が鳴っている段だけ白い。 -/
+theorem even_cells (t : Nat) (i : Int) : cell 73 t (2 * i) = !rings t i := (main t).1 i
+
+/-- 2. 奇数番目のマス 2i+1 は、1 つ前の段で時計 i と i+1 が同時に鳴ったときだけ黒い。 -/
+theorem odd_cells (t : Nat) (i : Int) : cell 73 (t + 1) (2 * i + 1) = (rings t i && rings t (i + 1)) := (main (t + 1)).2 i
+
+theorem odd_start (i : Int) : cell 73 0 (2 * i + 1) = false := (main 0).2 i
+
+/-- 3. 鳴ってから、次に鳴るまで。 -/
+theorem next_ring (t : Nat) (i : Int) (h : rings t i = true) :
+    rings (t + 1) i = false ∧
+    (rings (t + 2) i = true ↔ rings t (i - 1) = rings t (i + 1)) ∧
+    (rings t (i - 1) ≠ rings t (i + 1) → rings (t + 3) i = true) := by
+  have hw : wait t i = 0 := by simpa only [rings, decide_eq_true_eq] using h
+  have hz := wait_zero t i hw
+  by_cases e : rings t (i - 1) = rings t (i + 1)
+  · rw [if_pos e] at hz
+    have h2 := wait_succ (t + 1) i 0 hz
+    refine ⟨by simp only [rings, hz]; decide, ⟨fun _ => e, fun _ => by simp only [rings, h2]; decide⟩, fun n => absurd e n⟩
+  · rw [if_neg e] at hz
+    have h2 := wait_succ (t + 1) i 1 hz
+    have h3 := wait_succ (t + 2) i 0 h2
+    refine ⟨by simp only [rings, hz]; decide, ⟨fun k => absurd k (by simp only [rings, h2]; decide), fun k => absurd k e⟩, fun _ => by simp only [rings, h3]; decide⟩
+
+/-! ## 右端の 4 段ごとのくり返し -/
+
+/-- 光の届いていない外側は、偶数段で白、奇数段で黒。 -/
+theorem far (t : Nat) (x : Int) (h : (t : Int) < x) : cell 73 t x = decide (t % 2 = 1) := by
+  induction t generalizing x with
+  | zero => simp only [cell]; rw [decide_eq_false (show ¬ (x = 0) by omega)]; decide
+  | succ t ih =>
+    show rule 73 _ _ _ = _
+    rw [ih (x - 1) (by omega), ih x (by omega), ih (x + 1) (by omega)]
+    rcases Nat.mod_two_eq_zero_or_one t with e | e
+    · rw [e, show (t + 1) % 2 = 1 by omega]; decide
+    · rw [e, show (t + 1) % 2 = 0 by omega]; decide
+
+theorem edge0 (t : Nat) : cell 73 t t = decide (t % 2 = 0) := by
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    show rule 73 (cell 73 t ((t + 1 : Nat) - 1)) (cell 73 t (t + 1 : Nat)) (cell 73 t ((t + 1 : Nat) + 1)) = _
+    rw [show ((t + 1 : Nat) : Int) - 1 = t by omega, ih, far t _ (by omega), far t _ (by omega)]
+    rcases Nat.mod_two_eq_zero_or_one t with e | e
+    · rw [e, show (t + 1) % 2 = 1 by omega]; decide
+    · rw [e, show (t + 1) % 2 = 0 by omega]; decide
+
+theorem edge1 (t : Nat) : cell 73 t ((t : Int) - 1) = false := by
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    show rule 73 (cell 73 t (((t + 1 : Nat) : Int) - 1 - 1)) (cell 73 t (((t + 1 : Nat) : Int) - 1)) (cell 73 t (((t + 1 : Nat) : Int) - 1 + 1)) = _
+    rw [show ((t + 1 : Nat) : Int) - 1 - 1 = (t : Int) - 1 by omega, show ((t + 1 : Nat) : Int) - 1 = (t : Int) by omega, ih, edge0,
+      far t _ (by omega)]
+    rcases Nat.mod_two_eq_zero_or_one t with e | e
+    · rw [e]; decide
+    · rw [e]; decide
+
+theorem edge2 (t : Nat) : cell 73 (t + 1) (((t + 1 : Nat) : Int) - 2) = decide ((t + 1) % 2 = 0) := by
+  induction t with
+  | zero => decide
+  | succ t ih =>
+    show rule 73 (cell 73 (t + 1) (((t + 1 + 1 : Nat) : Int) - 2 - 1)) (cell 73 (t + 1) (((t + 1 + 1 : Nat) : Int) - 2))
+      (cell 73 (t + 1) (((t + 1 + 1 : Nat) : Int) - 2 + 1)) = _
+    rw [show ((t + 1 + 1 : Nat) : Int) - 2 - 1 = ((t + 1 : Nat) : Int) - 2 by omega,
+      show ((t + 1 + 1 : Nat) : Int) - 2 = ((t + 1 : Nat) : Int) - 1 by omega, ih, edge1,
+      show ((t + 1 : Nat) : Int) - 1 + 1 = ((t + 1 : Nat) : Int) by omega, edge0]
+    rcases Nat.mod_two_eq_zero_or_one (t + 1) with e | e
+    · rw [e, show (t + 1 + 1) % 2 = 1 by omega]; decide
+    · rw [e, show (t + 1 + 1) % 2 = 0 by omega]; decide
+
+/-- 4. 右端から 4 番目のマスは、段を 4 で割った余りが 0 か 1 のときだけ黒い(段 1 から先)。 -/
+theorem edge_four (t : Nat) : cell 73 (t + 1) (((t + 1 : Nat) : Int) - 3) = decide ((t + 1) % 4 < 2) := by
+  induction t with
+  | zero => decide
+  | succ t ih =>
+    show rule 73 (cell 73 (t + 1) (((t + 1 + 1 : Nat) : Int) - 3 - 1)) (cell 73 (t + 1) (((t + 1 + 1 : Nat) : Int) - 3))
+      (cell 73 (t + 1) (((t + 1 + 1 : Nat) : Int) - 3 + 1)) = _
+    rw [show ((t + 1 + 1 : Nat) : Int) - 3 - 1 = ((t + 1 : Nat) : Int) - 3 by omega,
+      show ((t + 1 + 1 : Nat) : Int) - 3 = ((t + 1 : Nat) : Int) - 2 by omega, ih, edge2,
+      show ((t + 1 : Nat) : Int) - 2 + 1 = ((t + 1 : Nat) : Int) - 1 by omega, edge1]
+    have h : (t + 1) % 4 = 0 ∨ (t + 1) % 4 = 1 ∨ (t + 1) % 4 = 2 ∨ (t + 1) % 4 = 3 := by omega
+    rcases h with e | e | e | e
+    · rw [e, show (t + 1) % 2 = 0 by omega, show (t + 1 + 1) % 4 = 1 by omega]; decide
+    · rw [e, show (t + 1) % 2 = 1 by omega, show (t + 1 + 1) % 4 = 2 by omega]; decide
+    · rw [e, show (t + 1) % 2 = 0 by omega, show (t + 1 + 1) % 4 = 3 by omega]; decide
+    · rw [e, show (t + 1) % 2 = 1 by omega, show (t + 1 + 1) % 4 = 0 by omega]; decide
+
+/-- p 段ごとに見て、右端から 4 番目のマスの色がずっと変わらないなら、p は 4 の倍数。 -/
+theorem period_four (T p : Nat)
+    (h : ∀ s : Nat, cell 73 (T + p * s + 1) (((T + p * s + 1 : Nat) : Int) - 3) = cell 73 (T + 1) (((T + 1 : Nat) : Int) - 3)) :
+    p % 4 = 0 := by
+  have key : ∀ s : Nat, ((T + p * s + 1) % 4 < 2 ↔ (T + 1) % 4 < 2) := by
+    intro s
+    have := h s
+    rw [edge_four, edge_four] at this
+    exact decide_eq_decide.mp this
+  have h2 := key 2
+  have h3 := key 3
+  omega
+
+end Clocks
+
+#print axioms Clocks.even_cells
+#print axioms Clocks.odd_cells
+#print axioms Clocks.next_ring
+#print axioms Clocks.edge_four
+#print axioms Clocks.period_four
+
+
+
+
+/-! Restrictions on the local lattices generated by genuine initial theta data.
+The last lemma isolates a local containment. No global comparison is assumed. -/
+
+namespace Iut.BlindDirect
+set_option quotPrecheck false
+
+open NumberField Wall WallEquiv
+open scoped Pointwise
+noncomputable section
+
+variable (D : InitialThetaData.{0})
+
+/-- The numerator of the distinguished slope is prime to the level. -/
+lemma level_not_dvd (i : Fin (nC D)) (w : FinitePlace D.F)
+    (hw : w ∈ badPlacesOver D.F D.E D.VBad) :
+    ¬ D.ℓ ∣ (i.val + 1)^2 * D.qOrder w hw := by
+  have hp : D.ℓ.Prime := D.prime.ℓ_prime
+  have hi : i.val < (D.ℓ - 1) / 2 := i.isLt
+  intro hd
+  have hq := (Nat.Prime.coprime_iff_not_dvd hp).mp (D.coprime_qOrder w hw)
+  have h := hp.dvd_of_dvd_pow ((hp.dvd_mul.mp hd).resolve_right hq)
+  have := Nat.le_of_dvd (Nat.succ_pos i.val) h
+  omega
+
+/-- A lower bound for the distance above every smaller integral exponent,
+including the floor. -/
+lemma slope_separation (i : Fin (nC D)) (v : FinitePlace D.Kt) (w : FinitePlace D.F)
+    (h : (Place.finite v).LiesOver (Place.finite w))
+    (hw : w ∈ badPlacesOver D.F D.E D.VBad) (m : ℕ)
+    (hm : (m : ℝ) ≤ ((i.val + 1 : ℕ) : ℝ)^2 * ordp D.Kt v (D.qroot v)) :
+    1 / (2 * (D.ℓ : ℝ) * ramIdx D.F w) ≤
+      ((i.val + 1 : ℕ) : ℝ)^2 * ordp D.Kt v (D.qroot v) - m := by
+  let A := (i.val + 1)^2 * D.qOrder w hw
+  let B := 2 * D.ℓ * ramIdx D.F w
+  have hB : (0 : ℝ) < B := by
+    exact_mod_cast Nat.mul_pos (Nat.mul_pos two_pos D.prime.ℓ_prime.pos) (ramIdx_pos' w)
+  have hr : ((i.val + 1 : ℕ) : ℝ)^2 * ordp D.Kt v (D.qroot v) = (A : ℝ) / B := by
+    rw [D.ordp_qroot v w h hw, ← mul_div_assoc]
+    simp only [A, B, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
+  rw [hr] at hm ⊢
+  have hle : m * B ≤ A := by exact_mod_cast (le_div_iff₀ hB).mp hm
+  have hne : m * B ≠ A := by
+    intro he
+    apply level_not_dvd D i w hw
+    change D.ℓ ∣ A
+    rw [← he]
+    exact ⟨m * 2 * ramIdx D.F w, by unfold B; ring⟩
+  have hstep : m * B + 1 ≤ A := Nat.succ_le_of_lt (lt_of_le_of_ne hle hne)
+  have hcast : (m : ℝ) * B + 1 ≤ A := by exact_mod_cast hstep
+  have hBc : (B : ℝ) = 2 * (D.ℓ : ℝ) * ramIdx D.F w := by simp [B]
+  rw [← hBc, le_sub_iff_add_le, le_div_iff₀ hB, add_mul, div_mul_cancel₀ _ hB.ne']
+  linarith
+
+variable (i : Fin (nC D)) (p : Nat.Primes)
+  (c : InitialThetaData.Lab (nC D) i → LocalTheory.Fiber D.Fmod (.finite p))
+
+local notation "T" => LocalTheory.tuple D.placeSect (.finite p) c
+local notation "L" => LocalTheory.shell D.Kt p T
+local notation "P" => ((p : ℕ) : LocalTheory.Tensor D.Kt (.finite p) T)
+local notation "V" => LocalConstruct.componentVol (.finite p) T
+local notation "H" => LocalTheory.leastHull (.finite p) T
+local notation "v₀" => LocalTheory.sectPlace D.placeSect (c (InitialThetaData.distinguished _ i))
+local notation "a₀" => (((i.val + 1 : ℕ) : ℝ)^2 * ordp D.Kt v₀ (D.qroot v₀))
+
+/-- Two exact shifts with a common admissible reference region. -/
+lemma shift_difference (m : ℕ) (U : Set (LocalTheory.Tensor D.Kt (.finite p) T))
+    (hU : U ∈ LocalTheory.admissible D.Kt (.finite p) T) :
+    V (P ^ m • U) - V (D.scaleElt (nC D) i p c • U) =
+      (a₀ - m) * Real.log p := by
+  have hp := (LocalConstruct.isUnit_natCast_prime p T).pow m
+  have hs := D.isUnit_scaleElt _ i p c
+  have h₁ := LocalConstruct.admissible_haar_pos hU
+  have h₂ := LocalConstruct.admissible_haar_lt_top hU
+  rw [LocalConstruct.componentVol_units_smul hp h₁ h₂,
+    LocalConstruct.componentVol_units_smul hs h₁ h₂]
+  have hvp : V (P ^ m • LocalTheory.integral D.Kt (.finite p) T) = -(m : ℝ) * Real.log p :=
+    LocalConstruct.componentVol_prime_pow_smul_integral p T
+      (LocalTheory.tuple_isOver D.placeSect p c) m
+  have hvs : V (D.scaleElt (nC D) i p c • LocalTheory.integral D.Kt (.finite p) T) =
+      -a₀ * Real.log p := Wall.componentVol_scaleElt D i p c
+  change V (P ^ m • LocalTheory.integral D.Kt (.finite p) T) + V U -
+      (V (D.scaleElt (nC D) i p c • LocalTheory.integral D.Kt (.finite p) T) + V U) = _
+  rw [hvp, hvs]
+  ring
+
+/-- The orbit cannot lie one full p-adic step deeper than the distinguished slope. -/
+lemma theta_not_too_deep (m : ℕ) (hm : a₀ < m) :
+    ¬ D.thetaFinite (nC D) i p c ⊆ P ^ m • L := by
+  intro h
+  have hL := LocalTheory.shell_admissible p T
+  have hsub : D.scaleElt (nC D) i p c • L ⊆ P ^ m • L :=
+    (lgpComp_subset_theta D i (.finite p) c).trans h
+  have hvol := LocalConstruct.componentVol_le_of_subset hsub
+    (LocalConstruct.admissible_haar_pos (lgpComp_admissible D i (.finite p) c))
+    (LocalConstruct.admissible_haar_lt_top (LocalConstruct.units_smul_mem_admissible
+      ((LocalConstruct.isUnit_natCast_prime p T).pow m) hL))
+  have hneg := mul_neg_of_neg_of_pos (sub_neg.mpr hm)
+    (Real.log_pos (show (1 : ℝ) < p by exact_mod_cast p.2.one_lt))
+  rw [← shift_difference D i p c m L hL] at hneg
+  exact (not_lt.mpr hvol) (sub_neg.mp hneg)
+
+/-- Local reduction of the gain to containment of a scalar multiple of the shell
+in the hull of the union. The scalar multiple need not lie in the union itself. -/
+lemma ind2_lower_of_floor_shell (w : FinitePlace D.F)
+    (h : (Place.finite v₀).LiesOver (Place.finite w))
+    (hw : w ∈ badPlacesOver D.F D.E D.VBad)
+    (hsub : P ^ ⌊a₀⌋₊ • L ⊆ H (D.thetaFinite (nC D) i p c)) :
+    1 / (2 * (D.ℓ : ℝ) * ramIdx D.F w) * Real.log p ≤ ind2Term D i p c := by
+  have hL := LocalTheory.shell_admissible p T
+  have hθ := D.thetaComponentOn_admissible _ i _ (InitialThetaData.ivLabels_nonempty _ i)
+    (.finite p) c
+  have hp := (LocalConstruct.isUnit_natCast_prime p T).pow ⌊a₀⌋₊
+  have hs : P ^ ⌊a₀⌋₊ • H L ⊆ H (D.thetaFinite (nC D) i p c) := by
+    rw [← LocalTheory.leastHull_units_smul hp hL]
+    obtain ⟨b, hb, _, he⟩ := LocalTheory.exists_leastHull_eq hθ
+    change H (D.thetaFinite (nC D) i p c) = _ at he
+    rw [he] at hsub ⊢
+    exact LocalTheory.leastHull_subset hb hsub
+  have hvol := LocalConstruct.componentVol_le_of_subset hs
+    (LocalConstruct.admissible_haar_pos (LocalConstruct.units_smul_mem_admissible hp
+      (LocalTheory.leastHull_admissible hL)))
+    (LocalConstruct.admissible_haar_lt_top (LocalTheory.leastHull_admissible hθ))
+  have hnn : 0 ≤ a₀ := mul_nonneg (sq_nonneg _) (D.ordp_qroot_nonneg v₀)
+  have hsep := slope_separation D i v₀ w h hw _ (Nat.floor_le hnn)
+  have hl := mul_le_mul_of_nonneg_right hsep
+    (Real.log_pos (show (1 : ℝ) < p by exact_mod_cast p.2.one_lt)).le
+  rw [← shift_difference D i p c _ _ (LocalTheory.leastHull_admissible hL)] at hl
+  exact hl.trans (sub_le_sub hvol le_rfl)
+end
+end Iut.BlindDirect
+
+
+
+/-! Ramification forced by the Tate root, a uniform shell-radius lower bound
+at every bad place and a sufficient condition in terms of base q-orders. -/
+noncomputable section
+namespace Iut.Origin
+open NumberField Wall WallEquiv LocalTheory
+open scoped Pointwise
+
+variable (D : InitialThetaData.{0})
+
+theorem bad_ramification (v : FinitePlace D.Kt) (h : IsBadK D v) :
+    D.ℓ ∣ ramIdx D.Kt v := by
+  haveI : Fact (residueChar v).Prime := ⟨residueChar_prime v⟩
+  obtain ⟨m, hm, _⟩ := LocalConstruct.exists_pow_eq_zpow_mul
+    (p := residueChar v) rfl (D.qroot_ne_zero v) (dvd_refl _)
+  by_contra hn
+  have hp : Nat.Prime D.ℓ := D.prime.ℓ_prime
+  exact D.not_integer_mul_ordp_qroot_of_bad v h _ (hp.coprime_iff_not_dvd.mpr hn) ⟨m,hm⟩
+
+section Local
+open LocalConstruct PadicLogVolume
+variable {K : Type} [Field K] [NumberField K] {v : FinitePlace K} {p : Nat.Primes}
+
+theorem radius_ge_mem (hv : residueChar v = p) {x : completionAt K v}
+    (hx : x ∈ Iut.logShell (completionAt K v) p) (hn : x ≠ 0) :
+    -ordp K v x ≤ logShellRadius v p := by
+  obtain ⟨y, _, _, hmax, hr⟩ := exists_isGreatest_logShellRadius hv
+  rw [hr]
+  apply neg_le_neg
+  unfold ordp
+  exact div_le_div_of_nonneg_right
+    (neg_le_neg (Real.log_le_log (norm_pos_iff.mpr hn) (hmax x hx)))
+    (mul_pos (by exact_mod_cast localDeg_pos v)
+      (Real.log_pos (by exact_mod_cast (residueChar_prime v).one_lt))).le
+
+theorem radius_nonneg (hv : residueChar v = p) : 0 ≤ logShellRadius v p := by
+  have h := radius_ge_mem hv (x := 1)
+    (closedBall_subset_logShell p.2 (norm_natCast_lt_one_completion hv) (by simp)) one_ne_zero
+  simpa [ordp] using h
+
+/-- The logarithm on principal units contains a point of normalized valuation
+k/e whenever k/e > 1/(p-1). -/
+theorem radius_ge_cut (hv : residueChar v = p) (ho : Odd (p : ℕ)) (k : ℕ)
+    (hk : 1 / ((p : ℝ) - 1) < (k : ℝ) / ramIdx K v) :
+    1 - (k : ℝ) / ramIdx K v ≤ logShellRadius v p := by
+  let y := unif v ^ k
+  have hy : y ≠ 0 := pow_ne_zero _ (unif_ne_zero v)
+  have hyv : ordp K v y = (k : ℝ) / ramIdx K v := by
+    rw [div_eq_mul_inv, show y = unif v ^ k from rfl, ordp_pow', ordp_unif]
+  have hpk := norm_natCast_lt_one_completion hv
+  have hnorm := norm_eq_rpow_ordp v hy
+  rw [hv,hyv] at hnorm
+  obtain ⟨a, ha, heq⟩ := exists_padicLog_eq_of_norm_le_rpow p.2 hpk hk hnorm.le
+  have hpos : 0 < (k : ℝ) / ramIdx K v :=
+    lt_trans (one_div_pos.mpr (sub_pos.mpr (by exact_mod_cast p.2.one_lt))) hk
+  have hu : ‖1 + a - 1‖ < 1 := by
+    simpa using ha.trans_lt (Real.rpow_lt_one (norm_nonneg _) hpk hpos)
+  let P : completionAt K v := (p : ℕ)
+  have hP : P ≠ 0 := by unfold P; exact_mod_cast p.2.ne_zero
+  have hPv : ordp K v P = 1 := by
+    unfold P
+    rw [← hv, ordp_residueChar]
+  have h2 : ordp K v 2 = 0 := by
+    unfold ordp
+    rw [norm_two_eq_one p.2 hpk ho, Real.log_one, neg_zero, zero_div]
+  have h2P : 2 * P ≠ 0 := mul_ne_zero two_ne_zero hP
+  have hx : (2 * P)⁻¹ * y ∈ Iut.logShell (completionAt K v) p :=
+    ⟨1 + a,hu,by rw [heq]⟩
+  have h := radius_ge_mem hv hx (mul_ne_zero (inv_ne_zero h2P) hy)
+  rw [LocalConstruct.ordp_mul _ _ _ (inv_ne_zero h2P) hy, ordp_inv,
+    LocalConstruct.ordp_mul _ _ _ two_ne_zero hP,h2,hPv,hyv] at h
+  linarith only [h]
+
+theorem fits_mul {x y : completionAt K v} {a b : ℤ}
+    (hx : fits p v x a) (hy : fits p v y b) : fits p v (x*y) (a+b) := by
+  intro z hz
+  obtain ⟨u,hu,he⟩ := hy z hz
+  obtain ⟨t,ht,hf⟩ := hx u hu
+  refine ⟨t,ht,?_⟩
+  rw [mul_assoc, he, mul_left_comm x, hf, zpow_add₀ (by exact_mod_cast p.2.ne_zero)]
+  ring
+end Local
+
+/-- Choose the first multiple of 1/ℓ strictly above 1/2. It is at most 3/5,
+including for residue characteristic 3. -/
+theorem radius_bad (v : FinitePlace D.Kt) {p : Nat.Primes}
+    (hv : residueChar v = p) (hb : IsBadK D v) :
+    (2 : ℝ) / 5 ≤ LocalConstruct.logShellRadius v p := by
+  have ho : Odd (p : ℕ) := by
+    obtain ⟨u,hu,hvu⟩ := hb
+    rw [← hv, residueChar_eq_of_liesOver hvu]
+    exact D.global.bad_odd u hu
+  have hp3 : 3 ≤ (p : ℕ) := by
+    obtain ⟨m,hm⟩ := ho
+    have := p.2.two_le
+    omega
+  have h5 : 5 ≤ D.ℓ := D.prime.five_le
+  have hprime : Nat.Prime D.ℓ := D.prime.ℓ_prime
+  obtain ⟨a,ha⟩ := hprime.odd_of_ne_two (by omega)
+  obtain ⟨b,hb'⟩ := bad_ramification D v hb
+  have he : 0 < ramIdx D.Kt v := ramIdx_pos' _
+  have hb0 : 0 < b := Nat.pos_of_ne_zero (fun h => by rw [h,mul_zero] at hb'; omega)
+  let k := (a+1)*b
+  have he' : (0 : ℝ) < ramIdx D.Kt v := by exact_mod_cast he
+  have hl : (1 : ℝ)/2 < (k : ℝ) / ramIdx D.Kt v := by
+    rw [div_lt_div_iff₀ (by norm_num) he', one_mul]
+    have hn : ramIdx D.Kt v < k*2 := by
+      rw [hb', show k*2 = ((a+1)*2)*b by unfold k; ring]
+      exact Nat.mul_lt_mul_of_pos_right (by omega) hb0
+    exact_mod_cast hn
+  have hu : (k : ℝ) / ramIdx D.Kt v ≤ 3/5 := by
+    rw [div_le_div_iff₀ he' (by norm_num)]
+    have hn : k*5 ≤ 3*ramIdx D.Kt v := by
+      rw [hb', ← mul_assoc, show k*5 = ((a+1)*5)*b by unfold k; ring]
+      exact Nat.mul_le_mul_right _ (by omega)
+    exact_mod_cast hn
+  have hp3' : (3 : ℝ) ≤ p := by exact_mod_cast hp3
+  have ht : 1 / ((p : ℝ)-1) ≤ 1/2 :=
+    one_div_le_one_div_of_le (by norm_num) (by linarith)
+  exact le_trans (by linarith only [hu]) (radius_ge_cut hv ho k (ht.trans_lt hl))
+
+theorem arch_nonneg (i : Fin (nC D)) : 0 ≤ hullPacket D i .infinite := by
+  refine Finset.sum_nonneg fun c _ => mul_nonneg
+    (Finset.prod_nonneg fun _ _ => (weight_pos _ _ _).le) ?_
+  let C := LocalTheory.tuple D.placeSect .infinite c
+  obtain ⟨a,ha,hs,he⟩ := exists_leastHull_eq (vcIComp_admissible D i .infinite c)
+  have hone : 1 ∈ vcIComp D i .infinite c :=
+    LocalConstruct.archLogShellSet_subset_archLogShell C (LocalConstruct.one_mem_archLogShellSet C)
+  obtain ⟨z,hz,haz⟩ := hs hone
+  change a * z = 1 at haz
+  have hsub : (1 : LocalTheory.Tensor D.Kt .infinite C) • integral D.Kt .infinite C ⊆
+      a • integral D.Kt .infinite C := by
+    rw [one_smul]
+    intro x hx
+    refine ⟨z*x,?_,?_⟩
+    · change z ∈ LocalConstruct.archIntegral C at hz
+      change x ∈ LocalConstruct.archIntegral C at hx
+      change z*x ∈ LocalConstruct.archIntegral C
+      intro m
+      rw [map_mul,norm_mul]
+      exact (mul_le_of_le_one_right (norm_nonneg _) (hx m)).trans (hz m)
+    · change a * (z*x) = x
+      rw [← mul_assoc,haz,one_mul]
+  have h := componentVol_mono D.Kt .infinite C 1 a isUnit_one ha hsub
+  rw [one_smul,componentVol_integral] at h
+  rw [he]
+  exact h
+
+theorem finite_packet (i : Fin (nC D)) (p : Nat.Primes) :
+    hullPacket D i (.finite p) =
+      ∑ w : EE.loc D p, weight D.Fmod (.finite p) w *
+        ((((i.val+2 : ℕ) : ℝ) * LocalConstruct.logShellRadius (sectPlace D.placeSect w) p)
+          * Real.log p) := by
+  classical
+  rw [hullPacket_finite]
+  simp_rw [tuple_finite,LocalConstruct.finPart_finite]
+  have h := sum_prod_tuple_mul_sum (ι := InitialThetaData.Lab (nC D) i)
+    (weight D.Fmod (.finite p)) (weight_sum_one D.Fmod _)
+    (fun w => LocalConstruct.logShellRadius (sectPlace D.placeSect w) p * Real.log p)
+  rw [LocalTheory.card_labelType,Finset.mul_sum] at h
+  exact h.trans (Finset.sum_congr rfl fun _ _ => by ring)
+
+theorem variant_of_radius
+    (h : ∀ (i : Fin (nC D)) (p : Nat.Primes) (w : EE.loc D p),
+      (rootDepth D i p w : ℝ) ≤ ((i.val+2 : ℕ) : ℝ) *
+        LocalConstruct.logShellRadius (sectPlace D.placeSect w) p) :
+    Corollary312Variant (concreteVariantData D) := by
+  apply (variant_iff_depth D).mpr
+  refine le_trans ?_ (le_add_of_nonneg_right (Wall.absLogQ_pos D).le)
+  rw [logVol_hull_vcI_eq, meanDepth]
+  refine div_le_div_of_nonneg_right (Finset.sum_le_sum fun i _ =>
+    finsum_le_finsum' (finite_support_depthAt D i) (finite_support_hullPacket D i) ?_)
+    (Nat.cast_nonneg _)
+  intro t
+  rcases t with p|_
+  · rw [depthAt,finite_packet]
+    exact Finset.sum_le_sum fun w _ => mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_right (h i p w)
+        (Real.log_pos (by exact_mod_cast p.2.one_lt)).le) (weight_pos _ _ _).le
+  · exact arch_nonneg D i
+
+/-- Sufficient arithmetic range. No restriction on the residue primes or their
+ramification beyond those already provided by the initial data. -/
+theorem variant_of_qOrder
+    (h : ∀ (v : FinitePlace D.F) (hv : v ∈ badPlacesOver D.F D.E D.VBad),
+      5 * D.qOrder v hv ≤ 8 * ramIdx D.F v) :
+    Corollary312Variant (concreteVariantData D) := by
+  apply variant_of_radius D
+  intro i p w
+  have hr := residueChar_sectPlace D.placeSect w
+  by_cases hb : IsBadK D (sectPlace D.placeSect w)
+  · obtain ⟨v,hv,hw⟩ := EE.above_bad D p w hb
+    have hd : (0 : ℝ) < EE.den D v := by exact_mod_cast EE.den_pos D v
+    have hj : 2*(i.val+1) ≤ D.ℓ := by
+      have hi := i.isLt
+      unfold nC at hi
+      omega
+    refine (rootDepth_le D i p w).trans (le_trans ?_
+      (mul_le_mul_of_nonneg_left (radius_bad D _ hr hb) (Nat.cast_nonneg _)))
+    rw [EE.rate_eq D i p w v hv hw, ← mul_div_assoc,
+      div_le_div_iff₀ hd (by norm_num)]
+    have hu : (i.val+1)^2 * D.qOrder v hv * 5 ≤ (i.val+2)*2*EE.den D v := by
+      calc
+        _ = (i.val+1)^2 * (5 * D.qOrder v hv) := by ring
+        _ ≤ (i.val+1)^2 * (8 * ramIdx D.F v) := Nat.mul_le_mul_left _ (h v hv)
+        _ = (i.val+1) * 2 * (2 * (i.val+1)) * (2 * ramIdx D.F v) := by ring
+        _ ≤ (i.val+2) * 2 * D.ℓ * (2 * ramIdx D.F v) :=
+          Nat.mul_le_mul_right _ (Nat.mul_le_mul (by omega) hj)
+        _ = _ := by unfold EE.den; ring
+    exact_mod_cast hu
+  · rw [(depth_zero_of_good D i p w hb).2, Int.cast_zero]
+    exact mul_nonneg (Nat.cast_nonneg _) (radius_nonneg hr)
+
+end Iut.Origin
+end
+
+
+
+namespace Iut.Origin
+open NumberField
+
+variable (D : InitialThetaData.{0})
+
+/-- The Tate root forces ℓ to divide the relative ramification index at
+every bad place, even when ℓ already divides the base absolute index. -/
+theorem bad_relative_ramification (v : FinitePlace D.Kt) (w : FinitePlace D.F)
+    (hvw : FinitePlace.LiesOver v w) (hw : w ∈ badPlacesOver D.F D.E D.VBad) :
+    D.ℓ ∣ relRamIdx v w := by
+  haveI : Fact (residueChar v).Prime := ⟨residueChar_prime v⟩
+  obtain ⟨m, hm, _⟩ := LocalConstruct.exists_pow_eq_zpow_mul
+    (p := residueChar v) rfl (D.qroot_ne_zero v) (dvd_refl _)
+  have hp : Nat.Prime D.ℓ := D.prime.ℓ_prime
+  have hℓ : (D.ℓ : ℝ) ≠ 0 := by exact_mod_cast hp.ne_zero
+  have he : (ramIdx D.F w : ℝ) ≠ 0 := by exact_mod_cast (ramIdx_pos' w).ne'
+  have hden : (2 * (D.ℓ : ℝ) * ramIdx D.F w) ≠ 0 :=
+    mul_ne_zero (mul_ne_zero two_ne_zero hℓ) he
+  rw [D.ordp_qroot v w hvw hw, ramIdx_eq_mul hvw, Nat.cast_mul,
+    ← mul_div_assoc, eq_div_iff hden] at hm
+  have heq : (relRamIdx v w : ℝ) * D.qOrder w hw = (D.ℓ : ℝ) * ((m : ℝ) * 2) := by
+    apply mul_left_cancel₀ he
+    rw [← mul_assoc, ← hm]
+    ring
+  have hd : (D.ℓ : ℤ) ∣ (relRamIdx v w : ℤ) * D.qOrder w hw := by
+    refine ⟨m * 2, ?_⟩
+    exact_mod_cast heq
+  apply (D.coprime_qOrder w hw).dvd_of_dvd_mul_right
+  exact_mod_cast hd
+
+end Iut.Origin
+
+
+noncomputable section
+namespace Iut.Origin
+open NumberField Wall WallEquiv LocalTheory
+open scoped Pointwise
+variable (D : InitialThetaData.{0})
+
+/-- The shifts at different labels of one actual local shell are coupled. -/
+theorem depth_coupled (i j k : Fin (nC D)) (p : Nat.Primes) (w : EE.loc D p)
+    (hs : (i.val+1)^2 + (j.val+1)^2 = (k.val+1)^2) :
+    rootDepth D i p w + rootDepth D j p w ≤ rootDepth D k p w := by
+  apply (rootDepth_exists D k p w).choose_spec.2
+  unfold rootFits
+  rw [←hs, pow_add]
+  exact fits_mul (rootDepth_exists D i p w).choose_spec.1
+    (rootDepth_exists D j p w).choose_spec.1
+
+/- Total section weight of bad places with a log(p) factor. -/
+open Classical in
+def massAt : RationalPlace → ℝ
+  | .infinite => 0
+  | .finite p => ∑ w : EE.loc D p, weight D.Fmod (.finite p) w *
+      (if IsBadK D (sectPlace D.placeSect w) then Real.log p else 0)
+
+def mass : ℝ := ∑ᶠ t, massAt D t
+
+theorem packet_lower (i : Fin (nC D)) (t : RationalPlace) :
+    (((i.val+2 : ℕ) : ℝ) * (2/5)) * massAt D t ≤ hullPacket D i t := by
+  classical
+  rcases t with p|_
+  · rw [massAt, Finset.mul_sum, finite_packet]
+    refine Finset.sum_le_sum fun w _ => ?_
+    rw [mul_left_comm]
+    apply mul_le_mul_of_nonneg_left _ (weight_pos _ _ _).le
+    have hr := residueChar_sectPlace D.placeSect w
+    have hl := (Real.log_pos (show (1 : ℝ) < p by exact_mod_cast p.2.one_lt)).le
+    by_cases hb : IsBadK D (sectPlace D.placeSect w)
+    · rw [if_pos hb]
+      exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
+        (radius_bad D _ hr hb) (Nat.cast_nonneg _)) hl
+    · rw [if_neg hb,mul_zero]
+      exact mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (radius_nonneg hr)) hl
+  · rw [massAt,mul_zero]
+    exact arch_nonneg D i
+
+theorem massAt_nonneg (t : RationalPlace) : 0 ≤ massAt D t := by
+  classical
+  rcases t with p|_
+  · rw [massAt]
+    refine Finset.sum_nonneg fun w _ => mul_nonneg (weight_pos _ _ _).le ?_
+    split
+    · exact (Real.log_pos (show (1 : ℝ) < p by exact_mod_cast p.2.one_lt)).le
+    · exact le_rfl
+  · exact le_rfl
+
+theorem packet_total (i : Fin (nC D)) :
+    (((i.val+2 : ℕ) : ℝ) * (2/5)) * mass D ≤ ∑ᶠ t, hullPacket D i t := by
+  rw [mass, mul_finsum]
+  refine finsum_le_finsum' ?_ (finite_support_hullPacket D i) (packet_lower D i)
+  refine (finite_support_hullPacket D i).subset ?_
+  intro t ht
+  exact (lt_of_lt_of_le (lt_of_le_of_ne (mul_nonneg (by positivity) (massAt_nonneg D t))
+    (Ne.symm ht)) (packet_lower D i t)).ne'
+
+theorem sum_labels (n : ℕ) :
+    ∑ j ∈ Finset.range n, (((j+2 : ℕ) : ℝ) * (2/5)) =
+      (n : ℝ) * (n+3) / 5 := by
+  induction n with
+  | zero => simp
+  | succ k ih =>
+    rw [Finset.sum_range_succ,ih]
+    push_cast
+    ring
+
+theorem global_volume_lower :
+    (((nC D : ℝ) + 3) / 5) * mass D ≤ logVol D (hullOf D (vcI D)) := by
+  rw [logVol_hull_vcI_eq,le_div_iff₀ (by exact_mod_cast nC_pos D)]
+  refine le_trans ?_ (Finset.sum_le_sum fun i _ => packet_total D i)
+  rw [← Finset.sum_mul, Fin.sum_univ_eq_sum_range
+    (fun j => (((j+2 : ℕ) : ℝ) * (2/5))) (nC D),sum_labels]
+  exact le_of_eq (by ring)
+
+/-- A sufficient budget using only bad-place data and the residue lower bound. -/
+theorem variant_of_budget
+    (h : (sFactor (nC D) - 1) * D.qPilot.absLogQ ≤
+      (((nC D : ℝ) + 3) / 5) * mass D + EE.guaranteed D) :
+    Corollary312Variant (concreteVariantData D) := by
+  apply EE.variant_of_guarantee D
+  linarith only [h,global_volume_lower D]
+end Iut.Origin
+end
+
+
+noncomputable section
+namespace Iut.Origin
+open NumberField Wall WallEquiv LocalTheory
+variable (D : InitialThetaData.{0})
+
+/-- Average over the labels before comparing the available radius. -/
+theorem variant_of_summed_depth
+    (h : ∀ (p : Nat.Primes) (w : EE.loc D p),
+      ∑ i : Fin (nC D), (rootDepth D i p w : ℝ) ≤
+      ∑ i : Fin (nC D), ((i.val+2 : ℕ) : ℝ) *
+        LocalConstruct.logShellRadius (sectPlace D.placeSect w) p) :
+    Corollary312Variant (concreteVariantData D) := by
+  apply (variant_iff_depth D).mpr
+  refine le_trans ?_ (le_add_of_nonneg_right (Wall.absLogQ_pos D).le)
+  rw [logVol_hull_vcI_eq, meanDepth]
+  rw [← finsum_sum_comm Finset.univ (fun t i => depthAt D i t)
+        (fun i _ => finite_support_depthAt D i),
+      ← finsum_sum_comm Finset.univ (fun t i => hullPacket D i t)
+        (fun i _ => finite_support_hullPacket D i)]
+  refine div_le_div_of_nonneg_right (finsum_le_finsum'
+    (Function.HasFiniteSupport.sum (f := depthAt D) (finite_support_depthAt D) _)
+    (Function.HasFiniteSupport.sum (f := hullPacket D) (finite_support_hullPacket D) _)
+    ?_) (Nat.cast_nonneg _)
+  intro t
+  rcases t with p|_
+  · simp_rw [depthAt, finite_packet]
+    rw [Finset.sum_comm,Finset.sum_comm (s := Finset.univ (α := Fin (nC D)))
+      (t := Finset.univ (α := EE.loc D p))]
+    refine Finset.sum_le_sum fun w _ => ?_
+    rw [← Finset.mul_sum,← Finset.mul_sum,← Finset.sum_mul,← Finset.sum_mul]
+    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (h p w)
+      (Real.log_pos (by exact_mod_cast p.2.one_lt)).le) (weight_pos _ _ _).le
+  · exact Finset.sum_le_sum fun i _ => arch_nonneg D i
+
+theorem variant_of_avg_order
+    (h : ∀ (v : FinitePlace D.F) (hv : v ∈ badPlacesOver D.F D.E D.VBad),
+      5 * (nC D + 1) * D.qOrder v hv ≤ 12 * (nC D + 3) * ramIdx D.F v) :
+    Corollary312Variant (concreteVariantData D) := by
+  apply variant_of_summed_depth D
+  intro p w
+  have hr := residueChar_sectPlace D.placeSect w
+  by_cases hb : IsBadK D (sectPlace D.placeSect w)
+  · obtain ⟨v,hv,hw⟩ := EE.above_bad D p w hb
+    refine (Finset.sum_le_sum (fun i _ => rootDepth_le D i p w)).trans
+      (le_trans ?_ (Finset.sum_le_sum fun i _ =>
+        mul_le_mul_of_nonneg_left (radius_bad D _ hr hb)
+          (Nat.cast_nonneg (i.val+2))))
+    simp_rw [fun i => EE.rate_eq D i p w v hv hw]
+    rw [← Finset.sum_div,← Finset.sum_mul, Fin.sum_univ_eq_sum_range
+      (fun j => (((j+1)^2 : ℕ) : ℝ)) (nC D),
+      Fin.sum_univ_eq_sum_range (fun j => (((j+2 : ℕ) : ℝ)*(2/5))) (nC D),sum_labels]
+    have hℓ : 2 * (nC D : ℝ) + 1 = D.ℓ := by
+      have hh : 5 ≤ D.ℓ := D.prime.five_le
+      have hp : D.ℓ.Prime := D.prime.ℓ_prime
+      have ho : Odd D.ℓ := hp.odd_of_ne_two (by omega)
+      obtain ⟨r,hr'⟩ := ho
+      exact_mod_cast (show 2*nC D + 1 = D.ℓ by unfold nC; omega)
+    have hx : (0 : ℝ) < D.ℓ := by exact_mod_cast D.prime.ℓ_prime.pos
+    have he : (0 : ℝ) < ramIdx D.F v := by exact_mod_cast ramIdx_pos' v
+    have hu : 5 * ((nC D : ℝ)+1) * D.qOrder v hv ≤
+        12 * ((nC D : ℝ)+3) * ramIdx D.F v := by exact_mod_cast h v hv
+    simp only [Nat.cast_pow,Nat.cast_add,Nat.cast_one,sum_range_succ_sq,hℓ,
+      EE.den,Nat.cast_mul,Nat.cast_ofNat]
+    field_simp
+    nlinarith only [mul_le_mul_of_nonneg_left hu (Nat.cast_nonneg (nC D) : (0:ℝ) ≤ _),hu]
+  · refine Finset.sum_le_sum fun i _ => ?_
+    rw [(depth_zero_of_good D i p w hb).2, Int.cast_zero]
+    exact mul_nonneg (Nat.cast_nonneg _) (radius_nonneg hr)
+end Iut.Origin
+end
+
+#print axioms Iut.BlindDirect.level_not_dvd
+#print axioms Iut.BlindDirect.slope_separation
+#print axioms Iut.BlindDirect.shift_difference
+#print axioms Iut.BlindDirect.theta_not_too_deep
+#print axioms Iut.BlindDirect.ind2_lower_of_floor_shell
+#print axioms Iut.Origin.bad_ramification
+#print axioms Iut.Origin.radius_ge_mem
+#print axioms Iut.Origin.radius_nonneg
+#print axioms Iut.Origin.radius_ge_cut
+#print axioms Iut.Origin.fits_mul
+#print axioms Iut.Origin.radius_bad
+#print axioms Iut.Origin.arch_nonneg
+#print axioms Iut.Origin.finite_packet
+#print axioms Iut.Origin.variant_of_radius
+#print axioms Iut.Origin.variant_of_qOrder
+#print axioms Iut.Origin.bad_relative_ramification
+#print axioms Iut.Origin.depth_coupled
+#print axioms Iut.Origin.packet_lower
+#print axioms Iut.Origin.massAt_nonneg
+#print axioms Iut.Origin.packet_total
+#print axioms Iut.Origin.sum_labels
+#print axioms Iut.Origin.global_volume_lower
+#print axioms Iut.Origin.variant_of_budget
+#print axioms Iut.Origin.variant_of_summed_depth
+#print axioms Iut.Origin.variant_of_avg_order

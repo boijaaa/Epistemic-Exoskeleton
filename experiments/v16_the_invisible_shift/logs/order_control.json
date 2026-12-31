@@ -1,0 +1,23 @@
+{
+  "train": {
+    "seed": 312160,
+    "records": 480,
+    "original_parity": 480,
+    "shuffled_parity": 250,
+    "shuffled_rule": 480
+  },
+  "test": {
+    "seed": 312161,
+    "records": 1000,
+    "original_parity": 1000,
+    "shuffled_parity": 484,
+    "shuffled_rule": 1000
+  },
+  "stress": {
+    "seed": 312162,
+    "records": 1000,
+    "original_parity": 1000,
+    "shuffled_parity": 502,
+    "shuffled_rule": 1000
+  }
+}

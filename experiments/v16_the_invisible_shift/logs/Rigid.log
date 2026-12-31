@@ -1,0 +1,4 @@
+OK
+'Rigid.submatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Rigid.dual' depends on axioms: [propext, Classical.choice, Quot.sound]

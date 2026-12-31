@@ -1,0 +1,39 @@
+ERROR
+trial.lean:47:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+trial.lean:50:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+trial.lean:112:58: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  finiteRow D v
+in the target expression
+  (fun v => (↑↑i + 2) * finiteRow D v) v = 0
+
+D : InitialThetaData
+i : Fin (nC D)
+key :
+  hullPacket D i = fun v =>
+    (↑↑i + 2) * finiteRow D v + if v = RationalPlace.infinite then hullPacket D i RationalPlace.infinite else 0
+v : RationalPlace
+hv : v ∈ Function.support fun v => (↑↑i + 2) * finiteRow D v
+h : finiteRow D v = 0
+⊢ (fun v => (↑↑i + 2) * finiteRow D v) v = 0
+
+trial.lean:133:6: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+
+trial.lean:133:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+
+trial.lean:141:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+trial.lean:198:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
