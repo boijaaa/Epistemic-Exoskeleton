@@ -280,6 +280,8 @@ Shanti-Return の回路、規則73の中心と壁、v0.15 の `Rigid.dual` を A
 
 [二つの曲線族を比較した](experiments/v19_theta_volume/)。[前編](experiments/v19_theta_volume/ThetaVolume/ThetaVolume.md)では、v0.18 の倍点族で正の整数シフトがどれだけ増えても、選択外の素数一つが必要な体積を供給することを示した。素数の存在は紙上で論証し、その条件から比較不等式を導く部分を Lean で検証した。
 
+**前編の続報**　[Family.md 第1〜4節](experiments/v19_theta_volume/ThetaVolume/Family.md)で紙上に残っていた[素数の存在証明](https://github.com/boijaaa/Lean-Formalizations/blob/main/EllipticPrimeWitness/Family.lean)を Lean で形式化した。指定の `Profile` と $j$ 不変量を持つこの族では、素数の存在を仮定せずに[体積不等式](https://github.com/boijaaa/Lean-Formalizations/blob/main/EllipticPrimeWitness/FamilyVolume.lean)まで導ける。[原稿との対応・検証記録・再現手順](https://github.com/boijaaa/Lean-Formalizations/tree/main/EllipticPrimeWitness/)を Lean-Formalizations に収録した。
+
 [後編](experiments/v19_theta_volume/ThetaVolume/ThetaFinal.md)では、選択する素数を動かすと、選択外の体積が有界のまま必要量が発散する族を構成した。この族では選択内だけで必要量を覆える。任意の初期Θデータで使える分岐の整除条件と、外部の数体版 abc 評価を使う増加率の議論を分けて収録した。**系3.12の全称命題は未証明。**
 
 ## v0.20　CarryBridge — 不等式を確かめるには、何か所を見ればよいか
