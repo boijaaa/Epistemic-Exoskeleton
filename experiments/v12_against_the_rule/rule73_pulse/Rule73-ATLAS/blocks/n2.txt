@@ -1,0 +1,7 @@
+families (0,) lower bound 12
+families (1,) lower bound 8
+families (0, 1) lower bound 16
+families (2,) lower bound 8
+families (3,) lower bound 8
+families (2, 3) lower bound 12
+adaptive, two rows, joint: at least 9

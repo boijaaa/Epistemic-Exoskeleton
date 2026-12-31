@@ -1,0 +1,12 @@
+states retaining a phase 6916
+additional inputs 0 states 8001
+additional inputs 1 states 17409
+additional inputs 2 states 37845
+additional inputs 3 states 30351
+additional inputs 4 states 11586
+additional inputs 5 states 10845
+additional inputs 6 states 4011
+additional inputs 7 states 3933
+additional inputs 8 states 0
+period 201001001021 maps to 001000001000
+period 001021201001 maps to 001000001000

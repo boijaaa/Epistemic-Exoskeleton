@@ -200,6 +200,8 @@ v0.9 の README は、37規則を入れ子22、不規則15と分けていた。�
 
 [Whatever](experiments/v12_against_the_rule/whatever/)では、足す型がある規則なら、**静かでない並び**（くり返して並べても、二度と元に戻らない並び）が1行の中で続けて並ぶ回数に、1つの上限があることを証明した。並びはどれでもよく、1組がどんな長さでもよい。Rule73-Ascent の「黒が12マスおき」を広げたもので、規則73でいちばん短い例は白黒の交互になる。256規則を2,048段まで数えると、回数は、型のある223規則では77段までに全部止まり、型のない32規則では全部伸びていた。規則73は、640万段まで見ても伸びていた。型があるかどうかは、未決のままである。
 
+[Rule73-Pulse　位置3に黒が戻るまで](experiments/v12_against_the_rule/rule73_pulse/)では、奇数段に右へ3マスおきに読んだ `1110` の反復数を、位置3に黒が戻るまでの段数と、境目でだけ読む1ビットから復元した。縦に `1000` がそろう範囲では、右へ6マス進むたびに黒の戻りが9段早くなる。[800万段の検算](experiments/v12_against_the_rule/rule73_pulse/Rule73-Pulse/core/long.txt)で1,597,549区間が一致した。反復が任意の長さに達するか、足す型があるかは未決である。
+
 ## v0.13　Carry the One
 
 [例題1問に要る長さを調べた記録](experiments/v13_carry_the_one/)。v0.6 では、途中式つきで1回見せるだけで、足し算が全部決まる例題があった。答えだけでは、65,536問のどれも足りなかった。もっと長い例題なら、答えだけでも決まるのか。
@@ -416,6 +418,12 @@ python -B experiments/v12_against_the_rule/rule73_ascent/check.py
 
 ```sh
 python -B experiments/v12_against_the_rule/rule73_extensions/check.py --certify
+```
+
+[Rule73-Pulse の4件の記録](experiments/v12_against_the_rule/rule73_pulse/)は Python 3.10 以上の標準ライブラリで配布物と集計を照合する。`--replay` を付けると Bash、g++（C++17）、diff で標準検査も実行する。
+
+```sh
+python3 -B experiments/v12_against_the_rule/rule73_pulse/check.py
 ```
 
 ### v0.13

@@ -1,0 +1,14 @@
+rows 28 195 184
+projected orbit from seed through 1100 matched full-cell bits 1220961
+projected 163 177 extra 1
+projected 361 375 extra 0
+projected gaps 227
+endpoints 0 0 outside 0 0 1010
+endpoints 0 1 outside 0 0 1000
+endpoints 0 1 outside 0 1 1000
+endpoints 1 0 outside 0 0 1000
+endpoints 1 0 outside 1 0 1000
+endpoints 1 1 outside 0 0 1001
+endpoints 1 1 outside 0 1 1001
+endpoints 1 1 outside 1 0 1001
+endpoints 1 1 outside 1 1 1001

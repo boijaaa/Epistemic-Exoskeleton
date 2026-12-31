@@ -1,0 +1,49 @@
+tau 163 end 177 gap 14 n 1 carry 1 M 1
+tau 361 end 375 gap 14 n 1 carry 0 M 0
+tau 55155 end 55187 gap 32 n 2 carry 0 M 1
+readout 11101111 returns 32 23 14 5
+tau 199619 end 199651 gap 32 n 2 carry 1 M 2
+readout 11101110 returns 32 23 14 5
+T 8000000 complete 1597549 last 7999998
+branch A maxGap 59
+first 1 93
+first 2 22745
+first 3 4528865
+g 2 count 341974
+g 5 count 267410
+g 9 count 161580
+g 11 count 19117
+g 15 count 9169
+g 17 count 3994
+g 19 count 1931
+g 23 count 1476
+g 27 count 879
+g 29 count 135
+g 33 count 45
+g 35 count 33
+g 37 count 12
+g 41 count 12
+g 45 count 15
+g 53 count 1
+g 59 count 1
+branch B maxGap 54
+first 1 163
+first 2 15985
+first 3 7863913
+g 3 count 465811
+g 6 count 159706
+g 8 count 103590
+g 10 count 27155
+g 14 count 18327
+g 18 count 10065
+g 20 count 3329
+g 24 count 957
+g 26 count 520
+g 28 count 140
+g 32 count 92
+g 36 count 35
+g 38 count 25
+g 42 count 2
+g 44 count 8
+g 46 count 2
+g 54 count 1

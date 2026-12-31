@@ -1,0 +1,11 @@
+compact rows 28 195 184
+witness x 6 end 26 prior 000 4x3 010010000010 carry 0 answer 0
+witness x 6 end 46 prior 100 4x3 010010000010 carry 1 answer 1
+witness x 3 end 8 prior 100 4x3 001101000101 carry 0 answer 0
+witness x 3 end 38 prior 110 4x3 001101000101 carry 1 answer 1
+decode x=6,9 end 11 observations 0110100010 hidden 00
+decode x=6,9 end 35 observations 0010100010 hidden 11
+hidden bound 62 observed 57 minimum 6 mask (1, 2, 3, 5, 6, 7)
+even bound 253 observed 214 minimum 9 mask (0, 1, 2, 3, 5, 6, 7, 8, 13)
+odd bound 280 observed 248 minimum 8 mask (0, 1, 2, 4, 6, 7, 8, 10)
+projected orbit from seed through 1100 matched full-cell bits 1220961

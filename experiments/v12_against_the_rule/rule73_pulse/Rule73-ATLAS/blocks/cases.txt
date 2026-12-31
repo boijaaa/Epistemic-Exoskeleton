@@ -1,0 +1,13 @@
+through 2173
+['001000']
+columns 6 (6, ['abcdef']) adaptive 6
+columns 12 (6, ['bdfhjl']) adaptive 6
+columns 8 (4, ['bdeg', 'defg']) adaptive 4
+['211120']
+columns 6 (4, ['abef', 'acef', 'adef']) adaptive 4
+columns 12 (4, ['ceil', 'cfil', 'cgil']) adaptive 4
+columns 8 (4, ['abcd', 'acdf']) adaptive 4
+['001000', '211120']
+columns 6 (6, ['abcdef']) adaptive 6
+columns 12 (8, ['bcdfhijl']) adaptive 6
+columns 8 (6, ['abcdeg', 'acdefg']) adaptive 5

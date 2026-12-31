@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>規則73を3マスおきに読む</title>
+<style>
+:root{--ink:#192e31;--paper:#f6f5ef;--muted:#546465;--line:#d9dcd2;--teal:#006956;--hi:#ffe3b1}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font-family:system-ui,"Noto Sans CJK JP",sans-serif;line-height:1.75;font-size:15px}main{max-width:820px;padding:0 18px 48px;margin:auto}header{padding:30px 0 20px}small,.eyebrow{font:600 12px/1.6 ui-monospace,monospace;color:var(--teal);letter-spacing:.1em}h1{font-size:clamp(23px,5vw,34px);margin:6px 0 8px;letter-spacing:-.03em}h2{font-size:clamp(18px,3vw,22px);margin:5px 0 10px;line-height:1.5}p{margin:5px 0 10px}section{background:white;border:1px solid var(--line);border-radius:17px;margin-bottom:22px;padding:clamp(14px,3vw,26px)}button{font:inherit;font-weight:600;color:var(--teal);background:#eef5f2;border:1px solid #cbdbd4;border-radius:8px;padding:8px 13px;cursor:pointer}button.active{background:var(--teal);color:white;border-color:var(--teal)}button:focus-visible{outline:3px solid #cb7a08}.controls{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}.twins{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lab{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;font-size:14px;font-weight:650}.grid{display:grid;gap:4px;grid-template-columns:repeat(3,1fr);max-width:204px;margin:7px auto 12px}.sq{display:grid;place-items:center;aspect-ratio:1.48;border-radius:5px;background:#f7f8f4;border:1px solid #bdc7c2;font:500 12px/1 monospace;color:#566766}.sq.b{background:var(--ink);border-color:var(--ink);color:white}.sq.mark{outline:2px solid #db8e12;outline-offset:-2px}.sq.hide{background:#eeefe9;color:#677;border:1px dashed #a5b4aa}.sq.dim{visibility:hidden}.panel{padding:10px 6px;background:#f6f7f2;border-radius:12px}.note{color:var(--muted);font-size:13px}.answer{padding:12px 15px;background:#edf6ef;border-left:3px solid var(--teal);border-radius:4px;margin-top:14px}.badge{border:1px solid #e6ae50;border-radius:6px;background:#fff3dc;padding:2px 9px}.light{background:white;border:1px solid #a1ada9;display:inline-block;width:18px;height:18px;border-radius:4px}.dark{background:var(--ink);border:1px solid var(--ink);display:inline-block;width:18px;height:18px;border-radius:4px}.flex{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.wide{flex:1;min-width:140px}input{accent-color:var(--teal);width:100%}.row{display:flex;gap:2px;margin:8px 0}.row .sq{flex:1;aspect-ratio:1.08}.tones{display:flex;gap:5px;justify-content:center}.tones span{width:26px;height:26px}footer{padding:0 4px}a{color:var(--teal)}.out{min-height:35px}.tight{margin:0;font-size:12px;color:var(--muted);text-align:center}.hist{display:grid;grid-template-columns:auto 1fr;align-items:center;max-width:226px;margin:8px auto;gap:4px}.hist .grid{width:100%;margin:0}.split{margin-top:8px;border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;font-weight:600;color:var(--teal)}@media(max-width:450px){body{font-size:14px}main{padding:0 9px 24px}button{font-size:13px;padding:8px 9px}.sq{aspect-ratio:1.15;font-size:11px}.row .sq{aspect-ratio:.85}.hist{gap:2px}.twins{gap:6px}.lab{font-size:13px}.tight{font-size:11px}}
+</style>
+<main>
+<header>
+<div class="eyebrow">RULE 73　 /　 HM/ATLAS　 ×　 CARRY THE ONE</div>
+<h1>3マスおきに軌道を読む</h1>
+<p>原点だけが黒い0段目から、規則73で計算した実例です。黒を1、白を0とします。マス内の数字は位置を表します。</p>
+</header>
+<section>
+<small>01　/　12マスを折り返す</small>
+<h2>2種類の前兆を、同じ4点で見分ける</h2>
+<p>前兆が出た段と、その次の段を比べてください。金色の枠の4点を位置順に読みます。</p>
+<div class="controls" id="choices">
+<button data-t="93">A　93段</button><button data-t="163">B　163段</button><button data-t="361">惜しい例　361段</button></div>
+<div class="flex"><span class="note">奇数段</span><input class="wide" id="slide" type="range" min="1" max="499" step="2" value="93" aria-label="観察する奇数段"><b id="st"></b></div>
+<div class="row" id="line"></div>
+<div id="fold" class="twins"></div>
+<p class="tight">位置3が白なら A、黒なら B の読み方を試します。</p>
+<div id="result" class="answer" aria-live="polite"></div>
+<p class="note">A は位置3・9を次の段、6・12を今の段で読みます。B は4点とも今の段で読みます。1組めで選んだ読み方を後続にも使います。</p>
+</section>
+<section><small>02　/　過去を1ビットだけ戻す</small>
+<h2>同じ4段の記録が、次の段で分かれる</h2>
+<p>中央とその左右3マス先を、上から時刻順に表示します。左右の例では直近4段が同じです。</p>
+<div class="controls"><button id="even" class="active">位置6を予測</button><button id="odd">位置3を予測</button></div>
+<div id="histories" class="twins"></div>
+<div class="controls"><button id="reveal" aria-pressed="false">もう1段前を開く</button></div>
+<div id="why" class="answer" aria-live="polite"></div>
+<p class="note">位置が偶数のときは左右の色が異なれば1、同じなら0。奇数のときは中央の色です。この1ビットと直近4段で次の色が決まります。1ビットの値がいつでも次の色に等しいわけではありません。</p>
+</section>
+<section><small>03　/　結論の範囲</small><h2>軌道の復元と、反復の存在</h2>
+<p>3マスおきの位置を全域で観測すれば、5段の履歴から隠れたマスまで復元できます。横幅を中央の数マスに限定した場合は、外側から入る情報が別に必要です。</p>
+<p>黒1マスから A または B がいくらでも長く連続するかは未証明です。</p>
+<details><summary>計算方法と参照先</summary><p>この図は位置0を鏡の中心とし、000・011・110 のときだけ次が黒になる規則で各段を生成します。時計の待ち時間は現在白なら0、次段が白なら1、それ以外は2です。時刻の選択は1〜499の奇数段です。</p>
+<a href="https://github.com/boijaaa/Aion-Kairos/tree/main/v0.7/hm-atlas">HM/ATLAS</a>　<a href="https://github.com/boijaaa/Epistemic-Exoskeleton/tree/main/experiments/v12_against_the_rule/rule73_ascent">Rule73-Ascent</a></details>
+</section>
+<footer class="note">Rule 73　/　単一黒点からの軌道　・　再現用の図</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const X=[Array.from({length:540},(_,i)=>Number(i===0))];
+for(let t=0;t<501;t++){
+ const r=X[t];X.push(r.slice(0,-1).map((v,i)=>Number([0,3,6].includes(4*r[Math.abs(i-1)]+2*v+r[i+1]))));
+}
+const sq=(v,i,mark=false)=>'<span class="sq '+(v?'b ':'')+(mark?'mark':'')+'" aria-label="位置'+i+' '+(v?'黒':'白')+'">'+i+'</span>';
+const dot=v=>'<span class="'+(v?'dark':'light')+'" aria-label="'+(v?'黒':'白')+'"></span>';
+function fold(){
+ const s=+$('slide').value,A=!X[s][3],w=[3,6,9,12],steps=w.map(i=>Number(A&&i%2===1));
+ const samples=w.map((i,j)=>X[s+steps[j]][i]);
+ let word=Array.from({length:6},(_,j)=>!X[s][2*j+2]?0:!X[s+1][2*j+2]?1:2).join('');
+ $('st').textContent=s+'段';
+ document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('active',+b.dataset.t===s));
+ $('line').innerHTML=X[s].slice(1,13).map((v,i)=>sq(v,i+1)).join('');
+ $('fold').innerHTML=[0,1].map(e=>'<div class="panel"><div class="lab">'+(s+e)+'段目</div><div class="grid">'+X[s+e].slice(1,13).map((v,i)=>sq(v,i+1,w.includes(i+1)&&steps[w.indexOf(i+1)]===e)).join('')+'</div></div>').join('');
+ const ok=samples.join('')==='1110';
+ if(ok!==(word==='001000'||word==='211120'))throw Error('witness');
+ $('result').innerHTML='<div class="lab">'+samples.map(dot).join('')+'　'+samples.join('')+'　'+(ok?(A?'A':'B')+' 成立':'該当なし')+'</div><div class="tight">時計1〜6の待ち時間　'+word+'</div>';
+}
+let pos=6,openBit=false;
+function hist(){
+ $('even').classList.toggle('active',pos===6);$('odd').classList.toggle('active',pos===3);
+ const times=pos===6?[26,46]:[8,38];
+ $('histories').innerHTML=times.map(t=>{
+ let html='<div class="panel"><div class="lab">'+(t-3)+'〜'+t+'段</div>';
+ for(let u=t-4;u<=t;u++){
+ let line=[pos-3,pos,pos+3].map(x=>u===t-4&&!openBit?'<span class="sq hide">？</span>':sq(X[u][x],x,u===t-4&&x%2===1)).join('');
+ html+='<div class="hist"><span class="tight">'+u+'段</span><div class="grid">'+line+'</div></div>';
+ }
+ let b=pos===6?X[t-4][3]^X[t-4][9]:X[t-4][3];
+ return html+'<div class="lab split">'+(t+1)+'段の位置'+pos+dot(X[t+1][pos])+(X[t+1][pos]?'黒':'白')+'</div><div class="lab out">'+(openBit?'<span class="badge">追加の値　'+b+'</span>':'')+'</div></div>';
+ }).join('');
+ $('reveal').textContent=openBit?'1段前を隠す':'もう1段前を開く';
+ $('reveal').setAttribute('aria-pressed',String(openBit));
+ $('why').textContent=!openBit?'4段分の12マスだけでは、次の白黒を一意に決められません。':pos===6?'金枠の左右は、左の例で両方白、右の例で黒と白です。色が違うかどうかの1ビットが分岐を区別します。':'金枠の中央は、左の例で白、右の例で黒です。位置3の1ビットが分岐を区別します。';
+}
+$('choices').onclick=e=>{if(e.target.dataset.t){$('slide').value=e.target.dataset.t;fold()}};
+$('slide').oninput=fold;
+$('reveal').onclick=()=>{openBit=!openBit;hist()};
+$('even').onclick=()=>{pos=6;hist()};
+$('odd').onclick=()=>{pos=3;hist()};
+fold();hist();
+</script>
+</html>
