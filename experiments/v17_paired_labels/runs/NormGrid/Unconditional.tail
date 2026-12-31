@@ -1,0 +1,33 @@
+
+namespace Iut.Grid18
+open Source17 Scope17 Scout18 Joint Wall WallEquiv
+
+example (D : InitialThetaData.{0}) : Corollary312Variant (concreteVariantData D) := by
+  let T := Finset.range (dimF D + 1)
+  have hT : T.card = dimF D + 1 := Finset.card_range _
+  apply (exact_test D T hT).mpr
+  obtain ⟨z⟩ := available D
+  have hx := exact_score D T hT
+  have hr := reduced D T hT (finitePos D) (fun i _ => part_le D i)
+  have hv := improved_le D
+  have ht := threshold_le D
+  have hb := finite_cap z
+  have hp := joint_cap z 0
+  have ha := arch_bound D T hT (finitePos D) (fun i _ => part_le D i) 0
+  have hd := signed_cap z 0
+  have hl := reduced_le_score T (finitePos D)
+  have hg := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left ht (dim_pos D).le)
+  try linarith only [hx, hr, hv, ht, hb 0, hp, ha, hd, hl, hg]
+
+example (D : InitialThetaData.{0}) : Corollary312Variant (concreteVariantData D) := by
+  let T := Finset.range (dimF D + 1)
+  have hT : T.card = dimF D + 1 := Finset.card_range _
+  apply grid312 D T hT (finitePos D) (fun i _ => part_le D i)
+  obtain ⟨z⟩ := available D
+  have hf := finite_cap z
+  have hv := improved_le D
+  have hb := threshold_le D
+  have hu := reduced_le_score T (finitePos D)
+  have hl := reduced D T hT (finitePos D) (fun i _ => part_le D i)
+  try linarith only [hf 0,hv,hb,hu,hl]
+end Iut.Grid18

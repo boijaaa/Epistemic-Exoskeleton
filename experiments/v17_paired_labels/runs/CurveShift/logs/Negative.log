@@ -1,0 +1,68 @@
+ERROR
+'Iut.Realize.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.InitialThetaData.six_dvd_qOrder17' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Scope17.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Scope17.shift_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Scope17.allowed_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Scope17.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Scope17.equal_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Source17.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Source17.variant_of_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Scope17.Match.sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Scope17.Match.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Scope17.Match.at_each' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Scope17.Match.no_increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Scope17.Match.transfer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Scope17.outside_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Scope17.by_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Scope17.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Scope17.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Scope17.exterior_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.InitialThetaData.qOrder_conjugate17' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.InitialThetaData.ell_dvd_relative17' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Scope17.unit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Scope17.rest_le_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Scope17.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Iut.Scope17.parity_barrier' depends on axioms: [propext]
+
+trial.lean:739:84: error: unsolved goals
+D : InitialThetaData
+h6 : ∀ (w : Selected D), 6 ∣ order D w
+hconj :
+  ∀ {u v : FinitePlace D.F} {w : FinitePlace D.Fmod} (hu : u ∈ badPlacesOver D.F D.E D.VBad)
+    (hv : v ∈ badPlacesOver D.F D.E D.VBad),
+    FinitePlace.LiesOver u w → FinitePlace.LiesOver v w → D.qOrder u hu = D.qOrder v hv
+hp : ∀ (w : Selected D), 0 < cost D w
+ht : rest D 0 = D.qPilot.logQ
+he : rest D 0 ≤ exteriorPositive D 0
+hb : jointBudget D ≤ logVol D (hullOf D (vcI D))
+hr : EE.guaranteed D ≤ residueMean D ∧ residueMean D ≤ gap D
+hn : 0 < EE.guaranteed D
+hq : 0 < D.qPilot.absLogQ
+hs : 1 < D.wallS
+⊢ rest D 0 ≤ ceiling312 D
+

@@ -1,0 +1,22 @@
+
+namespace Iut.Pole19
+open Grid18 Source17 Scope17
+example (D : InitialThetaData.{0}) : Corollary312Variant (concreteVariantData D) := by
+  obtain ⟨z⟩ := available D
+  apply (denominator_iff D z).mpr
+  let T := Finset.range (dimF D + 1)
+  have hT : T.card = dimF D + 1 := Finset.card_range _
+  have h1 := denominator z
+  have h2 := Bridge19.limit_le D
+  have h3 := Bridge19.threshold_le D
+  have h4 := Arch19.negative_formula z 0
+  have h5 := exact_raw D T hT
+  have h6 := Probe19.unique D T hT
+  have h7 := Grid18.finite_cap z 0
+  have h8 := Bridge19.budget_le D
+  have h9 := numerator z 0
+  have h10 := arch_finite D 0
+  have h11 := mul_le_mul_of_nonneg_left h2 (dim_pos D).le
+  have h12 := Probe19.decode_correct D T hT
+  try linarith only [h1,h4,h7,h9,h10,h11]
+end Iut.Pole19

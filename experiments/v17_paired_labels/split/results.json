@@ -1,0 +1,63 @@
+{
+  "asked": true,
+  "question": [
+    "count",
+    0,
+    1
+  ],
+  "ranks_zero_based": [
+    3,
+    0
+  ],
+  "results": {
+    "changed": {
+      "first_prime_counts": {
+        "17": 106,
+        "29": 16,
+        "37": 6
+      },
+      "pairs": 128,
+      "success": {
+        "a1_overlap": 111,
+        "a1_sum": 111,
+        "aggregate_only": 0,
+        "all": 128,
+        "arise_feedback": 80,
+        "arise_solo": 64,
+        "directional": 128,
+        "first": 41,
+        "first_two": 76,
+        "flipped_label": 0,
+        "menu": 119,
+        "unlabelled": 0
+      }
+    },
+    "original": {
+      "first_prime_counts": {
+        "17": 48,
+        "29": 8,
+        "53": 3,
+        "73": 3,
+        "149": 2
+      },
+      "pairs": 64,
+      "success": {
+        "a1_overlap": 46,
+        "a1_sum": 45,
+        "aggregate_only": 0,
+        "all": 64,
+        "arise_feedback": 34,
+        "arise_solo": 29,
+        "directional": 64,
+        "first": 19,
+        "first_two": 33,
+        "flipped_label": 0,
+        "menu": 57,
+        "unlabelled": 0
+      }
+    }
+  },
+  "seed": 3112026,
+  "solo_rank_zero_based": 0,
+  "training": 2200
+}

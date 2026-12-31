@@ -1,0 +1,938 @@
+{
+  "seed": 8701,
+  "columns": [
+    "F0",
+    "A2",
+    "F1",
+    "A1",
+    "A0",
+    "F2"
+  ],
+  "train": 120,
+  "test": 4096,
+  "result": {
+    "tried": 18888,
+    "valid": [
+      [
+        [
+          1,
+          0,
+          -2,
+          0,
+          0,
+          1
+        ],
+        2
+      ]
+    ]
+  },
+  "rotated": {
+    "tried": 18888,
+    "valid": []
+  },
+  "verified": [
+    [
+      [
+        1,
+        0,
+        -2,
+        0,
+        0,
+        1
+      ],
+      2
+    ]
+  ],
+  "checks": {
+    "upper": 4096,
+    "exact": 0,
+    "positive_only": 93,
+    "all_abs": 46
+  },
+  "new_history": {
+    "records": 2016,
+    "pairs": 10080,
+    "changed": 1512,
+    "exact": 1735,
+    "rawExact": 223,
+    "full": 2297,
+    "plain": 4991
+  },
+  "success_masks": 8,
+  "runs": [
+    {
+      "seed": 117,
+      "mode": 0,
+      "learned": 18129,
+      "silent": 17857,
+      "shuffle": 17308,
+      "random": 6415,
+      "smallest_est": 397,
+      "n": 50000,
+      "asked": 30000,
+      "policy": [
+        [
+          "bit",
+          4,
+          5
+        ],
+        null,
+        [
+          "diff",
+          0,
+          4,
+          13
+        ],
+        null,
+        [
+          "diff",
+          0,
+          1,
+          -11
+        ]
+      ],
+      "anonymous": [
+        213,
+        480,
+        171,
+        480,
+        271
+      ]
+    },
+    {
+      "seed": 117,
+      "mode": 1,
+      "learned": 17648,
+      "silent": 17648,
+      "shuffle": 17648,
+      "random": 6383,
+      "smallest_est": 358,
+      "n": 50000,
+      "asked": 30000,
+      "policy": [
+        null,
+        [
+          "diff",
+          2,
+          3,
+          16
+        ],
+        null,
+        [
+          "diff",
+          0,
+          2,
+          3
+        ],
+        [
+          "diff",
+          1,
+          2,
+          -10
+        ]
+      ],
+      "anonymous": [
+        480,
+        246,
+        480,
+        60,
+        298
+      ]
+    },
+    {
+      "seed": 117,
+      "mode": 2,
+      "learned": 10435,
+      "silent": 6329,
+      "shuffle": 6228,
+      "random": 6366,
+      "smallest_est": 6470,
+      "n": 50000,
+      "asked": 50000,
+      "policy": [
+        [
+          "diff",
+          2,
+          4,
+          0
+        ],
+        [
+          "diff",
+          1,
+          3,
+          0
+        ],
+        [
+          "diff",
+          0,
+          3,
+          0
+        ],
+        [
+          "diff",
+          2,
+          3,
+          1
+        ],
+        [
+          "diff",
+          1,
+          3,
+          1
+        ]
+      ],
+      "anonymous": [
+        158,
+        405,
+        177,
+        50,
+        388
+      ]
+    },
+    {
+      "seed": 118,
+      "mode": 0,
+      "learned": 18331,
+      "silent": 17553,
+      "shuffle": 16608,
+      "random": 6404,
+      "smallest_est": 393,
+      "n": 50000,
+      "asked": 50000,
+      "policy": [
+        [
+          "diff",
+          0,
+          3,
+          -13
+        ],
+        [
+          "diff",
+          2,
+          4,
+          11
+        ],
+        [
+          "bit",
+          4,
+          0
+        ],
+        [
+          "bit",
+          2,
+          1
+        ],
+        [
+          "bit",
+          4,
+          2
+        ]
+      ],
+      "anonymous": [
+        432,
+        310,
+        313,
+        139,
+        289
+      ]
+    },
+    {
+      "seed": 118,
+      "mode": 1,
+      "learned": 18151,
+      "silent": 17365,
+      "shuffle": 16433,
+      "random": 6406,
+      "smallest_est": 361,
+      "n": 50000,
+      "asked": 50000,
+      "policy": [
+        [
+          "diff",
+          0,
+          1,
+          0
+        ],
+        [
+          "bit",
+          4,
+          5
+        ],
+        [
+          "count",
+          0,
+          14
+        ],
+        [
+          "diff",
+          2,
+          4,
+          5
+        ],
+        [
+          "bit",
+          4,
+          2
+        ]
+      ],
+      "anonymous": [
+        90,
+        236,
+        251,
+        468,
+        289
+      ]
+    },
+    {
+      "seed": 118,
+      "mode": 2,
+      "learned": 10500,
+      "silent": 6233,
+      "shuffle": 6397,
+      "random": 6314,
+      "smallest_est": 6328,
+      "n": 50000,
+      "asked": 50000,
+      "policy": [
+        [
+          "diff",
+          2,
+          3,
+          0
+        ],
+        [
+          "diff",
+          3,
+          4,
+          0
+        ],
+        [
+          "diff",
+          1,
+          4,
+          1
+        ],
+        [
+          "diff",
+          1,
+          4,
+          0
+        ],
+        [
+          "diff",
+          0,
+          1,
+          0
+        ]
+      ],
+      "anonymous": [
+        341,
+        77,
+        343,
+        396,
+        90
+      ]
+    },
+    {
+      "seed": 119,
+      "mode": 0,
+      "learned": 17588,
+      "silent": 17588,
+      "shuffle": 17588,
+      "random": 6281,
+      "smallest_est": 374,
+      "n": 50000,
+      "asked": 40000,
+      "policy": [
+        [
+          "count",
+          4,
+          9
+        ],
+        null,
+        [
+          "count",
+          3,
+          13
+        ],
+        [
+          "bit",
+          2,
+          9
+        ],
+        [
+          "diff",
+          0,
+          2,
+          6
+        ]
+      ],
+      "anonymous": [
+        213,
+        480,
+        338,
+        91,
+        427
+      ]
+    },
+    {
+      "seed": 119,
+      "mode": 1,
+      "learned": 17631,
+      "silent": 17294,
+      "shuffle": 16837,
+      "random": 6308,
+      "smallest_est": 362,
+      "n": 50000,
+      "asked": 40000,
+      "policy": [
+        [
+          "diff",
+          0,
+          4,
+          1
+        ],
+        [
+          "diff",
+          0,
+          3,
+          -13
+        ],
+        [
+          "bit",
+          4,
+          5
+        ],
+        null,
+        [
+          "count",
+          1,
+          6
+        ]
+      ],
+      "anonymous": [
+        128,
+        143,
+        210,
+        480,
+        36
+      ]
+    },
+    {
+      "seed": 119,
+      "mode": 2,
+      "learned": 10436,
+      "silent": 6402,
+      "shuffle": 6292,
+      "random": 6286,
+      "smallest_est": 6275,
+      "n": 50000,
+      "asked": 50000,
+      "policy": [
+        [
+          "diff",
+          2,
+          4,
+          1
+        ],
+        [
+          "diff",
+          0,
+          2,
+          1
+        ],
+        [
+          "diff",
+          2,
+          3,
+          0
+        ],
+        [
+          "diff",
+          1,
+          4,
+          1
+        ],
+        [
+          "diff",
+          1,
+          3,
+          0
+        ]
+      ],
+      "anonymous": [
+        282,
+        437,
+        71,
+        478,
+        356
+      ]
+    }
+  ],
+  "means": {
+    "0": {
+      "learned": 0.36032,
+      "silent": 0.35332,
+      "random": 0.12733333333333333,
+      "shuffle": 0.34336,
+      "smallest_est": 0.00776
+    },
+    "1": {
+      "learned": 0.3562,
+      "silent": 0.3487133333333333,
+      "random": 0.12731333333333333,
+      "shuffle": 0.33945333333333333,
+      "smallest_est": 0.007206666666666667
+    },
+    "2": {
+      "learned": 0.20914,
+      "silent": 0.12642666666666666,
+      "random": 0.12644,
+      "shuffle": 0.12611333333333333,
+      "smallest_est": 0.12715333333333334
+    }
+  },
+  "size_only": 0.354247293169252,
+  "same_size": {
+    "new_history": {
+      "records": 640,
+      "pairs": 3200,
+      "changed": 72,
+      "exact": 640,
+      "rawExact": 568,
+      "full": 640,
+      "plain": 713
+    },
+    "success_masks": 1,
+    "runs": [
+      {
+        "seed": 117,
+        "mode": 0,
+        "learned": 3716,
+        "silent": 2447,
+        "shuffle": 2446,
+        "random": 2607,
+        "smallest_est": 2512,
+        "n": 50000,
+        "asked": 50000,
+        "policy": [
+          [
+            "bit",
+            3,
+            3
+          ],
+          [
+            "bit",
+            4,
+            3
+          ],
+          [
+            "bit",
+            3,
+            3
+          ],
+          [
+            "bit",
+            2,
+            2
+          ],
+          [
+            "bit",
+            4,
+            2
+          ]
+        ],
+        "anonymous": [
+          10,
+          280,
+          10,
+          97,
+          201
+        ]
+      },
+      {
+        "seed": 117,
+        "mode": 1,
+        "learned": 3716,
+        "silent": 2447,
+        "shuffle": 2446,
+        "random": 2607,
+        "smallest_est": 2512,
+        "n": 50000,
+        "asked": 50000,
+        "policy": [
+          [
+            "bit",
+            3,
+            3
+          ],
+          [
+            "bit",
+            4,
+            3
+          ],
+          [
+            "bit",
+            3,
+            3
+          ],
+          [
+            "bit",
+            2,
+            2
+          ],
+          [
+            "bit",
+            4,
+            2
+          ]
+        ],
+        "anonymous": [
+          10,
+          280,
+          10,
+          97,
+          201
+        ]
+      },
+      {
+        "seed": 117,
+        "mode": 2,
+        "learned": 3729,
+        "silent": 2526,
+        "shuffle": 2439,
+        "random": 2455,
+        "smallest_est": 2430,
+        "n": 50000,
+        "asked": 50000,
+        "policy": [
+          [
+            "bit",
+            3,
+            1
+          ],
+          [
+            "bit",
+            4,
+            1
+          ],
+          [
+            "bit",
+            4,
+            2
+          ],
+          [
+            "bit",
+            0,
+            0
+          ],
+          [
+            "bit",
+            3,
+            5
+          ]
+        ],
+        "anonymous": [
+          153,
+          180,
+          201,
+          286,
+          356
+        ]
+      },
+      {
+        "seed": 118,
+        "mode": 0,
+        "learned": 3735,
+        "silent": 2463,
+        "shuffle": 2458,
+        "random": 2505,
+        "smallest_est": 2471,
+        "n": 50000,
+        "asked": 50000,
+        "policy": [
+          [
+            "bit",
+            4,
+            1
+          ],
+          [
+            "bit",
+            4,
+            0
+          ],
+          [
+            "bit",
+            4,
+            5
+          ],
+          [
+            "bit",
+            3,
+            3
+          ],
+          [
+            "bit",
+            0,
+            0
+          ]
+        ],
+        "anonymous": [
+          330,
+          313,
+          236,
+          305,
+          123
+        ]
+      },
+      {
+        "seed": 118,
+        "mode": 1,
+        "learned": 3735,
+        "silent": 2463,
+        "shuffle": 2458,
+        "random": 2505,
+        "smallest_est": 2471,
+        "n": 50000,
+        "asked": 50000,
+        "policy": [
+          [
+            "bit",
+            4,
+            1
+          ],
+          [
+            "bit",
+            4,
+            0
+          ],
+          [
+            "bit",
+            4,
+            5
+          ],
+          [
+            "bit",
+            3,
+            3
+          ],
+          [
+            "bit",
+            0,
+            0
+          ]
+        ],
+        "anonymous": [
+          330,
+          313,
+          236,
+          305,
+          123
+        ]
+      },
+      {
+        "seed": 118,
+        "mode": 2,
+        "learned": 3719,
+        "silent": 2457,
+        "shuffle": 2516,
+        "random": 2451,
+        "smallest_est": 2458,
+        "n": 50000,
+        "asked": 50000,
+        "policy": [
+          [
+            "bit",
+            1,
+            4
+          ],
+          [
+            "bit",
+            1,
+            5
+          ],
+          [
+            "bit",
+            0,
+            2
+          ],
+          [
+            "bit",
+            0,
+            1
+          ],
+          [
+            "bit",
+            2,
+            5
+          ]
+        ],
+        "anonymous": [
+          253,
+          276,
+          63,
+          207,
+          277
+        ]
+      },
+      {
+        "seed": 119,
+        "mode": 0,
+        "learned": 3849,
+        "silent": 2522,
+        "shuffle": 2578,
+        "random": 2473,
+        "smallest_est": 2500,
+        "n": 50000,
+        "asked": 50000,
+        "policy": [
+          [
+            "bit",
+            0,
+            0
+          ],
+          [
+            "bit",
+            3,
+            2
+          ],
+          [
+            "bit",
+            3,
+            3
+          ],
+          [
+            "bit",
+            0,
+            0
+          ],
+          [
+            "bit",
+            2,
+            2
+          ]
+        ],
+        "anonymous": [
+          163,
+          321,
+          374,
+          163,
+          300
+        ]
+      },
+      {
+        "seed": 119,
+        "mode": 1,
+        "learned": 3849,
+        "silent": 2522,
+        "shuffle": 2578,
+        "random": 2473,
+        "smallest_est": 2500,
+        "n": 50000,
+        "asked": 50000,
+        "policy": [
+          [
+            "bit",
+            0,
+            0
+          ],
+          [
+            "bit",
+            3,
+            2
+          ],
+          [
+            "bit",
+            3,
+            3
+          ],
+          [
+            "bit",
+            0,
+            0
+          ],
+          [
+            "bit",
+            2,
+            2
+          ]
+        ],
+        "anonymous": [
+          163,
+          321,
+          374,
+          163,
+          300
+        ]
+      },
+      {
+        "seed": 119,
+        "mode": 2,
+        "learned": 3742,
+        "silent": 2509,
+        "shuffle": 2468,
+        "random": 2515,
+        "smallest_est": 2519,
+        "n": 50000,
+        "asked": 50000,
+        "policy": [
+          [
+            "bit",
+            0,
+            4
+          ],
+          [
+            "bit",
+            4,
+            0
+          ],
+          [
+            "bit",
+            3,
+            4
+          ],
+          [
+            "bit",
+            3,
+            5
+          ],
+          [
+            "bit",
+            0,
+            5
+          ]
+        ],
+        "anonymous": [
+          61,
+          367,
+          412,
+          108,
+          264
+        ]
+      }
+    ],
+    "means": {
+      "0": {
+        "learned": 0.07533333333333334,
+        "silent": 0.04954666666666667,
+        "random": 0.05056666666666667,
+        "shuffle": 0.04988,
+        "smallest_est": 0.04988666666666667
+      },
+      "1": {
+        "learned": 0.07533333333333334,
+        "silent": 0.04954666666666667,
+        "random": 0.05056666666666667,
+        "shuffle": 0.04988,
+        "smallest_est": 0.04988666666666667
+      },
+      "2": {
+        "learned": 0.0746,
+        "silent": 0.04994666666666667,
+        "random": 0.049473333333333334,
+        "shuffle": 0.049486666666666665,
+        "smallest_est": 0.04938
+      }
+    }
+  }
+}

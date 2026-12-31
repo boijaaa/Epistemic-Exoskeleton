@@ -264,6 +264,12 @@ Shanti-Return の回路、規則73の中心と壁、v0.15 の `Rigid.dual` を A
 
 [LANA の初期Θデータから従う必要条件と体積の下限](experiments/v16_the_invisible_shift/ThetaJoint.lean)を Lean 4.32.0 で検証した。[実験報告](experiments/v16_the_invisible_shift/ThetaJoint.md)には、系3.12の変種の十分条件と、無条件で残った不等式を示した。この局所数値族の大域的な実現可能性は未解決で、系3.12の証明や反例は得ていない。
 
+## v0.17　Paired Labels — 同じ元の二つの値を、組のまま残す
+
+[整数シフトと共役な二曲線の識別](experiments/v17_paired_labels/)では、v0.16 の42件がすべて初期Θデータの必要条件を外れていたことを確認した。選択外の有限素点で極の負の寄与を一度記録すれば、整なシフトのたびに使える。一方、通常の整数で測った合計がすべて一致しても、選んだ素点での極の位数が6と36に分かれる例がある。
+
+[追加観測の追試](experiments/v17_paired_labels/split/)では、20候補を調べ、選んだ素点での答えを1ビット加えると、共役な64組と条件を変えた128組の全件を識別できた。Arise と `$A1` による候補選択の成績は全探索と分けて記録した。[同じ元の二つの値を対応づける検査](experiments/v17_paired_labels/notes/Observations.md)も収録した。3.11 の商表現だけから必要な観測を取り出す手順と、復元量を体積側の許容量で抑える一般証明は残っている。系3.12の証明や反例は得ていない。
+
 ## 再現と検算
 
 ### v0.1〜v0.3
@@ -432,4 +438,12 @@ python -B experiments/v15_general_multipliers/lean/check_lean.py --with-table
 
 ```sh
 python -B experiments/v16_the_invisible_shift/verify.py --replay
+```
+
+### v0.17
+
+[検査手順](experiments/v17_paired_labels/)と[再現用 ZIP](experiments/v17_paired_labels/PairedLabels.zip)。Python 3.12、NumPy 2.3.5、Node.js 24、bash を使う。Lean の検査は別に行う。
+
+```sh
+python3 -B experiments/v17_paired_labels/verify.py --replay
 ```

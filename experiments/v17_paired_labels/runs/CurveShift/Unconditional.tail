@@ -1,0 +1,17 @@
+
+namespace Iut.Scope17
+open NumberField Wall WallEquiv Joint Source17 Origin
+example (D : InitialThetaData.{0}) : Corollary312Variant (concreteVariantData D) := by
+  apply (target D 0).mpr
+  have h6 := six D
+  have hconj := @InitialThetaData.qOrder_conjugate17 D
+  have hp := cost_pos D
+  have ht : rest D 0 = D.qPilot.logQ := conservation D 0
+  have he := rest_le_positive D 0
+  have hb := joint_volume D
+  have hr := sandwich D
+  have hn := EE.guaranteed_pos D
+  have hq := Wall.absLogQ_pos D
+  have hs := D.one_lt_wallS
+  try linarith only [ht, he, hb, hr.1, hr.2, hn, hq, hs]
+end Iut.Scope17
