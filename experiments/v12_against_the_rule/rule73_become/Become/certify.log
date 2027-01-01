@@ -1,0 +1,6 @@
+h 2 width 5 rounds 2 upper=observed=table 23 all outputs exact
+length 1..n 2 4 8 14 23
+h 4 width 9 rounds 9 upper=observed=table 150 all outputs exact
+length 1..n 2 4 8 14 23 38 60 96 150
+h 8 width 17 rounds 25 upper=observed=table 5104 all outputs exact
+length 1..n 2 4 8 14 23 38 60 96 150 236 368 572 891 1376 2138 3290 5104

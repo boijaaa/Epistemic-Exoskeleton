@@ -1,0 +1,6 @@
+h 2 need 5 first (time, length) (4, 5) maximum 73
+h 4 need 9 first (time, length) (20, 9) maximum 73
+h 8 need 17 first (time, length) (256, 17) maximum 73
+h 16 need 33 first (time, length) (8128, 41) maximum 69
+h 32 need 65 first (time, length) (1985440, 65) maximum 65
+h 64 need 129 first (time, length) None maximum 65

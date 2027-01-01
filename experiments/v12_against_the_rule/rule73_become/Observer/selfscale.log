@@ -1,0 +1,14 @@
+Inductive band: t>=1 and 2<=d and t>=4*d-11 => X(t,d)=Y(t,d).
+Coarse initial background 0 time 57 prefix 00010100000111
+Coarse initial background 1 time 56 prefix 00010100000111
+Direct witnesses, width 2 all 2 alignments checked.
+Direct witnesses, width 3 all 3 alignments checked.
+Direct witnesses, width 4 all 4 alignments checked.
+Direct witnesses, width 5 all 5 alignments checked.
+Direct witnesses, width 6 all 6 alignments checked.
+Direct witnesses, width 7 all 7 alignments checked.
+Direct witnesses, width 8 all 8 alignments checked.
+Direct witnesses, width 11 all 11 alignments checked.
+Direct witnesses, width 12 all 12 alignments checked.
+Direct witnesses, width 13 all 13 alignments checked.
+Direct witnesses, width 24 all 24 alignments checked.

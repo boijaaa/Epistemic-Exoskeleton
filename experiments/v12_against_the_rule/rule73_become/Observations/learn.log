@@ -1,0 +1,42 @@
+round 1 none witnesses (1, -1) (1, 0) different sensors L,old0,old+1
+round 2 L witnesses (1, 0) (1, 1) different sensors old-1,old0
+round 3 old0 witnesses (1, 0) (2, -2) different sensors C,old-2,old-1
+round 4 L,old-1 witnesses (1, 0) (2, 0) different sensors C,old-2,old0,old+2
+round 5 C,old0 witnesses (3, -3) (3, -1) different sensors L,old-1
+round 6 old-1,old0 witnesses (1, 0) (2, 2) different sensors C,old+1,old+2
+round 7 L,C,old-1 witnesses (1, 1) (3, -1) different sensors old+1
+round 8 C,old-1,old+1 witnesses (2, 0) (4, -2) different sensors old+2
+round 9 old-1,old+1,old+2 witnesses (2, 0) (3, -2) different sensors C,old-2,old0
+round 10 C,old-1,old+1,old+2 witnesses (4, -2) (4, -1) different sensors L,old-2
+round 11 old-2,old-1,old+1,old+2 witnesses (2, 0) (3, 0) different sensors C,old0
+round 12 L,C,old-1,old+1,old+2 witnesses (5, -3) (5, 0) different sensors old-2,old0
+round 13 C,old-2,old-1,old+1,old+2 witnesses (7, 5) (9, -5) different sensors L,old0
+optimal L,C,old0,old+1,old+2 all minima ['L,C,old0,old+1,old+2', 'L,old-1,old0,old+1,old+2', 'old-2,old-1,old0,old+1,old+2']
+frozen table L,C,old0,old+1,old+2 size 19
+00000 0
+10000 0
+01000 1
+11000 0
+00100 1
+01100 0
+00010 1
+10010 0
+00110 0
+10110 0
+01001 0
+11001 1
+00101 1
+01101 0
+00011 0
+10011 0
+00111 1
+10111 0
+01111 0
+all correct 26 wrong 0 unseen 6
+S correct 24 wrong 0 unseen 0
+two_steps correct 104 wrong 0 unseen 24
+65536 total 237 errors 0 unknown 0 left-tree errors 43 best possible for 20+parity 1
+131072 total 343 errors 0 unknown 0 left-tree errors 78 best possible for 20+parity 0
+262144 total 493 errors 0 unknown 0 left-tree errors 103 best possible for 20+parity 3
+524288 total 705 errors 0 unknown 0 left-tree errors 123 best possible for 20+parity 7
+1048576 total 1005 errors 0 unknown 0 left-tree errors 205 best possible for 20+parity 11

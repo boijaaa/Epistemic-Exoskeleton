@@ -1,0 +1,10 @@
+degree 2 masks 2 max period 3
+degree 3 masks 4 max period 7
+degree 4 masks 8 max period 15
+degree 5 masks 16 max period 31
+degree 6 masks 32 max period 63
+degree 7 masks 64 max period 127
+degree 8 masks 128 max period 255
+degree 9 masks 256 max period 511
+degree 10 masks 512 max period 1023
+Parity-free update obstruction verified

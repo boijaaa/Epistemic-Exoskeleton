@@ -1,0 +1,7 @@
+16..19: ['11101100', '01010000', '10001001', '00010111']
+lower time limit 7 8-bit test works False
+min number 5 (0, 1, 2, 6, 14) value 01001
+lower time limit 10 8-bit test works True
+min number 5 (0, 1, 2, 6, 14) value 01001
+lower time limit 16 8-bit test works True
+min number 5 (0, 1, 2, 6, 14) value 01001

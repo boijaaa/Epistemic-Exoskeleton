@@ -1,0 +1,7 @@
+Legal cell windows 13
+Clock windows 27
+2-cycle 000000 verified predecessors ['111111']
+2-cycle 111111 verified predecessors ['000000', '222222', '022022']
+2-cycle 010101 verified predecessors ['101010', '121212', '101212']
+2-cycle 101010 verified predecessors ['010101', '212121', '012121']
+Complementary triples [((1, 0, 0, 1), (1, 1, 1, 1)), ((1, 1, 1, 1), (1, 0, 0, 1))]

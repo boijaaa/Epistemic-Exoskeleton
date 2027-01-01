@@ -1,0 +1,5 @@
+target cycle starts 16 period 4
+target matches before first repeat [8, 12, 16]
+cycle 8-bit codes ['11101100', '01010000', '10001001', '00010111']
+states counted per rule then summed 3074 unique decoder output [73]
+no constant certificate of length <=4 among these 21 positions

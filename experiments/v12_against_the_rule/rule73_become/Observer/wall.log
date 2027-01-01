@@ -1,0 +1,55 @@
+phase 0 duplicate rows 0
+ n 8 l 4 w 20 rows 39328 pairs 207394 remaining 0
+ n 8 l 6 w 34 rows 343 pairs 676 remaining 0
+ n 8 l 8 w 46 rows 7 pairs 0 remaining 0
+ n 7 l 4 w 16 rows 237341 pairs 174092593 remaining 0
+ n 7 l 6 w 28 rows 1942 pairs 14834 remaining 0
+ n 7 l 8 w 38 rows 90 pairs 0 remaining 0
+ n 7 l 10 w 48 rows 1 pairs 0 remaining 0
+phase 1 duplicate rows 0
+ n 8 l 4 w 22 rows 34275 pairs 48772 remaining 0
+ n 8 l 6 w 34 rows 361 pairs 684 remaining 0
+ n 8 l 8 w 46 rows 8 pairs 0 remaining 0
+ n 7 l 4 w 18 rows 129489 pairs 1276263 remaining 0
+ n 7 l 6 w 28 rows 1961 pairs 14832 remaining 0
+ n 7 l 8 w 38 rows 101 pairs 0 remaining 0
+ n 7 l 10 w 48 rows 1 pairs 0 remaining 0
+phase 2 duplicate rows 0
+ n 8 l 4 w 22 rows 39202 pairs 293350 remaining 0
+ n 8 l 6 w 34 rows 529 pairs 1318 remaining 0
+ n 8 l 8 w 44 rows 16 pairs 3 remaining 0
+ n 7 l 4 w 18 rows 139768 pairs 3247881 remaining 0
+ n 7 l 6 w 28 rows 3504 pairs 58169 remaining 0
+ n 7 l 8 w 36 rows 224 pairs 269 remaining 0
+ n 7 l 10 w 43 rows 32 pairs 19 remaining 0
+phase 3 duplicate rows 0
+ n 8 l 4 w 21 rows 43695 pairs 1729305 remaining 0
+ n 8 l 6 w 33 rows 321 pairs 676 remaining 0
+ n 8 l 8 w 46 rows 13 pairs 3 remaining 0
+ n 7 l 4 w 17 rows 138090 pairs 4653350 remaining 0
+ n 7 l 6 w 27 rows 3867 pairs 119888 remaining 0
+ n 7 l 8 w 38 rows 209 pairs 269 remaining 0
+ n 7 l 10 w 45 rows 9 pairs 3 remaining 0
+phase 4 duplicate rows 0
+ n 8 l 4 w 22 rows 37120 pairs 178321 remaining 0
+ n 8 l 6 w 32 rows 145 pairs 16 remaining 0
+ n 8 l 8 w 44 rows 8 pairs 0 remaining 0
+ n 7 l 4 w 18 rows 126554 pairs 1286794 remaining 0
+ n 7 l 6 w 26 rows 1865 pairs 6173 remaining 0
+ n 7 l 8 w 36 rows 96 pairs 2 remaining 0
+phase 5 duplicate rows 0
+ n 8 l 4 w 23 rows 37277 pairs 186035 remaining 0
+ n 8 l 6 w 33 rows 121 pairs 3 remaining 0
+ n 8 l 8 w 44 rows 7 pairs 0 remaining 0
+ n 7 l 4 w 19 rows 151323 pairs 12115201 remaining 0
+ n 7 l 6 w 27 rows 1261 pairs 387 remaining 0
+ n 7 l 8 w 36 rows 90 pairs 2 remaining 0
+phase 6 duplicate rows 0
+ n 8 l 4 w 21 rows 52581 pairs 4765902 remaining 0
+ n 8 l 6 w 35 rows 341 pairs 677 remaining 0
+ n 8 l 8 w 46 rows 6 pairs 0 remaining 0
+ n 7 l 4 w 17 rows 239678 pairs 179885733 remaining 0
+ n 7 l 6 w 29 rows 3732 pairs 119566 remaining 0
+ n 7 l 8 w 38 rows 92 pairs 2 remaining 0
+total n 8 survivors 0
+total n 7 survivors 0

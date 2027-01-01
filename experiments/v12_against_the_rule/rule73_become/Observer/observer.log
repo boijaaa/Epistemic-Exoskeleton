@@ -1,0 +1,14 @@
+Direct steps 0..2500, alternating edge rule and center radii OK, smallest length 21
+Powers of two: binomial parity and exterior band examples OK
+time 1 width 3 length 1
+time 3 width 7 length 3
+time 19 width 11 length 5
+time 31 width 15 length 7
+time 197 width 19 length 9
+time 251 width 27 length 13
+time 1523 width 43 length 21
+time 8125 width 47 length 23
+time 21113 width 51 length 25
+time 52273 width 71 length 35
+time 907275 width 75 length 37
+Through time 12000000, collisions 3603951 maximum width 75 minimum length 37

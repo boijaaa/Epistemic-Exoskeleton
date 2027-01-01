@@ -1,0 +1,9 @@
+Wall induction: base h=4, all 8 continuations.
+phase 0 mismatch offsets [1, 2] L for 4,6,...,26 [8, 8, 10, 12, 14, 20, 20, 20, 22, 24, 26, 32]
+phase 1 mismatch offsets [2] L for 4,6,...,26 [6, 8, 10, 12, 14, 18, 18, 20, 22, 24, 26, 30]
+phase 2 mismatch offsets [0, 2] L for 4,6,...,26 [6, 8, 12, 17, 14, 16, 18, 20, 24, 29, 26, 28]
+phase 3 mismatch offsets [1] L for 4,6,...,26 [7, 9, 10, 15, 13, 15, 19, 21, 22, 27, 25, 27]
+phase 4 mismatch offsets [0, 1] L for 4,6,...,26 [6, 10, 12, 13, 13, 16, 18, 22, 24, 25, 25, 28]
+phase 5 mismatch offsets [1] L for 4,6,...,26 [5, 9, 12, 11, 13, 15, 17, 21, 24, 23, 25, 27]
+phase 6 mismatch offsets [0] L for 4,6,...,26 [7, 7, 10, 10, 12, 19, 19, 19, 22, 22, 24, 31]
+111-bit phase windows agree with direct seed at m=4..80, all phases

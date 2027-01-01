@@ -1,0 +1,10 @@
+h 8 code 11101000 unique 73 full rows 8 16 24 and backgrounds OK
+h 16 code 11101100 unique 73 full rows 16 32 48 and backgrounds OK
+h 32 code 11101100 unique 73 full rows 32 64 96 and backgrounds OK
+h 64 code 11101100 unique 73 full rows 64 128 192 and backgrounds OK
+h 128 code 11101100 unique 73 full rows 128 256 384 and backgrounds OK
+h 65 code 01010000 unique 73 full rows 65 130 195 and backgrounds OK
+h 73 code 01010000 unique 73 full rows 73 146 219 and backgrounds OK
+h 127 code 00010111 unique 73 full rows 127 254 381 and backgrounds OK
+h 1024 code 11101100 unique 73 full rows 1024 2048 3072 and backgrounds OK
+h 4096 code 11101100 unique 73 full rows 4096 8192 12288 and backgrounds OK

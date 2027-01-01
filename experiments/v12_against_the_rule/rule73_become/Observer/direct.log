@@ -1,0 +1,15 @@
+record t 1 width 3
+record t 3 width 7
+record t 19 width 11
+record t 31 width 15
+record t 197 width 19
+record t 251 width 27
+record t 1523 width 43
+record t 8125 width 47
+record t 21113 width 51
+time 52272 clocks 111111111111111111211 x(1) 0
+record t 52273 width 71
+time 907275 origin 0 initial identical edges 37 first different edge 37 equal central cells 75
+record t 907275 width 75
+time 907276 origin 1 initial identical edges 36 first different edge 36 equal central cells 73
+time 907276 clocks 111111111111111111211 x(1) 1

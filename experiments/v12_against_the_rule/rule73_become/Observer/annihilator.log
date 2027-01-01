@@ -1,0 +1,13 @@
+Rule 0 p 1..4, expansion agrees, 0 residuals at p=4: 40 / 40
+Rule 90 p 1..4, expansion agrees, 0 residuals at p=4: 0 / 40
+Rule 170 p 1..4, expansion agrees, 0 residuals at p=4: 40 / 40
+Rule 204 p 1..4, expansion agrees, 0 residuals at p=4: 40 / 40
+Rule 255 p 1..4, expansion agrees, 0 residuals at p=4: 40 / 40
+Rule 73 p 1..4, expansion agrees, 0 residuals at p=4: 0 / 40
+Two repeated words with speeds 0,2,6: passed
+Rule 73, p 7 T=0.. 1000 nonzero 1001 min weight 84
+Rule 73, p 14 T=0.. 1000 nonzero 1001 min weight 372
+Rule 73, p 21 T=0.. 1000 nonzero 1001 min weight 856
+Rule 73, p 28 T=0.. 1000 nonzero 1001 min weight 930
+Rule 73, p 35 T=0.. 1000 nonzero 1001 min weight 2376
+Rule 73, p 42 T=0.. 1000 nonzero 1001 min weight 3452

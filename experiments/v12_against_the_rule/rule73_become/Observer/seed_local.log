@@ -1,0 +1,6 @@
+Inductive band: t>=1 and 2<=d and t>=4*d-11 => X(t,d)=Y(t,d).
+Coarse initial background 0 time 57 prefix 00010100000111
+Coarse initial background 1 time 56 prefix 00010100000111
+Wall induction: base h=4, all 8 continuations.
+85 candidates passed the period-12 extension certificate
+[0, 2, 4, 6, 8, 10, 12, 14, 16, 24, 28, 32, 34, 36, 38, 40, 42, 44, 46, 48, 56, 64, 66, 68, 70, 72, 74, 76, 77, 78, 80, 88, 96, 98, 100, 104, 106, 108, 112, 118, 120, 128, 130, 132, 134, 136, 138, 140, 142, 144, 152, 156, 160, 162, 164, 166, 168, 170, 172, 174, 176, 184, 192, 194, 196, 198, 200, 202, 204, 206, 208, 216, 220, 222, 224, 226, 228, 232, 234, 236, 238, 240, 248, 252, 254]

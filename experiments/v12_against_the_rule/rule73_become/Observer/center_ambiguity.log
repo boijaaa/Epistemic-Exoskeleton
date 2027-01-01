@@ -1,0 +1,7 @@
+prefix length 18 distinct ambiguous prefixes 9
+prefix length 19 distinct ambiguous prefixes 6
+prefix length 20 distinct ambiguous prefixes 3
+prefix length 21 distinct ambiguous prefixes 1
+even time 52272 clocks 111111111111111111211201000011 odd x=1 0
+even time 907276 clocks 111111111111111111211021120000 odd x=1 1
+prefix length 22 distinct ambiguous prefixes 0
