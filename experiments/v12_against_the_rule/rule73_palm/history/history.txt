@@ -1,0 +1,26 @@
+record 1 P=0 k=0 h=0 D=0 arrival=3
+record 3 P=0 k=1 h=3 D=10 arrival=13
+(2,1) run 1 D_start=38 D_end=46
+(2,1) run 2 D_start=38 D_end=54
+record 7 P=88 k=3 h=10 D=116 arrival=119
+record 8 P=1152 k=1 h=11 D=1178 arrival=1181
+(2,1) run 3 D_start=1410 D_end=1434
+(2,1) run 4 D_start=2184 D_end=2216
+(2,1) run 5 D_start=3332 D_end=3372
+(2,1) run 6 D_start=4408 D_end=4456
+(2,1) run 7 D_start=4408 D_end=4464
+(2,1) run 8 D_start=4408 D_end=4472
+record 9 P=11006 k=1 h=12 D=11034 arrival=11037
+record 11 P=15984 k=1 h=16 D=16020 arrival=16023
+record 13 P=22742 k=2 h=19 D=22786 arrival=22789
+(2,1) run 9 D_start=677888 D_end=677960
+record 14 P=755408 k=1 h=20 D=755452 arrival=755455
+(2,1) run 10 D_start=2793290 D_end=2793370
+record 15 P=3095624 k=1 h=21 D=3095670 arrival=3095673
+(2,1) run 11 D_start=3905746 D_end=3905834
+(2,1) run 12 D_start=3905746 D_end=3905842
+(2,1) run 13 D_start=3905746 D_end=3905850
+record 19 P=4528860 k=3 h=28 D=4528924 arrival=4528927
+record 20 P=12404226 k=1 h=29 D=12404288 arrival=12404291
+record 22 P=15757802 k=3 h=33 D=15757876 arrival=15757879
+N=15758000 complete_after_initial=1554857 max_R=22 max_21_run=13

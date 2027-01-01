@@ -206,6 +206,8 @@ v0.9 の README は、37規則を入れ子22、不規則15と分けていた。�
 
 [Rule73-Recipe　そろった時計は、次の列も作れるか](experiments/v12_against_the_rule/rule73_recipe/)では、同時発火が外向きに12回以上進むと、開始の52段後に内向きちょうど5回の伝播が中心に着き、54段後からは外向きちょうど2回で止まることを示した。黒1マスから8,000万段までに完結した最長は**外向き15回、内向き22回**だった。[6時計の再同期](experiments/v12_against_the_rule/rule73_recipe/Rule73-Navras/Rule73-Navras.md)と[初出時刻の上下界](experiments/v12_against_the_rule/rule73_recipe/Rule73-Recipe/Rule73-Recipe.md)を含む5件を収録した。任意長の伝播と足す型の有無は未決である。
 
+[Rule73-Palm　周期列を作ることと、黒1マスから届くこと](experiments/v12_against_the_rule/rule73_palm/)では、8段の折り返しを予測する最小の観測幅を示した。黒1マスの軌道で13回連続した後に崩れる例を追跡し、別の初期配置で構成した足す型と比較した。開始時刻 $T$ と標本周期 $p$ が $T+3p\le14{,}000{,}000$ を満たす足す型は全て除外した。任意長の内向き伝播は未決である。
+
 ## v0.13　Carry the One
 
 [例題1問に要る長さを調べた記録](experiments/v13_carry_the_one/)。v0.6 では、途中式つきで1回見せるだけで、足し算が全部決まる例題があった。答えだけでは、65,536問のどれも足りなかった。もっと長い例題なら、答えだけでも決まるのか。

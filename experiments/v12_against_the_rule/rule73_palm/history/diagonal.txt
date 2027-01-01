@@ -1,0 +1,5 @@
+diagonal and raw seed colors agree through 2400
+R,T 1 3
+R,T 3 13
+R,T 7 119
+R,T 8 1181

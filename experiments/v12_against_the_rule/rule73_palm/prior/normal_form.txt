@@ -1,0 +1,7 @@
+R local windows: 7
+X local windows: 8
+phase 1 (gap, D at start, target phase): [(3, 1, 1)]
+phase 2 (gap, D at start, target phase): [(2, 0, 1), (3, 1, 2)]
+allowed marks on 6 clocks: ['UUUUUU']
+allowed marks on 10 clocks: ['UUUUUUUUUU']
+allowed marks on 14 clocks: ['VVUVVUVVUVVUVV', 'UUUUUUUUUUUUUU']

@@ -1,0 +1,3 @@
+320236 gap 24 bounce
+320244 gap 8 bounce
+320250 gap 6 bounce

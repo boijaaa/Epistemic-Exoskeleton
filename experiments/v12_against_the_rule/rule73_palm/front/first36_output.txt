@@ -1,0 +1,10 @@
+primitive helical periods 40 616
+clock space periods 10 154
+time periods 8 616
+20 B 3245
+23 C 5185
+25 A 6925
+28 B 219334
+31 C 13790
+33 A 23859
+36 B 960908

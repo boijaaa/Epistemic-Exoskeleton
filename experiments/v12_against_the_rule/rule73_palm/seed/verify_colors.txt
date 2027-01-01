@@ -1,0 +1,3 @@
+Direct Rule 73 colors, t=0..14000000, inclusive interval [-t,t].
+14000001 black counts and 14000001 adjacent-black counts matched.
+Final row: black=11079259, adjacent=4678804.

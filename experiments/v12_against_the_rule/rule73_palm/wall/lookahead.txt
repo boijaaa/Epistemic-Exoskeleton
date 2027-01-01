@@ -1,0 +1,5 @@
+DFA vertices, M dimension, M entry sum 669 396 17239
+w range 812 3950
+traces q=1..4 45 1789 77856 3303585
+C 3332000
+verified: decision depth at most 43**q for every positive q

@@ -1,0 +1,7 @@
+First 15 starting times: [7, 13, 25, 35, 43, 51, 59, 65, 71, 77, 85, 113, 123, 131, 139]
+Incoming only, bounce only or both: [(7, 1, 0), (13, 0, 1), (25, 1, 0), (35, 0, 1), (43, 0, 1), (51, 0, 1), (59, 1, 0), (65, 0, 1), (71, 0, 1), (77, 0, 1), (85, 0, 1), (113, 1, 0), (123, 0, 1), (131, 0, 1), (139, 1, 0)]
+Failed a for 1 through 400: [1, 2, 3, 4, 5, 6, 8, 9, 14, 15]
+First uniform threshold: 16
+a = 15 first triple 25 28 31 fits False
+a = 16 first triple 25 28 31 fits True
+Complete intervals checked 147

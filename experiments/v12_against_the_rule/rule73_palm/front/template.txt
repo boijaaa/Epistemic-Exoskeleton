@@ -1,0 +1,8 @@
+sample 0 t 168 z 3 front 0 seed 1
+sample 1 t 5712 z 3 front 0 seed 1
+sample 2 t 11256 z 3 front 0 seed 1
+sample 3 t 16800 z 3 front 0 seed 1
+sample 4 t 22344 z 3 front 0 seed 1
+direct end, s=0, s>=1, actual (right to left) 1010001111100000001111 1010000011111000001111 1011101010000011101010
+all offsets, even-site disagreement z <= 23 all t >= 200
+same-time coincidence excluded t=17.. 199 by direct evolution

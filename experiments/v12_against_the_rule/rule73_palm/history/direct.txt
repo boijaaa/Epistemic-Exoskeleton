@@ -1,0 +1,1 @@
+Verified directly with Rule 73, t=0..15758000, clocks 0..63.
