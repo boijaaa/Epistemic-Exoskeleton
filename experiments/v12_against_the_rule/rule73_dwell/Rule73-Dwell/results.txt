@@ -1,0 +1,36 @@
+phase 0 cycles 198070 distinct 247
+phase 2 cycles 198069 distinct 242
+phase 1 cycles 198069 distinct 243
+A increase same decrease 66764 57836 73469
+B increase same decrease 66902 57864 73303
+C increase same decrease 66846 57974 73249
+simultaneous signs 27 different changes 1434
+T max equal length 10 pairs 4
+44607 159287 next [6, 3, 1] [2, 2, 2]
+101496 123149 next [2, 5, 3] [6, 4, 3]
+37095 166062 next [2, 2, 1] [3, 5, 3]
+115341 192588 next [1, 2, 4] [1, 2, 1]
+delta max equal length 9 pairs 4
+115341 192588 next [0, -1, 3] [0, -1, 0]
+44607 159287 next [3, 1, 0] [-1, 0, 1]
+101496 123149 next [-1, 3, 2] [3, 2, 2]
+37095 166062 next [0, 0, 0] [1, 3, 2]
+sign max equal length 13 pairs 1
+17989 130353 next [1, 1, 0] [1, -1, 0]
+r max equal length 34 pairs 1
+99080 470055 next 2 4
+common sign 1 most consecutive steps 2 example 157 ['221', '355', '676']
+common sign 0 most consecutive steps 6 example 33212 ['221', '221', '221', '221', '221', '221', '221']
+common sign -1 most consecutive steps 3 example 60829 ['676', '565', '442', '321']
+first 12 T ['121', '146', '223', '122', '123', '441', '173', '321', '124', '152', '241', '121']
+end marker 5499996 r frequency [280405  74023  95921  63812  17418  59777   2854]
+r mean 2.418660069672338 T average [2.41840258 3.41825112 2.4193265 ]
+normalized triples and aligned counts
+15 2441 aligned m=0 798
+52 603 aligned m=0 192
+57 54 aligned m=0 18
+51 3 aligned m=0 1
+141 10060 aligned m=0 3240
+1234 266 aligned m=0 87
+124567 3 aligned m=0 1
+172 0 aligned m=0 0

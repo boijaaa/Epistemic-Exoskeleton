@@ -1,0 +1,7 @@
+width 122 retained 167093, special W47 phase 2 white 8544 black 2839
+all-white block length 2: 5628 end states
+all-white block length 3: 3681 end states
+all-white block length 4: 2383 end states
+all-white block length 5: 0 end states
+all-white block length 6: 0 end states
+first-return pairs in units of 15 samples: 2,3 2,5 3,2 5,2

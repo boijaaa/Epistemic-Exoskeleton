@@ -1,0 +1,8 @@
+Graph OK: [('0100010', '0000010', '0010010', '010', '100'), ('0111111', '1111111', '1010010', '010', '100')]
+join 97030 1323890 width 79 left 26 right 86
+join 534427 838708 width 64 left 77 right 177
+Cycle has exact maximum 254. First wrong bit of the outer join at 1323976
+Enumeration and coverage OK, 4835 total. Unresolved: 100100101001010010100100101001010010100100101001010010100100101001010010
+lifts.cpp all 65536 direct updates and 105 phase-graph counts match literal direct tests
+sparse.cpp all 65536 direct updates and 105 phase-graph counts match literal direct tests
+All requested checks passed.

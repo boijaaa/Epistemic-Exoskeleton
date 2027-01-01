@@ -1,0 +1,7 @@
+suffix 7 new stages 2 (length,(end,maximal,start0,start1,suffix)) [(255, (3526484, 269, 1777640, 3526228, 31)), (256, (4598745, 271, 4286986, 4598488, 11))]
+suffix 11 new stages 2 (length,(end,maximal,start0,start1,suffix)) [(255, (3526484, 269, 1777640, 3526228, 31)), (256, (4598745, 271, 4286986, 4598488, 11))]
+suffix 12 new stages 2 (length,(end,maximal,start0,start1,suffix)) [(255, (3526484, 269, 1777640, 3526228, 31)), (256, (4672549, 269, 4672292, 3791636, 21))]
+suffix 21 new stages 2 (length,(end,maximal,start0,start1,suffix)) [(255, (3526484, 269, 1777640, 3526228, 31)), (256, (4672549, 269, 4672292, 3791636, 21))]
+suffix 22 new stages 1 (length,(end,maximal,start0,start1,suffix)) [(255, (3526484, 269, 1777640, 3526228, 31))]
+suffix 31 new stages 1 (length,(end,maximal,start0,start1,suffix)) [(255, (3526484, 269, 1777640, 3526228, 31))]
+suffix 32 new stages 0 (length,(end,maximal,start0,start1,suffix)) []

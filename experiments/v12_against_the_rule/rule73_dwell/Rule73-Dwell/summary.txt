@@ -1,0 +1,5 @@
+coarse [(1, 3), (2, 4), (3, 13), (4, 35), (5, 144), (6, 618)]
+T period 1 canonical r 11 T candidates 27
+constant candidates ['1', '112', '336', '346', '366', '374', '376', '465', '5', '566', '6']
+T period 2 canonical r 273 T candidates 813
+51 test 33225 second stage 18 remaining 0

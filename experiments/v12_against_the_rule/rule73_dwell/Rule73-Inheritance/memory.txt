@@ -1,0 +1,5 @@
+d, number of states, simple cycles, survivors 15 34 12 ['10010']
+d=17 check
+d, number of states, simple cycles, survivors 17 49 26 ['10010', '10010010010010010', '100100101001010010']
+p=18, k= 16 possible splits ['0100101001010010']
+p=18, k= 17 possible splits []

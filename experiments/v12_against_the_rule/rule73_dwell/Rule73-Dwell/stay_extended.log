@@ -1,0 +1,16 @@
+width 22 pairs 47 triples 306
+width 32 pairs 47 triples 287
+width 46 pairs 47 triples 264
+Unsettled triples after width 46: ['172', '257', '275', '335', '375', '537', '542', '575', '675', '737', '754', '775', '777']
+r 124567 index 214393 start m 1987106 final 101 starts m 1987193
+r 124567 index 344128 start m 3185987 final 101 starts m 3186074
+r 124567 index 510051 start m 4719585 final 101 starts m 4719672
+r 765431 index 18148 start m 168812 final 101 starts m 168902
+r 765432 index 26892 start m 250761 final 101 starts m 250854
+r 765431 index 313028 start m 2898622 final 101 starts m 2898712
+r 765431 index 358051 start m 3313724 final 101 starts m 3313814
+r 765432 index 436398 start m 4039269 final 101 starts m 4039362
+Consecutive differences 95 96 unresolved {(6, -5)}
+Differences counts -5 to 6 [338, 13726, 37207, 70436, 56096, 244074, 67437, 42988, 45716, 6358, 9803, 30]
+After -5 [-1, 4, 5]
+After 6 [-5, -1, 0]

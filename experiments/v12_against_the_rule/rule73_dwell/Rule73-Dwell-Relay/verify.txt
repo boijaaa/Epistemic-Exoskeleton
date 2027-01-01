@@ -1,0 +1,99 @@
+states 2014 edges 3454
+allowed pairs ['11', '12', '22', '24', '44', '45', '51']
+bounds for the distance between 5s, in 3-bit groups: 5..23
+1122245 cannot repeat twice in a row
+1122445 cannot repeat twice in a row
+5112244 cannot repeat twice in a row
+all marker gap bounds checked
+y -> z [('001001', '0'), ('001010', '1'), ('010010', '0'), ('010100', '1'), ('100100', '1'), ('100101', '0'), ('101001', '1')]
+z -> y [('000', '0'), ('001', '0'), ('010', '0'), ('011', '1'), ('100', '1'), ('101', '1'), ('110', '0'), ('111', '0')]
+7+1 1010010 {'0': '0111111', '1': '1111111'}
+7+1 0010010 {'0': '0100010', '1': '0000010'}
+all 7 relays OK
+complete markers 993986
+1 993986 468839
+2 525147 124134
+3 401013 160427
+4 240586 106933
+5 133653 28877
+6 104776 99934
+all marker responses agree, stop and continue 993986 1410017
+Complete rounds 331328
+empty 1 0 [1, 0, 0, 11, 1, 0, 11, 146, 124, 13]
+empty 2 13 [2, 13, 14, 28, 2, 14, 28, 131, 121, 31]
+empty 3 31 [3, 31, 88, 103, 3, 88, 103, 153, 124, 107]
+empty 4 107 [4, 107, 290, 315, 4, 290, 315, 646, 151, 320]
+empty 5 320 [5, 320, 721, 1103, 5, 721, 1103, 221, 373, 1109]
+empty 6 1109 [6, 1109, 4043, 4130, 6, 4043, 4130, 251, 121, 4137]
+empty 7 4137 [7, 4137, 5058, 9838, 7, 5058, 9838, 133, 121, 9846]
+empty 8 9846 [8, 9846, 12072, 23575, 8, 12072, 23575, 121, 425, 23584]
+empty 9 23584 [9, 23584, 66063, 88482, 9, 66063, 88482, 151, 426, 88492]
+empty 10 88492 [10, 88492, 101496, 123149, 10, 101496, 123149, 253, 643, 123160]
+empty 11 123160 None
+ten 10 0 [10, 0, 101496, 123149, 10, 101496, 123149, 253, 643, 123160]
+ten 11 123160 None
+V1 11 159298 None
+V2 11 123160 None
+V3 11 166073 None
+V4 11 192599 None
+fresh 10 198071 [10, 198071, 223009, 249153, 10, 223009, 249153, 141, 124, 249164]
+fresh 11 249164 None
+V 1 prior 441 641
+V 1 after 159298 recovered 6 168014 232303 221 121
+V 2 prior 143 341
+V 2 after 123160 recovered 3 221637 237761 232 222
+V 3 prior 321 121
+V 3 after 166073 recovered 5 179381 224551 221 173
+V 4 prior 631 374
+V 4 after 192599 recovered 4 311558 318332 121 151
+depth repeated split inherited same_test same_pair 1 242 240 240 3122 376074
+depth repeated split inherited same_test same_pair 2 8049 7714 7668 38657 566703
+depth repeated split inherited same_test same_pair 3 29564 27244 24786 69075 394084
+depth repeated split inherited same_test same_pair 4 41150 36959 27467 53626 135079
+depth repeated split inherited same_test same_pair 5 30275 26710 14295 18274 14798
+depth repeated split inherited same_test same_pair 6 12404 10771 3107 2589 578
+depth repeated split inherited same_test same_pair 7 3151 2735 235 111 1
+depth repeated split inherited same_test same_pair 8 552 489 4 1 0
+depth repeated split inherited same_test same_pair 9 68 62 0 0 0
+depth repeated split inherited same_test same_pair 10 7 7 0 0 0
+depth repeated split inherited same_test same_pair 11 0 0 0 0 0
+samples 9200000 steps 64399996 complete 331328 last marker 9199950
+10 37095 166062 1031151 4609734 221 353 1 2 1031333 4609916 0 1 1031338 4609921
+10 44607 159287 1239288 4422561 631 222 1 2 1239500 4422773 1 0 1239505 4422778
+10 101496 123149 2820234 3419286 253 643 1 2 2820482 3419534 0 1 2820487 3419539
+10 115341 192588 3203118 5347311 124 121 4 1 3203358 5347551 1 0 3203363 5347556
+10 117002 323709 3248604 8987868 341 321 2 1 3248827 8988091 1 0 3248832 8988096
+10 202195 323708 5613876 8987853 124 151 2 1 5614084 8988061 0 1 5614089 8988066
+10 223009 249153 6190722 6919035 141 124 2 1 6190939 6919252 1 0 6190944 6919257
+unique length 11 windows 331318
+verified 10-forks from previous report
+V 1 positions [44607, 159287]
+V 2 positions [101496, 123149]
+V 3 positions [37095, 166062]
+V 4 positions [115341, 192588]
+fresh >=10 first roots [(202195, 323708), (223009, 249153)]
+Outer 417426 5501478 T 14983 198127 period 183144
+repeat 14982 198126
+Unique 11s 198126
+splice first error at 5501612 delay 134 generated 0 actual 1
+V 1 width 61 at 84 params 1239372 4422645 block 114680 samples 3183273 width at start 23
+V 2 width 51 at 111 params 2820345 3419397 block 21653 samples 599052 width at start 22
+V 3 width 59 at 24 params 1031175 4609758 block 128967 samples 3578583 width at start 17
+V 4 width 54 at 191 params 3203309 5347502 block 77247 samples 2144193 width at start 14
+V1 width=102 period_samples=228 upper_bound=912
+V1 lag=11 impossible_from=33 forced_samples=922 even_after_discarding_four=918
+V3 width=56 period_samples=213 upper_bound=365
+V3 lag=11 impossible_from=10 forced_samples=400 even_after_discarding_four=396
+T finite_powers False pairs [22, 22, 22, 22] all 87
+r finite_powers False pairs [65, 66, 64, 66] all 255
+y finite_powers False pairs [463, 561, 398, 495] all 1875
+T finite_powers True pairs [22, 22, 23, 22] all 87
+r finite_powers True pairs [65, 66, 65, 66] all 255
+y finite_powers True pairs [463, 561, 403, 495] all 1875
+number of rounds, candidates, eliminated, maximum width, remaining
+1 119 119 1776 []
+2 1866 1866 936 []
+3 559 559 2614 []
+4 2 2 108 []
+Extra [(57, 1236), (60, 702), (54, 2614), (54, 782)]
+m=0..3, lag=1..69: no return at width 50

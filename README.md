@@ -208,6 +208,8 @@ v0.9 の README は、37規則を入れ子22、不規則15と分けていた。�
 
 [Rule73-Palm　周期列を作ることと、黒1マスから届くこと](experiments/v12_against_the_rule/rule73_palm/)では、8段の折り返しを予測する最小の観測幅を示した。黒1マスの軌道で13回連続した後に崩れる例を追跡し、別の初期配置で構成した足す型と比較した。開始時刻 $T$ と標本周期 $p$ が $T+3p\le14{,}000{,}000$ を満たす足す型は全て除外した。任意長の内向き伝播は未決である。
 
+[Rule73-Dwell　同じ10周の後で、何が変わるか](experiments/v12_against_the_rule/rule73_dwell/)では、壁の内側4マス目を読むだけで、1・2・4の滞在時間を復元できることを示した。黒1マスから920万標本、331,328周を調べると、**10周一致して11周目で分かれる組が7組**あった。[同じ分岐先を保つ例](experiments/v12_against_the_rule/rule73_dwell/Rule73-Dwell-Relay/bridge.csv)では、以前の2区間を毎回外して1、2、3、4、5、6、10周と延びた。任意長の分岐と足す型の有無は未決である。
+
 ## v0.13　Carry the One
 
 [例題1問に要る長さを調べた記録](experiments/v13_carry_the_one/)。v0.6 では、途中式つきで1回見せるだけで、足し算が全部決まる例題があった。答えだけでは、65,536問のどれも足りなかった。もっと長い例題なら、答えだけでも決まるのか。
@@ -436,6 +438,12 @@ python3 -B experiments/v12_against_the_rule/rule73_pulse/check.py
 
 ```sh
 python3 -B experiments/v12_against_the_rule/rule73_recipe/check.py
+```
+
+[Rule73-Dwell の7件の記録](experiments/v12_against_the_rule/rule73_dwell/)は Python 3.10 以上の標準ライブラリで配布物と全331,328周の一致を照合する。`--replay` を付けると NumPy、Bash、g++（C++17）で各実験の標準検査も行う。
+
+```sh
+python3 -B experiments/v12_against_the_rule/rule73_dwell/check.py
 ```
 
 ### v0.13

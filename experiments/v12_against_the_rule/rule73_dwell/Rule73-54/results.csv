@@ -1,0 +1,15 @@
+sample,method,n,wrong,fixed,new_errors
+old,black,823200,54,0,0
+old,white,823200,60,29,35
+old,majority,823200,50,21,17
+old,extra7,823200,20,40,6
+old,extra14,823200,5,49,0
+old,extra28,823200,4,50,0
+old,extra49,823200,4,50,0
+hold,black,500000,12,0,0
+hold,white,500000,21,8,17
+hold,majority,500000,15,6,9
+hold,extra7,500000,2,11,1
+hold,extra14,500000,0,12,0
+hold,extra28,500000,0,12,0
+hold,extra49,500000,0,12,0

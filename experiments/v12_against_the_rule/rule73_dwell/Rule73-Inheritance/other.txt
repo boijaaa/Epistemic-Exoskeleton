@@ -1,0 +1,5 @@
+q 72 words 4835 not excluded 1 last excluded width 840
+q 76 words 9295 not excluded 3 last excluded width 522
+q 80 words 17928 not excluded 2 last excluded width 730
+q 84 words 34687 not excluded 4 last excluded width 546
+q 88 words 67222 not excluded 4 last excluded width 634

@@ -1,0 +1,15 @@
+sample,rule,alerts,caught,missed,false_alerts,errors_after_extra28,new_errors
+old,five,120,50,4,70,4,0
+old,329,509,27,27,482,27,0
+old,315,3044,26,28,3018,28,0
+old,five+329,567,52,2,515,2,0
+old,five+315,3111,52,2,3059,2,0
+old,all,3335,52,2,3283,2,0
+old,always,823200,54,0,823146,0,0
+hold,five,40,12,0,28,0,0
+hold,329,246,5,7,241,7,0
+hold,315,1721,9,3,1712,3,0
+hold,five+329,270,12,0,258,0,0
+hold,five+315,1746,12,0,1734,0,0
+hold,all,1866,12,0,1854,0,0
+hold,always,500000,12,0,499988,0,0
