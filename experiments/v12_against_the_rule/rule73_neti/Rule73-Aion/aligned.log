@@ -1,0 +1,38 @@
+W108 distinct 5501750
+survivor 152265 5 1 13
+survivor 318581 5 1 13
+survivor 421023 5 1 13
+survivor 1188567 5 1 13
+survivor 1590575 5 1 13
+survivor 1867112 5 1 13
+survivor 1914792 5 1 13
+survivor 1956339 5 1 13
+survivor 1986331 5 1 13
+survivor 2068599 5 1 13
+survivor 2300462 5 1 13
+survivor 2725279 5 1 13
+survivor 2879696 5 1 13
+survivor 2930874 5 1 13
+survivor 2934525 5 1 13
+survivor 3743804 5 1 13
+survivor 3921471 5 1 13
+survivor 3930188 5 1 13
+survivor 4083516 5 1 13
+survivor 4299398 5 1 13
+survivor 4486363 5 1 13
+survivor 4530183 5 1 13
+survivor 4546352 5 1 13
+survivor 4806570 5 1 13
+survivor 4974072 5 1 13
+survivor 5059814 5 1 13
+survivor 5251441 5 1 13
+survivor 5455202 5 1 13
+survivor 5469850 5 1 13
+block 1 eligible_rows 1382396 pairs 307990551 s25=6731706 s24=198198 s23=13755 s22=2701 s21=727 s20=156 s19=29
+block 2 eligible_rows 11319 pairs 15803 s25=2 s24=0 s23=0 s22=0 s21=0 s20=0 s19=0
+block 3 eligible_rows 73 pairs 1 s25=0 s24=0 s23=0 s22=0 s21=0 s20=0 s19=0
+block 4 eligible_rows 21 pairs 0 s25=0 s24=0 s23=0 s22=0 s21=0 s20=0 s19=0
+block 5 eligible_rows 4 pairs 0 s25=0 s24=0 s23=0 s22=0 s21=0 s20=0 s19=0
+block 6 eligible_rows 3 pairs 0 s25=0 s24=0 s23=0 s22=0 s21=0 s20=0 s19=0
+block 7 eligible_rows 2 pairs 0 s25=0 s24=0 s23=0 s22=0 s21=0 s20=0 s19=0
+block 8 eligible_rows 1 pairs 0 s25=0 s24=0 s23=0 s22=0 s21=0 s20=0 s19=0

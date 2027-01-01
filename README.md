@@ -210,6 +210,8 @@ v0.9 の README は、37規則を入れ子22、不規則15と分けていた。�
 
 [Rule73-Dwell　同じ10周の後で、何が変わるか](experiments/v12_against_the_rule/rule73_dwell/)では、壁の内側4マス目を読むだけで、1・2・4の滞在時間を復元できることを示した。黒1マスから920万標本、331,328周を調べると、**10周一致して11周目で分かれる組が7組**あった。[同じ分岐先を保つ例](experiments/v12_against_the_rule/rule73_dwell/Rule73-Dwell-Relay/bridge.csv)では、以前の2区間を毎回外して1、2、3、4、5、6、10周と延びた。任意長の分岐と足す型の有無は未決である。
 
+[Rule73-Neti　規則73で何を同じと見るか](experiments/v12_against_the_rule/rule73_neti/)では、壁の内側107マスが一致して182標本後に分かれる例と、中心の衝突幅3、27、51、75が同じ末尾を持つ例を調べた。初期配置を選べば幅 $48q+3$ を任意の整数 $q\ge0$ で実現できる。黒1マスからの幅が無限に伸びるかは未解決である。[観測方法を問い直す補足](experiments/v12_against_the_rule/rule73_neti/Observation.md)では、どの差を捨てたかを検討した。
+
 ## v0.13　Carry the One
 
 [例題1問に要る長さを調べた記録](experiments/v13_carry_the_one/)。v0.6 では、途中式つきで1回見せるだけで、足し算が全部決まる例題があった。答えだけでは、65,536問のどれも足りなかった。もっと長い例題なら、答えだけでも決まるのか。
@@ -444,6 +446,12 @@ python3 -B experiments/v12_against_the_rule/rule73_recipe/check.py
 
 ```sh
 python3 -B experiments/v12_against_the_rule/rule73_dwell/check.py
+```
+
+[Rule73-Neti の2件の記録](experiments/v12_against_the_rule/rule73_neti/)は Python 3.10 以上の標準ライブラリで配布物と短い証明を検査する。`--replay` を付けると壁側の照合と元の規則による4例の再計算も行う（Bash、diff、g++ が必要）。
+
+```sh
+python3 -B experiments/v12_against_the_rule/rule73_neti/check.py
 ```
 
 ### v0.13

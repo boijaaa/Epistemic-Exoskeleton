@@ -1,0 +1,11 @@
+No symmetric two-tick past of the constructed clock prefix 0112.
+edge 0 101002120002
+edge 1 101002120002
+q 0 width 3
+q 1 width 51
+q 2 width 99
+q 3 width 147
+q 4 width 195
+q 5 width 243
+q 10 width 483
+q 100 width 4803

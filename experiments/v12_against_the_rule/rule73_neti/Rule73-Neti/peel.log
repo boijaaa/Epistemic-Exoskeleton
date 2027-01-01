@@ -1,0 +1,10 @@
+columns 3 states 178 invalid 0
+columns 6 states 273 invalid 0
+columns 9 states 381 invalid 0
+columns 12 states 321 invalid 0
+columns 15 states 444 invalid 0
+columns 18 states 405 invalid 0
+repeat 20 = 14
+internal triples 44 boundary pairs 324
+120010101111011 (3, 6, '111', '001')
+120010101010220 (3, 7, '101', '022')

@@ -1,0 +1,3 @@
+first different input depth 66
+sample 417426 minimal prefix 119 halo 18 peak (parity,unrestricted) 388 1194 end bit 0 flip depths [119, 125] first change 134
+sample 5501478 minimal prefix 125 halo 20 peak (parity,unrestricted) 931 3609 end bit 1 flip depths [125, 126] first change 134

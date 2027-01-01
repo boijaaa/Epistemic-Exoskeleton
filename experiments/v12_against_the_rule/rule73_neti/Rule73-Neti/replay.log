@@ -1,0 +1,6 @@
+Two-step clock checks 5999999
+Independent matching strips checked
+L>=2 count 385636 delta [(-3, 174294), (-2, 162808), (-1, 40867), (0, 7198), (1, 469)] examples {-3: (19, 3, 2), -2: (31, 4, 2), -1: (197, 5, 2), 0: (1067, 6, 2), 1: (42891, 10, 3)}
+branch Counter({'other': 251404, 'cycle': 134232})
+large k>=5 92587
+k>=17 18 distinct 36-cell rows at t minus 1,3,6,9,12 [2, 1, 2, 6, 9]

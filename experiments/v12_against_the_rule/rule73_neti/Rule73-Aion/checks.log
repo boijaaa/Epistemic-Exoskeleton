@@ -1,0 +1,11 @@
+Depth 66 colors: 1 0
+row 1 single flip 66 first y change 94
+row 0 single flip 80 first y change 134
+row 0 single flip 106 first y change 134
+row 1 single flip 93 first y change 134
+row 1 single flip 97 first y change 134
+row 1 single flip 123 first y change 134
+t mod 4 0 z=2..13 111010100000
+t mod 4 1 z=2..13 010100000111
+t mod 4 2 z=2..13 100000111010
+t mod 4 3 z=2..13 000111010100

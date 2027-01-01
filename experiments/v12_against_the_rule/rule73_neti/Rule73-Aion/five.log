@@ -1,0 +1,4 @@
+436 paths [('001001', 2), ('001010', 10), ('010010', 0), ('010100', 8), ('100100', 11), ('100101', 3), ('101001', 31)]
+first split [('100100', '100101', 8)]
+artificial pair 2786 2562 one step 655872
+Real W34 prefixes merge after local replacement. Original pair splits at +55.

@@ -1,0 +1,9 @@
+columns 2 states 13 candidate masks [1, 2]
+columns 3 states 13 candidate masks [1, 2]
+columns 4 states 13 candidate masks [0, 1, 2]
+columns 5 states 15 candidate masks [0, 1, 2]
+columns 6 states 13 candidate masks [1, 2]
+columns 7 states 13 candidate masks [0, 1, 2]
+columns 8 states 15 candidate masks [0, 1, 2]
+columns 9 states 13 candidate masks [1, 2]
+Before column 9 same state set as before 3

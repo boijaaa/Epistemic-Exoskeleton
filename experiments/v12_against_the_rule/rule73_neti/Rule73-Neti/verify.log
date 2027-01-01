@@ -1,0 +1,51 @@
+Interfaces of the repeated word and the six-vertex return checked.
+columns 3 states 178 invalid 0
+columns 6 states 273 invalid 0
+columns 9 states 381 invalid 0
+columns 12 states 321 invalid 0
+columns 15 states 444 invalid 0
+columns 18 states 405 invalid 0
+repeat 20 = 14
+internal triples 44 boundary pairs 324
+columns 2 states 13 candidate masks [1, 2]
+columns 3 states 13 candidate masks [1, 2]
+columns 4 states 13 candidate masks [0, 1, 2]
+columns 5 states 15 candidate masks [0, 1, 2]
+columns 6 states 13 candidate masks [1, 2]
+columns 7 states 13 candidate masks [0, 1, 2]
+columns 8 states 15 candidate masks [0, 1, 2]
+columns 9 states 13 candidate masks [1, 2]
+Before column 9 same state set as before 3
+100011111000 6 9 invalid 0
+100011111000 9 12 invalid 0
+100011111000 12 9 invalid 0
+100011111000 15 9 invalid 0
+100011111000 18 12 invalid 0
+repeat 19 7
+111000100011 6 6 invalid 0
+111000100011 9 9 invalid 0
+111000100011 12 12 invalid 0
+111000100011 15 12 invalid 0
+111000100011 18 9 invalid 0
+111000100011 21 9 invalid 0
+repeat 21 9
+pairs 10 surviving types 8 adjacencies 14
+depth 4 states 13 rejected transitions 2
+path 10121 121001110012120010101002 first impossible length 12
+path 20121 101001110012120010101002 first impossible length 16
+path 0121 110012120010101002 first impossible length None
+surviving 12021 120010101001110010101002120002
+surviving 12101 120010101002121001110012120002
+surviving 12121 120010101002120010101002120002
+No symmetric two-tick past of the constructed clock prefix 0112.
+edge 0 101002120002
+edge 1 101002120002
+q 0 width 3
+q 1 width 51
+q 2 width 99
+q 3 width 147
+q 4 width 195
+q 5 width 243
+q 10 width 483
+q 100 width 4803
+All short checks passed.
