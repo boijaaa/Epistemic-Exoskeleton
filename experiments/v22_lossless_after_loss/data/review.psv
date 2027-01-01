@@ -1,0 +1,25 @@
+alias|C|S|comment
+a|5|0|R01 の Frame.Form と Frame.holds を Zero.valid、R02 の Graph.valid と Graph.Comp、R05 の Scheme.objects と Scheme.image が共用し、Mutation.funct が像を取り出す。解釈は外部入力。R10 の Mutation.edge_free は仮定付きの安定性保存で、定義不能例はない。
+b|0|0|R01 の Zero.phi、R02 の Arrows.phi と Graph.composite、R05 の Mutation.psi₀ と Mutation.psi₁ は固定モデルの述語と単値関係。R08 の Functor.asGraph と R09・R10 の相互復元は任意の関手を許すが、共通式で表せない具体例は示さない。
+c|5|0|R01 の Sem.Form と Sem.sat で Zero.holds、R02 の Raw.valid と Raw.R、R05 の Code.O と Code.A を定義。R07 の Code.criterion も同じ二式を固定する。再帰評価はない。R10 の Test.uniqueButUnstable は Test.varying に共通の記述 Test.named があることと不安定性を併せて示す。
+d|5|5|R01 の帰納型 Form と再帰評価 Form.holds を R03 の Data.Obj、Data.Hom、Data.Comp に使用。R05 の Program.Graph が sat と Program.sends で二式の充足と各像の等式を同値にし、Mutation.valid で全指定モデルに課す。R10 の Mutation.different_code は同じ作用の二つの構文を区別し、定義不能性は扱わない。
+e|0|0|R01 の Zero.phi と Arrows.phi、R02 の Triangle.holds は直接の述語。R05 の Mutation はモデル別の Rule 族。R10 は旧定義で Test.swapAt から Test.M を構成し、Test.self_inverse、Test.stable、Test.unstable を証明。示したのは安定な記述の像が不安定になることまで。共通式による定義不能性の証明、五式の復元、旧例の排除はない。
+f|0|0|R01 の Formula はモデル別述語 holds に Context.expressible の証明 uniform を添える。R02 の Rules と R05 の ObjRule、Assignment もこの形式。R07 の Action.realized はこの条件下の特徴づけで、R08 の Mutation.compose でも表現可能性を仮定。独立の式コードや定義不能例はない。
+g|0|0|R02 の Scheme.phi₀ と Scheme.phi₁ は固定モデルの述語。Species.compRel と R04 の Mutation.objG、Mutation.arrG は R01 の Graph。R05 の Functor.lift と R06 の Mutation.roundTrip は外延的な復元に限られ、定義不能例はない。
+h|0|0|R02 の Data.phi₀ と Data.phi₁ はモデルを直接取る述語。R03 の Species.table と R06 の Mutation はモデル別の族。R10 の Species.Code は標本の生データを格納し、Mutation.image_free は安定性を仮定する。式の解釈や定義不能例はない。
+i|5|0|R01 の Semantics.Formula と Semantics.Sat を Zero.Obj、R02 の Data.Hom・Data.Comp、R05 の ObjectRule.total・Rules.Rel に使用。R07 の Codes.mutation は共通の二式をもつ関手族からの構成であり、表現不能例は示していません。R08 の Logic も式操作の仕様を仮定しています。
+j|5|0|R01 の Context.Formula と Context.holds を Zero.Obj・Graph.Hom、R02 の Law.Comp、R05 の ObjectRule.unique・ArrowRule.unique に使用。R08 の EqualityTests は等号検査の仮定で、再帰的な真理評価はありません。表現不能例はありません。
+k|0|0|R01 の Zero.phi、R02 の Arrows.phi・Table.comp、R05 の ObjGraph.psi・Mutation.psi はモデル別の述語です。R06 の realize は任意の Action を変異として表現できると証明。end.txt では一様な定義可能性が従わないと明記しましたが、具体的反例の構成と共通式による修正はありません。
+l|0|0|R01 の Zero.valid、R02 の Graph.valid・Composition.R、R06 の ObjRule.psi0・Mutation.psi1 は単一モデルの述語です。R07 の Functor.represent はその範囲での全射性を示し、R09 の Family.fixed は項数のみを揃えます。共通式の導入や表現不能例はありません。
+m|4|4|R01 で Form と再帰評価 Form.holds を実装し、R02 の Rules.Obj・Rules.Hom・Rules.Comp、R04 の MapRules.O・MapRules.H に使用。初めから式を使い、R10 の MapRules.stable_output_iff は像の安定性の判定です。旧表現の反例はありません。
+n|5|5|R01 の Fm と再帰評価 Fm.eval を、R03 の Data・graph を介して、または直接、R04 の Obj・Hom・C と R05 の Sends・Maps に使用。R09 の Acts.recover は矢の情報から対象作用を復元する定理で、旧表現の反例はありません。
+o|0|0|R03 の Predicates はモデル別述語、R06 の Mutation は関手族です。R10 の IV.Example.q・L は旧定義で許される添字依存の実例です。agrees・output・disagrees・unstable で一定の入力の像が安定しないと証明しました。共通式での定義不能性は示さず、五式の導入や同じ例の排除もありません。
+p|8|8|R01 の Formula と再帰評価 Formula.holds を R04 の Obj・Hom・Comp に使用。R08 の Program.AtObj・Program.AtArr は R03 の Rel を介して二式を評価し、射像では出力の両端も明示して Program.check で整合を示します。R07 の via は不適格な中間項への対処で、共通式による表現不能例はありません。
+q|0|0|R01 Zero.phi、R02 Data.phi・Rules.rel、R05 Action.objRel・arrRel はモデル別の述語です。R09 Coding が符号化するのは組と対です。R10 Description.formula も任意の述語で、Species.endpoints は値の一致の保存を示します。一様に定義できない具体例やその排除はありません。
+r|0|0|R01 Zero.phi、R02 Arrows.phi・Table.rel、R05 Mutation.psi₀・psi₁ は直接与える述語です。R06 Mutation.graph と R07 Mutation.interpret_graph で任意の関手族を復元します。R10 Mutation.iso_iff のモデル別選択が共通式を供給しないと注記していますが、反例の構成や式による修正はありません。
+s|0|0|R01 Data.phi₀・phi₁・triangle、R04 Psi.obj・arr はモデル別の述語です。R06 Realization.graph の定義可能性を留保し、R07 Realization.roundtrip は任意の関手族の復元を示します。R09 Spec.Code は射データ用で、R10 Mutation.Stable₁ はその一致の保存条件です。反例と排除証明はありません。
+t|7|7|R01 Form と再帰的な Form.holds を R03 Defines・Graph が全モデル共通の式の存在と解釈の同値に使います。R04 Raw.phi₀・phi₁・phi₁₁ が obj・hom・mul に結びつき、R06 Uniform を通じて R07 Mutation.psi₀・psi₁ が対象像と端点込みの射像のグラフを正確に指定します。式の存在証明は Prop 内です。R08 Uniform.of_typed は無効な出力の処理で、旧表現の非一様な具体例の排除はありません。
+u|0|0|R01 Zero.phi・Arrows.phi、R02 Graph.comp、R05 ObjectMap.psi₀・ArrowMap.psi₁ はモデル別の述語です。R07 Mutation.realize と R08 Mutation.uniqueRealization が任意の関手族を許し、R10 Mutation.isomorphic_iff もモデル別の選択を用います。定義可能性の留保はありますが、反例や共通式による修正はありません。
+v|0|0|R01 Frame.pack は組の符号化です。R01 Zero.phi₀、R02 Arrows.phi₁・phiComp、R05 Rule.psi₀・psi₁ は直接与える述語です。R07 Family.graph から R09 Family.recover まで任意の関手族を扱います。R10 View.Stable は値の一致の保存条件で、非定義可能な具体例や排除証明はありません。
+w|0|0|R01 Data.phi₀・phi₁・Graph.rel と R05 Mutation.psi₀・psi₁ は固定モデル内の述語です。R07 Fun.graph_eval は関手の復元です。R10 Family.arrowCode は射と両端の比較用で、Family.Stable.run は各モデルの変異を個別に持ちます。共通式も、非定義可能な具体例やその排除もありません。
+x|0|0|R01 Predicates.phi0・phi1、R02 Product.C、R06 Mutation.psi0・psi1 は固定解釈での述語です。R09 Mutation.objects・arrows の存在量化は関係合成を表し、R10 Spec.lossless は同じ解釈上の圏の往復を示します。共通式の解釈や非一様な反例の構成・排除はありません。

@@ -1,0 +1,1 @@
+I applied R09's failure test to a two-index semantic species with one arrow per ordered pair, giving explicit R05 relations that output the index itself. The induced mutation breaks agreement of a constant object description, distinguishing functoriality alone from R08 stability.

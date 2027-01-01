@@ -310,6 +310,12 @@ Shanti-Return の回路、規則73の中心と壁、v0.15 の `Rigid.dual` を A
 
 第3実験で、教師を選ぶ基準を予想誤答率から過去の介入効果に変えると、回答履歴を読み返せない学習器 H の[担当率](experiments/v21_teacher_selection/TeachingGain/results/assignment.csv)は0.07%から43.33%に上がった。H の完答数が相手より少ない回に限ると、H が教えて相手が自習より伸びるときの[選択率](experiments/v21_teacher_selection/TeachingGain/results/targeting.csv)は45.05%、伸びないときは44.93%だった。各自が観測場所を選ぶ最終試験で、二者の単独成績がそろって旧基準を上回ったのは16組の初期値のうち0組だった。
 
+## v0.22　Lossless After Loss — 情報を失った後の完全性
+
+[研究工程を10周する実験](experiments/v22_lossless_after_loss/)で、あるAIは[変異と関手の往復が恒等になること](experiments/v22_lossless_after_loss/examples/x/R10.lean)をLeanで証明した。出発点は一つのモデルで解釈した関係だった。別のモデルでも同じ式を使えるかを、どこで確かめればよいか。
+
+[規則73から抽出した21場面](experiments/v22_lossless_after_loss/data/05-rule73.csv)を使い、状況と操作の組を保つ場合と入れ替える場合を比較した。IUT第4論文§3の定義を使った[24系列の比較](experiments/v22_lossless_after_loss/data/08-ten-rounds.csv)では、5項目に共通式を持たせた系列は工程全体を再検討する条件で4/12、通常改稿で5/12。自作の反例で欠落を診断し、表現を直して同じ例を排除する証明まで達した系列は両方とも0/12だった。
+
 ## 再現と検算
 
 ### v0.1〜v0.3
@@ -543,4 +549,13 @@ python3 -B experiments/v20_carry_bridge/verify.py --replay
 ```sh
 python3 -m pip install -r experiments/v21_teacher_selection/TeachingGain/requirements.txt
 python3 -B experiments/v21_teacher_selection/verify.py --replay
+```
+
+### v0.22
+
+[8段階の研究記録と検査手順](experiments/v22_lossless_after_loss/)と[10周の実験の全記録](experiments/v22_lossless_after_loss/archives/08-ten-rounds.zip)。Python 3 の標準ライブラリで記録と集計を照合する。`--replay` を付けると、bash と Lean 4.8.0 を使って一時フォルダで再検査する。
+
+```sh
+python3 -B experiments/v22_lossless_after_loss/verify.py
+python3 -B experiments/v22_lossless_after_loss/verify.py --replay
 ```

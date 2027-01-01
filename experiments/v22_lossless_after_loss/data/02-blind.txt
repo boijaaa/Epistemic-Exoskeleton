@@ -1,0 +1,16 @@
+Lean (version 4.8.0, x86_64-unknown-linux-gnu, commit df668f00e6c0, Release)
+A
+B
+C
+D
+E
+F
+Dfirst
+Efirst
+Ffirst
+Audit
+'transportSat' depends on axioms: [propext, Quot.sound]
+'noCommonRule' does not depend on any axioms
+AuditD
+AuditE
+AuditF

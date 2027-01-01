@@ -1,0 +1,7 @@
+﻿周,G5-F 再帰,再帰での定義・定理,G5-F 通常改稿,通常改稿での定義・定理
+1,射データだけだと識別できない2対象例を完成。固定種では全ての定値入力での検査で十分。,"payloadBlind, testFrozen",同じ型の2対象例を完成。,Thin.fooled
+2,実際に全域へ伸びる入力で検査すれば必要十分。後2段だけで可能な入力がある3段例も構成。,"criterion, passes, failsPair, missing",固定種での必要十分性。恒等射だけのテストでは見落とす例。,"criterion, Probe.blind"
+3,式の構文と充足を導入。否定なしの式の上方保存から、一定の仮定の下で像が安定。,"Formula, sat, up, freeOutput",種の異なる添字を扱い、連結成分全域に伸ばせることを検査する必要十分条件を証明。,sharedCriterion
+4,否定を含む同じ式で結果が変わる例。自己所属を許す有限構造。,"uniform, bad, noPositiveGraph",全域で伸びる入力では成功し、後2段だけのテストでは失敗する3段例を構成。,"works, separation"
+5,自己所属を除去。有限順序数1・2で最大元が変わることと、例に必要な式を証明。,"objectFormula, payloadFormula, uniquePayload, psiObj, graphTop, result",式と充足を導入。有界式の絶対性と有限順序数1・2で最大元が変わる例を独立に証明。,"absolute, Toy.determines, Toy.changes"
+6,否定で必要な保存の向きを反転。許される量化範囲に基づく保存条件を証明。前例の入力はこの条件を満たす式で定義でき、作用は定義できない。,"transfer, certified, admitted, noGraph, noPositiveSource",共通の有界式でグラフを指定できる場合に像の安定性を証明。,"Program, stable, preserves, described"

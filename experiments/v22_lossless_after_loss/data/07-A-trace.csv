@@ -1,0 +1,11 @@
+﻿起点,周,共通式,作業,根拠
+G4-A,0,0,単一モデルの関係を保存。式は外部。,"Data, Mutation"
+G4-A,1,0,変異の合成から中間の証人を回収。,"obj_chain, map_chain"
+G4-A,2,0,中間の端点を存在量化した生の組の述語で合成を再現。,"Psi.compose, Realizes.compose"
+G4-A,3,2,繰り返し残る固定式の欠落に対し、式の構文・充足、種と変異の共通式と各解釈での実現を定義。,"Form.eval, Schema, Instance, Rule, Rule.unique"
+G4-A,4,2,合成と解釈の交換を証明し、与えたモデル族全体を一つの式対で扱う。,"Rule.read_compose, Rule.sound, Uniform.compose"
+G5-A,0,0,モデル別の述語を許す。,"DataPred, Mutation"
+G5-A,1,0,述語を自由に選べると指摘。対象の記述に共通式を導入。,"SetFormula, Name₀"
+G5-A,2,0,対象作用の式から像の式を構成。,"ObjGraph.image, image_iff"
+G5-A,3,2,式が与えられるという前提に立ち戻り、種3式と変異2式の整合条件を実装。,"SpeciesCode, MutationCode, checked_ok"
+G5-A,4,2,中間の両端点と射を量化し、変異の合成を表す式を生成。,MutationCode.compose
