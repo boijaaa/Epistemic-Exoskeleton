@@ -1,0 +1,15 @@
+perfect rows 0 n 15 uncovered 8 completed 0
+perfect rows 1 n 159 uncovered 112 completed 3
+perfect rows 2 n 245 uncovered 167 completed 60
+perfect rows 3 n 30 uncovered 24 completed 14
+vertices,edges,triangles,completions [7993, 10381, 458, 454]
+partial lifts from base 10
+main10 done 449 t 12.2596
+six10 7->6->5 449 2743 6518
+splitfull end 449 0 9010 135784 1028918 1565252 154034 502 0  new 0 t 54.7902
+six120 end 2743 0 13841 209337 1575362 2764711 539684 2942 0  new 2942 t 111.364
+six121 end 2743 0 13848 209767 1580818 2791756 513358 2948 0  new 2948 t 117.823
+extend6 new 62 t 0.015151
+12 systems 62 empty 7 extensions 740 matching distribution Counter({2: 43, 1: 19})
+triangles 458 failed 4 unique systems 454
+Closure, systems 87 empty 12 extensions 1106 matching distribution Counter({2: 68, 1: 19})

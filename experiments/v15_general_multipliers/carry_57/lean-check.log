@@ -1,0 +1,149 @@
+Lean (version 4.13.0, x86_64-unknown-linux-gnu, commit 6d22e0e5cc5a, Release)
+Checking any_base.lean
+'times3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'times4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplication.times_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Parity.lean
+'Parity.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.index_spec' depends on axioms: [propext, Quot.sound]
+'Parity.optimal' depends on axioms: [propext, Quot.sound]
+'Parity.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoundaryArithmetic.lean
+'BoundaryArithmetic.original_values' does not depend on any axioms
+'BoundaryArithmetic.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryArithmetic.at41' depends on axioms: [propext, Quot.sound]
+'BoundaryArithmetic.at42' depends on axioms: [propext, Quot.sound]
+'BoundaryArithmetic.at42_even' depends on axioms: [propext, Quot.sound]
+Checking BoundaryBridge.lean
+Checking BoundaryPins.lean
+'BoundaryBridge.C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryBridge.C8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryBridge.pureRows_le_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryBridge.pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoundaryTwenty.lean
+'BoundaryBridge.pins20' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoundaryFour.lean
+'Boundary.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.C4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.four_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Grading.lean
+Checking Small.lean
+Checking Naming.lean
+Checking Cost.lean
+Checking Omit.lean
+Checking Degree.lean
+Checking PairPivot.lean
+'PairPivot.pairCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pure.lean
+'Boundary.pure_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Boundary.lean
+'Boundary.strict_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.base41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.base42_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.base42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Arbitrary.lean
+'Arbitrary.same_as_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arbitrary.mul_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arbitrary.arbitrary_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arbitrary.arbitrary_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arbitrary.arbitrary_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProductGraph.lean
+'ProductGraph.candidates_length' depends on axioms: [propext]
+'ProductGraph.candidates_all' depends on axioms: [propext, Quot.sound]
+'ProductGraph.reach_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductGraph.equivalent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShortestBFS.lean
+'ShortestBFS.binary_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortestBFS.graph_size' depends on axioms: [propext, Quot.sound]
+'ShortestBFS.accepted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortestBFS.seek_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortestBFS.distance_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortestBFS.bounded_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortestBFS.exact_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Transfer.lean
+'Transfer.power_add' does not depend on any axioms
+'Transfer.transition_add' depends on axioms: [propext, Quot.sound]
+'Transfer.transition_scale' depends on axioms: [propext, Quot.sound]
+'Transfer.on_closed_graph' depends on axioms: [propext, Quot.sound]
+'Transfer.score_succ' depends on axioms: [propext]
+'Transfer.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.read_top' depends on axioms: [propext, Quot.sound]
+'Transfer.readLength_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.lengthAt_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.exact_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Weight.lean
+'Weight.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.produce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bounds.lean
+'CarryBounds.lower5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryBounds.lower6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryBounds.lower7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryBounds.lower8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryBounds.lower9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryBounds.lower10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Certificate.lean
+'Examples.upper12_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CrossCheck.lean
+'Check.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.exactAtTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Smoke.lean
+(18, 447, 6)
+Checking Profile.lean
+'Boundary.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.at12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking All.lean
+'AllBases.all_multipliers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cover.lean
+'Boundary.distinct_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.two_block_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Compact.lean
+'Compact.times_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CompactPower.lean
+'Compact.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reduction.lean
+'Reduction.fails_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reduction.if_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Chains.lean
+Checking Circuit.lean
+'Circuit.times_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circuit.quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circuit.times_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Representatives.lean
+'Representatives.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HallCount.lean
+Checking HallMatching.lean
+'Coverage.marriage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LocalBound.lean
+'Pairing.local_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pairing.pair_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reindex.lean
+Checking Slots.lean
+'Pairing.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairPlan.lean
+Checking Assemble.lean
+'Pairing.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pairing.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Converse.lean
+'Pairing.realize57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pairing.iff184' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pairing.iff185' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenSlots.lean
+'EvenTen.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenPlan.lean
+Checking EvenUniform.lean
+'EvenTen.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenBalance.lean
+'EvenTen.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenAssemble.lean
+'EvenTen.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenConverse.lean
+'EvenTen.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTen.specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cut.lean
+'Cut.assign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.realize' depends on axioms: [propext, Classical.choice, Quot.sound]

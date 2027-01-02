@@ -1,0 +1,10 @@
+shifts 499 systems
+vertices, connected pairs, edges, triangles [11060, 16725, 16725, 0]
+admissible rows per system, min/max 8 62
+two-block covers, uncovered, empty 499 0 0
+number with failed complete bipartite check (nonempty only) 0
+additional inputs 3204 systems
+vertices, connected pairs, edges, triangles [37791, 50153, 49979, 0]
+admissible rows per system, min/max 0 62
+two-block covers, uncovered, empty 3093 0 111
+number with failed complete bipartite check (nonempty only) 68

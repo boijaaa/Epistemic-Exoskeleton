@@ -1,0 +1,8 @@
+Systems 3950
+q 5 empty 170 covered (nonempty) 3774 uncovered 6 total rows 46705 max 62
+uncovered systems [('extra', 29), ('extra', 546), ('extra', 549), ('extra', 551), ('extra', 555), ('extra', 557)]
+q 6 empty 185 covered (nonempty) 3765 uncovered 0 total rows 46181 max 62
+q 7 empty 185 covered (nonempty) 3765 uncovered 0 total rows 46165 max 62
+L5 strictly larger than L6 390
+L6 strictly larger than L7 14
+Number of perfect matchings and frequencies [(0, 35), (1, 1055), (2, 2484), (3, 376)]

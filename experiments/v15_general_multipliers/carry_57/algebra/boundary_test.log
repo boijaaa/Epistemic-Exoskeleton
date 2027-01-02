@@ -1,0 +1,14 @@
+2 rows: normalized counts [1, 1, 1, 1, 1, 1]
+3 rows: normalized counts [1, 1, 1, 1]
+4 rows: normalized counts [14]
+Subsets at equality 25
+First boundary (19, 3, 3, 0, False)
+Crossing blocks: ['012', '013', '014', '0234']
+Edges: [('012', '0234'), ('013', '0234'), ('014', '0234')]
+Parity for crossing label assignments [(0, 256)]
+Second boundary (19, 2, 2, 2, True)
+Second example: unique, with rank 2
+Crossing blocks: ['012', '013', '014', '023']
+Edges: [('012', '023'), ('013', '023')]
+Counts of extensions with frequencies [(0, 112), (1, 48), (2, 48), (3, 48)]
+Odd total 96

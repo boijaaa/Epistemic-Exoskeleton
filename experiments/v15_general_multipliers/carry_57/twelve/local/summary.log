@@ -1,0 +1,13 @@
+all 746
+matching Counter({1: 660, 2: 52, 0: 34})
+q 5 empty 63 total 8450 max 55
+q 6 empty 74 total 8381 max 55
+q 7 empty 74 total 8374 max 55
+differences 63 5
+new 689
+matching Counter({1: 613, 2: 52, 0: 24})
+q 5 empty 63 total 7276 max 55
+q 6 empty 74 total 7207 max 55
+q 7 empty 74 total 7200 max 55
+differences 63 5
+{5: ((11, 11, 11), True), 7: ((4, 4, 4), False), 202: ((16, 15, 14), False), 585: ((6, 6, 4), False), 721: ((15, 14, 13), False)}

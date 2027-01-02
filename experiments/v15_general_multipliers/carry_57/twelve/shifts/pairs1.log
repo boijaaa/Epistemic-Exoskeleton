@@ -1,0 +1,501 @@
+prefixes 57 cores 273 batches 12
+initial 243 plus two seeds; six-row subsets 2469; closure 499; perfect-matching histogram 10 93 336 60
+code 1 pair 72 34 minor 3
+Core 1 c 13595 v 21 cr 54 e 54 tri 0 t 60.5277
+code 3 pair 36 129 minor 3
+Core 3 c 7640 v 21 cr 54 e 54 tri 0 t 60.7189
+code 5 pair 4 1 minor 3
+Core 5 c 19809 v 54 cr 153 e 153 tri 0 t 61.7693
+code 7 pair 256 5 minor 3
+Core 7 c 7196 v 21 cr 54 e 54 tri 0 t 61.975
+code 9 pair 144 16 minor 3
+Core 9 c 13432 v 26 cr 69 e 69 tri 0 t 62.8898
+code 11 pair 3 32 minor 3
+Core 11 c 15235 v 20 cr 51 e 51 tri 0 t 63.4996
+code 13 pair 48 9 minor 3
+Core 13 c 13696 v 27 cr 72 e 72 tri 0 t 64.0369
+code 15 pair 34 16 minor 3
+Core 15 c 12248 v 19 cr 48 e 48 tri 0 t 64.1998
+code 17 pair 24 1 minor 3
+Core 17 c 20312 v 24 cr 63 e 63 tri 0 t 64.5945
+code 19 pair 256 1 minor 3
+Core 19 c 20398 v 24 cr 63 e 63 tri 0 t 64.8529
+code 21 pair 128 2 minor 3
+Core 21 c 23487 v 24 cr 63 e 63 tri 0 t 65.3106
+code 23 pair 32 520 minor 3
+Core 23 c 24890 v 19 cr 48 e 48 tri 0 t 65.6471
+code 25 pair 1280 9 minor 3
+Core 25 c 15491 v 18 cr 45 e 45 tri 0 t 65.9265
+code 27 pair 640 32 minor 3
+Core 27 c 22990 v 25 cr 66 e 66 tri 0 t 66.8882
+code 29 pair 32 512 minor 3
+Core 29 c 31931 v 56 cr 159 e 159 tri 0 t 67.9517
+code 31 pair 2 9 minor 3
+Core 31 c 14224 v 20 cr 51 e 51 tri 0 t 68.2627
+code 33 pair 64 2049 minor 3
+Core 33 c 12489 v 26 cr 69 e 69 tri 0 t 68.8612
+code 35 pair 576 9 minor 3
+Core 35 c 6040 v 21 cr 54 e 54 tri 0 t 69.0733
+code 37 pair 288 12 minor 3
+Core 37 c 12305 v 26 cr 69 e 69 tri 0 t 69.4322
+code 39 pair 10 2049 minor 3
+Core 39 c 12401 v 26 cr 69 e 69 tri 0 t 69.7016
+code 41 pair 512 5 minor 3
+Core 41 c 14334 v 26 cr 69 e 69 tri 0 t 70.17
+code 43 pair 384 2 minor 3
+Core 43 c 15565 v 21 cr 54 e 54 tri 0 t 70.5405
+code 45 pair 4 33 minor 3
+Core 45 c 7769 v 20 cr 51 e 51 tri 0 t 70.8006
+code 47 pair 1025 2 minor 3
+Core 47 c 13814 v 27 cr 72 e 72 tri 0 t 71.4375
+code 49 pair 512 2 minor 3
+Core 49 c 21875 v 60 cr 171 e 171 tri 0 t 73.7383
+code 51 pair 160 2049 minor 1
+Core 51 c 23568 v 18 cr 17 e 17 tri 0 t 73.9477
+code 53 pair 9 513 minor 1
+Core 53 c 15965 v 18 cr 17 e 17 tri 0 t 74.1229
+code 55 pair 16 513 minor 1
+Core 55 c 30949 v 50 cr 49 e 49 tri 0 t 74.6403
+code 57 pair 24 129 minor 1
+Core 57 c 15458 v 18 cr 17 e 17 tri 0 t 74.866
+code 59 pair 1547 512 minor 1
+Core 59 c 22965 v 23 cr 22 e 22 tri 0 t 75.2753
+code 61 pair 258 5 minor 1
+Core 61 c 26002 v 17 cr 16 e 16 tri 0 t 75.5537
+code 63 pair 288 65 minor 1
+Core 63 c 24257 v 24 cr 23 e 23 tri 0 t 75.9945
+code 65 pair 16 33 minor 3
+Core 65 c 12241 v 19 cr 48 e 48 tri 0 t 76.2156
+code 67 pair 24 1 minor 3
+Core 67 c 20907 v 24 cr 63 e 63 tri 0 t 76.718
+code 69 pair 256 1 minor 3
+Core 69 c 20513 v 24 cr 63 e 63 tri 0 t 76.9973
+code 71 pair 96 4 minor 3
+Core 71 c 22985 v 24 cr 63 e 63 tri 0 t 77.7028
+code 73 pair 68 160 minor 3
+Core 73 c 24540 v 19 cr 48 e 48 tri 0 t 78.105
+code 75 pair 1280 5 minor 3
+Core 75 c 14929 v 18 cr 45 e 45 tri 0 t 78.4045
+code 77 pair 4 8 minor 3
+Core 77 c 23093 v 25 cr 66 e 66 tri 0 t 79.0318
+code 79 pair 320 512 minor 3
+Core 79 c 32364 v 56 cr 159 e 159 tri 0 t 80.9852
+code 81 pair 7 24 minor 0
+Core 81 c 20455 v 12 cr 0 e 0 tri 0 t 81.1998
+code 83 pair 129 20 minor 3
+Core 83 c 5776 v 22 cr 57 e 57 tri 0 t 81.4279
+code 85 pair 9 1 minor 3
+Core 85 c 11840 v 27 cr 72 e 72 tri 0 t 81.8281
+code 87 pair 16 1 minor 3
+Core 87 c 12247 v 27 cr 72 e 72 tri 0 t 82.1431
+code 89 pair 1280 9 minor 3
+Core 89 c 14021 v 27 cr 72 e 72 tri 0 t 82.6555
+code 91 pair 384 12 minor 3
+Core 91 c 15253 v 22 cr 57 e 57 tri 0 t 83.0891
+code 93 pair 12 33 minor 3
+Core 93 c 7372 v 21 cr 54 e 54 tri 0 t 83.5722
+code 95 pair 68 1025 minor 3
+Core 95 c 13178 v 28 cr 75 e 75 tri 0 t 84.3227
+code 97 pair 256 2 minor 3
+Core 97 c 21422 v 62 cr 177 e 177 tri 0 t 85.532
+code 99 pair 40 2049 minor 3
+Core 99 c 14037 v 20 cr 51 e 51 tri 0 t 86.0759
+code 101 pair 8 17 minor 3
+Core 101 c 12453 v 26 cr 69 e 69 tri 0 t 86.5985
+code 103 pair 3 2049 minor 1
+Core 103 c 13012 v 18 cr 17 e 17 tri 0 t 86.7462
+code 105 pair 24 513 minor 1
+Core 105 c 20730 v 23 cr 22 e 22 tri 0 t 87.0668
+code 107 pair 32 301 minor 1
+Core 107 c 21931 v 23 cr 22 e 22 tri 0 t 87.3052
+code 109 pair 3085 1 minor 1
+Core 109 c 24702 v 23 cr 22 e 22 tri 0 t 87.7039
+code 111 pair 2049 17 minor 1
+Core 111 c 25930 v 18 cr 17 e 17 tri 0 t 88.0262
+code 113 pair 192 3 minor 1
+Core 113 c 16078 v 17 cr 16 e 16 tri 0 t 88.3143
+code 115 pair 128 457 minor 1
+Core 115 c 22957 v 24 cr 23 e 23 tri 0 t 88.8223
+code 117 pair 2311 2048 minor 1
+Core 117 c 32645 v 56 cr 55 e 55 tri 0 t 89.7927
+code 119 pair 24 34 minor 3
+Core 119 c 15292 v 19 cr 48 e 48 tri 0 t 90.1232
+code 121 pair 65 10 minor 3
+Core 121 c 13741 v 21 cr 54 e 54 tri 0 t 90.6415
+code 123 pair 384 1249 minor 1
+Core 123 c 14060 v 16 cr 15 e 15 tri 0 t 90.8799
+code 125 pair 128 1025 minor 1
+Core 125 c 22042 v 18 cr 17 e 17 tri 0 t 91.1875
+code 127 pair 8 397 minor 1
+Core 127 c 32095 v 38 cr 37 e 37 tri 0 t 91.8919
+code 129 pair 16 1025 minor 3
+Core 129 c 24867 v 17 cr 42 e 42 tri 0 t 92.3284
+code 131 pair 258 8 minor 3
+Core 131 c 22836 v 19 cr 48 e 48 tri 0 t 92.9673
+code 133 pair 516 17 minor 3
+Core 133 c 7067 v 20 cr 51 e 51 tri 0 t 93.2709
+code 135 pair 288 2049 minor 3
+Core 135 c 14940 v 20 cr 51 e 51 tri 0 t 93.8108
+code 137 pair 18 2049 minor 3
+Core 137 c 13138 v 22 cr 57 e 57 tri 0 t 94.5098
+code 139 pair 32 64 minor 3
+Core 139 c 13217 v 22 cr 57 e 57 tri 0 t 95.1984
+code 141 pair 64 32 minor 3
+Core 141 c 21284 v 44 cr 123 e 123 tri 0 t 97.1541
+code 143 pair 128 18 minor 3
+Core 143 c 6757 v 19 cr 48 e 48 tri 0 t 97.5922
+code 145 pair 66 33 minor 3
+Core 145 c 12554 v 21 cr 54 e 54 tri 0 t 98.2042
+code 147 pair 256 2049 minor 3
+Core 147 c 20399 v 42 cr 117 e 117 tri 0 t 99.3088
+code 149 pair 1025 12 minor 3
+Core 149 c 22461 v 17 cr 42 e 42 tri 0 t 99.879
+code 151 pair 8 34 minor 3
+Core 151 c 20621 v 19 cr 48 e 48 tri 0 t 100.572
+code 153 pair 66 513 minor 3
+Core 153 c 9484 v 14 cr 33 e 33 tri 0 t 100.715
+code 155 pair 64 66 minor 3
+Core 155 c 16817 v 12 cr 27 e 27 tri 0 t 100.989
+code 157 pair 8 1 minor 3
+Core 157 c 25459 v 21 cr 54 e 54 tri 0 t 101.773
+code 159 pair 5 528 minor 1
+Core 159 c 27037 v 11 cr 10 e 10 tri 0 t 102.037
+code 161 pair 5 16 minor 1
+Core 161 c 25470 v 10 cr 9 e 9 tri 0 t 102.275
+code 163 pair 640 5 minor 3
+Core 163 c 16869 v 13 cr 30 e 30 tri 0 t 102.53
+code 165 pair 8 64 minor 3
+Core 165 c 26377 v 11 cr 24 e 24 tri 0 t 102.858
+code 167 pair 512 1 minor 3
+Core 167 c 36584 v 19 cr 48 e 48 tri 0 t 103.527
+code 169 pair 68 40 minor 3
+Core 169 c 18422 v 12 cr 27 e 27 tri 0 t 103.841
+code 171 pair 4 9 minor 3
+Core 171 c 16786 v 11 cr 24 e 24 tri 0 t 104.365
+code 173 pair 1040 5 minor 1
+Core 173 c 20064 v 10 cr 9 e 9 tri 0 t 104.565
+code 175 pair 10 1025 minor 1
+Core 175 c 28502 v 9 cr 8 e 8 tri 0 t 104.922
+code 177 pair 171 32 minor 1
+Core 177 c 38397 v 17 cr 16 e 16 tri 0 t 105.59
+code 179 pair 288 1 minor 3
+Core 179 c 27693 v 11 cr 24 e 24 tri 0 t 106.057
+code 181 pair 96 8 minor 3
+Core 181 c 25553 v 10 cr 21 e 21 tri 0 t 106.592
+code 183 pair 80 36 minor 2
+Core 183 c 6400 v 11 cr 18 e 18 tri 0 t 106.744
+code 185 pair 2 129 minor 2
+Core 185 c 13315 v 10 cr 16 e 16 tri 0 t 107.001
+code 187 pair 128 66 minor 2
+Core 187 c 22614 v 18 cr 32 e 32 tri 0 t 107.524
+code 189 pair 73 34 minor 0
+Core 189 c 22679 v 9 cr 0 e 0 tri 0 t 107.687
+code 191 pair 9 9 minor 0
+Core 191 c 23307 v 8 cr 0 e 0 tri 0 t 107.843
+code 193 pair 36 1 minor 2
+Core 193 c 11548 v 10 cr 16 e 16 tri 0 t 107.98
+code 195 pair 4 2049 minor 2
+Core 195 c 20598 v 9 cr 14 e 14 tri 0 t 108.255
+code 197 pair 1024 1 minor 2
+Core 197 c 31794 v 16 cr 28 e 28 tri 0 t 108.687
+code 199 pair 512 257 minor 2
+Core 199 c 13131 v 11 cr 18 e 18 tri 0 t 108.829
+code 201 pair 129 72 minor 2
+Core 201 c 12689 v 13 cr 22 e 22 tri 0 t 108.965
+code 203 pair 144 64 minor 2
+Core 203 c 11870 v 12 cr 20 e 20 tri 0 t 109.081
+code 205 pair 256 1 minor 2
+Core 205 c 20695 v 10 cr 16 e 16 tri 0 t 109.282
+code 207 pair 8 129 minor 2
+Core 207 c 31160 v 18 cr 32 e 32 tri 0 t 109.624
+code 209 pair 1033 128 minor 0
+Core 209 c 20344 v 9 cr 0 e 0 tri 0 t 109.752
+code 211 pair 73 384 minor 0
+Core 211 c 19694 v 10 cr 0 e 0 tri 0 t 109.857
+code 213 pair 130 513 minor 1
+Core 213 c 7010 v 10 cr 9 e 9 tri 0 t 110.044
+code 215 pair 32 1025 minor 1
+Core 215 c 13781 v 9 cr 8 e 8 tri 0 t 110.345
+code 217 pair 16 65 minor 1
+Core 217 c 24078 v 17 cr 16 e 16 tri 0 t 110.779
+code 219 pair 3 3 minor 0
+Core 219 c 24808 v 9 cr 0 e 0 tri 0 t 110.938
+code 221 pair 1029 272 minor 0
+Core 221 c 25612 v 8 cr 0 e 0 tri 0 t 111.114
+code 223 pair 48 2077 minor 1
+Core 223 c 12334 v 9 cr 8 e 8 tri 0 t 111.306
+code 225 pair 96 1697 minor 1
+Core 225 c 21656 v 8 cr 7 e 7 tri 0 t 111.67
+code 227 pair 256 1 minor 1
+Core 227 c 33877 v 15 cr 14 e 14 tri 0 t 112.099
+code 229 pair 512 2817 minor 1
+Core 229 c 14682 v 10 cr 9 e 9 tri 0 t 112.314
+code 231 pair 5 1025 minor 1
+Core 231 c 14236 v 12 cr 11 e 11 tri 0 t 112.474
+code 233 pair 264 1025 minor 1
+Core 233 c 12581 v 11 cr 10 e 10 tri 0 t 112.585
+code 235 pair 1 1249 minor 1
+Core 235 c 21715 v 9 cr 8 e 8 tri 0 t 112.787
+code 237 pair 2048 65 minor 1
+Core 237 c 33337 v 17 cr 16 e 16 tri 0 t 113.167
+code 239 pair 209 8 minor 0
+Core 239 c 22342 v 9 cr 0 e 0 tri 0 t 113.29
+code 241 pair 33 33 minor 0
+Core 241 c 21759 v 10 cr 0 e 0 tri 0 t 113.403
+code 243 pair 1024 9 minor 1
+Core 243 c 20241 v 9 cr 8 e 8 tri 0 t 114.168
+code 245 pair 18 1025 minor 2
+Core 245 c 3302 v 20 cr 36 e 36 tri 0 t 114.346
+code 247 pair 384 9 minor 2
+Core 247 c 8781 v 25 cr 46 e 46 tri 0 t 114.644
+code 249 pair 192 513 minor 2
+Core 249 c 9786 v 25 cr 46 e 46 tri 0 t 114.931
+code 251 pair 34 129 minor 2
+Core 251 c 11635 v 25 cr 46 e 46 tri 0 t 115.465
+code 253 pair 516 96 minor 2
+Core 253 c 10751 v 20 cr 36 e 36 tri 0 t 115.763
+code 255 pair 516 3 minor 2
+Core 255 c 4521 v 19 cr 34 e 34 tri 0 t 115.92
+code 257 pair 24 1 minor 2
+Core 257 c 10038 v 26 cr 48 e 48 tri 0 t 116.478
+code 259 pair 8 2049 minor 2
+Core 259 c 18647 v 59 cr 114 e 114 tri 0 t 117.191
+code 261 pair 256 12 minor 2
+Core 261 c 16426 v 18 cr 32 e 32 tri 0 t 117.323
+code 263 pair 18 8 minor 2
+Core 263 c 10413 v 18 cr 32 e 32 tri 0 t 117.567
+code 265 pair 72 256 minor 2
+Core 265 c 25416 v 49 cr 94 e 94 tri 0 t 118.143
+code 267 pair 34 8 minor 2
+Core 267 c 9930 v 18 cr 32 e 32 tri 0 t 118.387
+code 269 pair 4 65 minor 2
+Core 269 c 17192 v 23 cr 42 e 42 tri 0 t 118.634
+code 271 pair 4 513 minor 2
+Core 271 c 18482 v 17 cr 30 e 30 tri 0 t 118.903
+code 273 pair 4 1 minor 2
+Core 273 c 18937 v 24 cr 44 e 44 tri 0 t 119.281
+code 275 pair 6 33 minor 2
+Core 275 c 3907 v 19 cr 34 e 34 tri 0 t 119.434
+code 277 pair 64 36 minor 2
+Core 277 c 9294 v 25 cr 46 e 46 tri 0 t 119.675
+code 279 pair 8 513 minor 2
+Core 279 c 17687 v 56 cr 108 e 108 tri 0 t 120.531
+code 281 pair 1032 132 minor 2
+Core 281 c 9577 v 20 cr 36 e 36 tri 0 t 120.658
+code 283 pair 40 160 minor 2
+Core 283 c 4363 v 20 cr 36 e 36 tri 0 t 120.814
+code 285 pair 256 40 minor 2
+Core 285 c 17555 v 53 cr 102 e 102 tri 0 t 121.239
+code 287 pair 192 24 minor 2
+Core 287 c 4292 v 20 cr 36 e 36 tri 0 t 121.422
+code 289 pair 130 1 minor 2
+Core 289 c 10112 v 25 cr 46 e 46 tri 0 t 121.686
+code 291 pair 136 1088 minor 2
+Core 291 c 10718 v 19 cr 34 e 34 tri 0 t 121.955
+code 293 pair 1025 2 minor 2
+Core 293 c 11319 v 26 cr 48 e 48 tri 0 t 122.302
+code 295 pair 1025 1025 minor 0
+Core 295 c 8627 v 17 cr 0 e 0 tri 0 t 122.359
+code 297 pair 197 8 minor 0
+Core 297 c 15586 v 22 cr 0 e 0 tri 0 t 122.454
+code 299 pair 201 4 minor 0
+Core 299 c 17492 v 22 cr 0 e 0 tri 0 t 122.544
+code 301 pair 1 1 minor 0
+Core 301 c 20079 v 22 cr 0 e 0 tri 0 t 122.666
+code 303 pair 19 72 minor 0
+Core 303 c 18692 v 17 cr 0 e 0 tri 0 t 122.799
+code 305 pair 133 272 minor 0
+Core 305 c 10850 v 16 cr 0 e 0 tri 0 t 122.887
+code 307 pair 1 1 minor 0
+Core 307 c 17372 v 23 cr 0 e 0 tri 0 t 123.015
+code 309 pair 521 2048 minor 0
+Core 309 c 27928 v 55 cr 0 e 0 tri 0 t 123.418
+code 311 pair 256 12 minor 2
+Core 311 c 16135 v 18 cr 32 e 32 tri 0 t 123.602
+code 313 pair 18 8 minor 2
+Core 313 c 9662 v 18 cr 32 e 32 tri 0 t 123.869
+code 315 pair 2048 2 minor 2
+Core 315 c 25978 v 49 cr 94 e 94 tri 0 t 124.314
+code 317 pair 34 8 minor 2
+Core 317 c 9364 v 18 cr 32 e 32 tri 0 t 124.609
+code 319 pair 10 9 minor 2
+Core 319 c 17114 v 23 cr 42 e 42 tri 0 t 125.077
+code 321 pair 4 513 minor 2
+Core 321 c 17749 v 17 cr 30 e 30 tri 0 t 125.508
+code 323 pair 4 1 minor 2
+Core 323 c 18455 v 24 cr 44 e 44 tri 0 t 126.064
+code 325 pair 515 1152 minor 0
+Core 325 c 8065 v 12 cr 0 e 0 tri 0 t 126.185
+code 327 pair 513 513 minor 0
+Core 327 c 14956 v 11 cr 0 e 0 tri 0 t 126.355
+code 329 pair 80 257 minor 2
+Core 329 c 9444 v 21 cr 38 e 38 tri 0 t 126.495
+code 331 pair 130 5 minor 2
+Core 331 c 4111 v 21 cr 38 e 38 tri 0 t 126.639
+code 333 pair 32 80 minor 2
+Core 333 c 17374 v 55 cr 106 e 106 tri 0 t 127.349
+code 335 pair 3 66 minor 2
+Core 335 c 4029 v 21 cr 38 e 38 tri 0 t 127.624
+code 337 pair 20 1 minor 2
+Core 337 c 9597 v 26 cr 48 e 48 tri 0 t 128.299
+code 339 pair 136 17 minor 2
+Core 339 c 10449 v 20 cr 36 e 36 tri 0 t 128.586
+code 341 pair 72 17 minor 2
+Core 341 c 11059 v 27 cr 50 e 50 tri 0 t 128.923
+code 343 pair 576 18 minor 2
+Core 343 c 3683 v 19 cr 34 e 34 tri 0 t 129.083
+code 345 pair 16 10 minor 2
+Core 345 c 8768 v 25 cr 46 e 46 tri 0 t 129.629
+code 347 pair 1 36 minor 2
+Core 347 c 17491 v 56 cr 108 e 108 tri 0 t 130.486
+code 349 pair 7 24 minor 0
+Core 349 c 17083 v 17 cr 0 e 0 tri 0 t 130.619
+code 351 pair 19 36 minor 0
+Core 351 c 10480 v 17 cr 0 e 0 tri 0 t 130.725
+code 353 pair 11 2048 minor 0
+Core 353 c 26211 v 49 cr 0 e 0 tri 0 t 131.034
+code 355 pair 19 68 minor 0
+Core 355 c 10079 v 17 cr 0 e 0 tri 0 t 131.189
+code 357 pair 25 4 minor 0
+Core 357 c 16848 v 22 cr 0 e 0 tri 0 t 131.411
+code 359 pair 129 129 minor 0
+Core 359 c 18976 v 16 cr 0 e 0 tri 0 t 131.598
+code 361 pair 1 1 minor 0
+Core 361 c 19741 v 23 cr 0 e 0 tri 0 t 131.76
+code 363 pair 132 257 minor 2
+Core 363 c 4434 v 18 cr 32 e 32 tri 0 t 131.976
+code 365 pair 32 192 minor 2
+Core 365 c 9911 v 20 cr 36 e 36 tri 0 t 132.352
+code 367 pair 256 136 minor 2
+Core 367 c 18510 v 41 cr 78 e 78 tri 0 t 133.148
+code 369 pair 2049 2049 minor 0
+Core 369 c 17156 v 15 cr 0 e 0 tri 0 t 133.278
+code 371 pair 2321 64 minor 0
+Core 371 c 18037 v 17 cr 0 e 0 tri 0 t 133.418
+code 373 pair 768 257 minor 2
+Core 373 c 10472 v 16 cr 28 e 28 tri 0 t 133.641
+code 375 pair 320 8 minor 2
+Core 375 c 17340 v 18 cr 32 e 32 tri 0 t 133.916
+code 377 pair 4 128 minor 2
+Core 377 c 26891 v 37 cr 70 e 70 tri 0 t 134.246
+code 379 pair 35 1028 minor 0
+Core 379 c 9303 v 15 cr 0 e 0 tri 0 t 134.307
+code 381 pair 9 9 minor 0
+Core 381 c 17227 v 15 cr 0 e 0 tri 0 t 134.393
+code 383 pair 1171 8 minor 0
+Core 383 c 16313 v 17 cr 0 e 0 tri 0 t 134.5
+code 385 pair 131 4 minor 0
+Core 385 c 17799 v 17 cr 0 e 0 tri 0 t 134.605
+code 387 pair 1 1 minor 0
+Core 387 c 26533 v 37 cr 0 e 0 tri 0 t 134.835
+code 389 pair 48 272 minor 2
+Core 389 c 9757 v 18 cr 32 e 32 tri 0 t 135.067
+code 391 pair 12 33 minor 2
+Core 391 c 10243 v 20 cr 36 e 36 tri 0 t 135.247
+code 393 pair 4 1280 minor 2
+Core 393 c 8842 v 16 cr 28 e 28 tri 0 t 135.378
+code 395 pair 4 129 minor 2
+Core 395 c 15736 v 18 cr 32 e 32 tri 0 t 135.598
+code 397 pair 32 64 minor 2
+Core 397 c 25480 v 37 cr 70 e 70 tri 0 t 136.028
+code 399 pair 144 33 minor 1
+Core 399 c 12732 v 8 cr 7 e 7 tri 0 t 136.629
+code 401 pair 9 66 minor 1
+Core 401 c 14180 v 8 cr 7 e 7 tri 0 t 136.894
+code 403 pair 49 4 minor 0
+Core 403 c 21040 v 22 cr 0 e 0 tri 0 t 137.063
+code 405 pair 2161 2 minor 0
+Core 405 c 27013 v 49 cr 0 e 0 tri 0 t 137.254
+code 407 pair 17 17 minor 0
+Core 407 c 9406 v 17 cr 0 e 0 tri 0 t 137.311
+code 409 pair 129 129 minor 0
+Core 409 c 11576 v 17 cr 0 e 0 tri 0 t 137.373
+code 411 pair 2051 768 minor 0
+Core 411 c 11264 v 17 cr 0 e 0 tri 0 t 137.459
+code 413 pair 1 1 minor 0
+Core 413 c 20573 v 23 cr 0 e 0 tri 0 t 137.577
+code 415 pair 67 24 minor 0
+Core 415 c 19795 v 16 cr 0 e 0 tri 0 t 137.803
+code 417 pair 37 18 minor 0
+Core 417 c 18436 v 23 cr 0 e 0 tri 0 t 137.96
+code 419 pair 1280 2337 minor 1
+Core 419 c 12112 v 24 cr 23 e 23 tri 0 t 138.362
+code 421 pair 9 4 minor 1
+Core 421 c 13723 v 11 cr 10 e 10 tri 0 t 138.88
+code 423 pair 66 129 minor 1
+Core 423 c 7132 v 8 cr 7 e 7 tri 0 t 139.676
+code 425 pair 129 129 minor 0
+Core 425 c 18411 v 23 cr 0 e 0 tri 0 t 139.884
+code 427 pair 137 20 minor 0
+Core 427 c 11806 v 16 cr 0 e 0 tri 0 t 139.968
+code 429 pair 1153 6 minor 0
+Core 429 c 20037 v 16 cr 0 e 0 tri 0 t 140.121
+code 431 pair 547 12 minor 0
+Core 431 c 16735 v 22 cr 0 e 0 tri 0 t 140.231
+code 433 pair 11 192 minor 0
+Core 433 c 11576 v 17 cr 0 e 0 tri 0 t 140.394
+code 435 pair 257 257 minor 0
+Core 435 c 9363 v 17 cr 0 e 0 tri 0 t 140.494
+code 437 pair 2051 160 minor 0
+Core 437 c 19697 v 17 cr 0 e 0 tri 0 t 140.663
+code 439 pair 3 4 minor 1
+Core 439 c 11961 v 25 cr 24 e 24 tri 0 t 141.047
+code 441 pair 64 2049 minor 1
+Core 441 c 17263 v 22 cr 21 e 21 tri 0 t 141.243
+code 443 pair 1171 128 minor 1
+Core 443 c 27010 v 48 cr 47 e 47 tri 0 t 141.703
+code 445 pair 68 2049 minor 1
+Core 445 c 16818 v 17 cr 16 e 16 tri 0 t 141.813
+code 447 pair 3 33 minor 1
+Core 447 c 8563 v 17 cr 16 e 16 tri 0 t 141.882
+code 449 pair 12 2049 minor 1
+Core 449 c 16771 v 22 cr 21 e 21 tri 0 t 142.054
+code 451 pair 1025 257 minor 1
+Core 451 c 10444 v 17 cr 16 e 16 tri 0 t 142.144
+code 453 pair 96 1 minor 1
+Core 453 c 18311 v 17 cr 16 e 16 tri 0 t 142.299
+code 455 pair 3 65 minor 1
+Core 455 c 10164 v 17 cr 16 e 16 tri 0 t 142.486
+code 457 pair 18 33 minor 1
+Core 457 c 18227 v 22 cr 21 e 21 tri 0 t 142.924
+code 459 pair 96 2353 minor 1
+Core 459 c 19203 v 23 cr 22 e 22 tri 0 t 143.41
+code 461 pair 256 2049 minor 1
+Core 461 c 19224 v 58 cr 57 e 57 tri 0 t 143.854
+code 463 pair 1025 257 minor 1
+Core 463 c 18448 v 16 cr 15 e 15 tri 0 t 144.042
+code 465 pair 20 33 minor 1
+Core 465 c 10647 v 16 cr 15 e 15 tri 0 t 144.17
+code 467 pair 32 513 minor 1
+Core 467 c 18462 v 23 cr 22 e 22 tri 0 t 144.614
+code 469 pair 521 34 minor 0
+Core 469 c 15745 v 11 cr 0 e 0 tri 0 t 144.734
+code 471 pair 1035 1 minor 1
+Core 471 c 19076 v 60 cr 59 e 59 tri 0 t 145.807
+code 473 pair 2 257 minor 1
+Core 473 c 11641 v 26 cr 25 e 25 tri 0 t 146.254
+code 475 pair 1 305 minor 1
+Core 475 c 10292 v 25 cr 24 e 24 tri 0 t 146.725
+code 477 pair 1 1297 minor 1
+Core 477 c 17979 v 54 cr 53 e 53 tri 0 t 147.243
+code 479 pair 40 65 minor 1
+Core 479 c 4662 v 20 cr 19 e 19 tri 0 t 147.37
+code 481 pair 33 17 minor 1
+Core 481 c 10460 v 25 cr 24 e 24 tri 0 t 147.581
+code 483 pair 277 36 minor 1
+Core 483 c 10025 v 20 cr 19 e 19 tri 0 t 147.696
+code 485 pair 12 513 minor 1
+Core 485 c 10130 v 18 cr 17 e 17 tri 0 t 147.882
+code 487 pair 64 3 minor 1
+Core 487 c 10597 v 24 cr 23 e 23 tri 0 t 148.136
+code 489 pair 272 1025 minor 1
+Core 489 c 4343 v 17 cr 16 e 16 tri 0 t 148.227
+code 491 pair 2 17 minor 1
+Core 491 c 9712 v 19 cr 18 e 18 tri 0 t 148.523
+code 493 pair 512 673 minor 1
+Core 493 c 18084 v 40 cr 39 e 39 tri 0 t 149.201
+code 495 pair 40 2049 minor 1
+Core 495 c 16945 v 15 cr 14 e 14 tri 0 t 149.406
+code 497 pair 128 1 minor 1
+Core 497 c 17564 v 17 cr 16 e 16 tri 0 t 149.622
+checked 249 vertices 5495 edges 8411 triangles 0

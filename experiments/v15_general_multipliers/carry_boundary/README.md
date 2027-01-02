@@ -20,7 +20,7 @@ $$
 | 42進 ×40 | 2570〜2825 | **2571〜2810** |
 | 42進 ×41 | 下界2635 | **下界2636** |
 
-11進の値は既存の Lean 定理 [Eleven.all_digits](https://github.com/boijaaa/Epistemic-Exoskeleton/blob/main/experiments/v15_general_multipliers/lean/Eleven.lean) によります。今回の一般下界は紙上の証明です。数値検算と有限探索は同梱しました。新しい部分の Lean 形式化と第三者査読は未実施です。
+11進の値は既存の Lean 定理 [Eleven.all_digits](https://github.com/boijaaa/Epistemic-Exoskeleton/blob/main/experiments/v15_general_multipliers/lean/Eleven.lean) によります。今回の一般下界は紙上の証明です。数値検算と有限探索は同梱しました。[続編](../carry_57/) で、41進以上の一般反証を [Lean で検証](../carry_57/lean/Boundary.lean)しました。本稿の構成すべての形式化や第三者査読は未実施です。
 
 [新旧の上下界](bounds.csv) · [205桁の入力と答え](example12x11.txt) · [検算ログ](verification.log) · [12進×10の探索ログ](neighbors.log)
 
