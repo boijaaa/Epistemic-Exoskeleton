@@ -19,6 +19,7 @@
 ## 補遺と形式証明
 
 - [誤答を許すかけ算の最短桁数](multiply_noise/) では、答案の最大 k 桁を置換できる場合を扱います。1 ≤ m < b、k ≥ 1 のとき、成功する n 桁の例題が存在する必要十分条件は **gcd(b,m) = 1 かつ n ≥ (2k+1)bm** です。[Lean の最終定理](multiply_noise/Classification.lean)と[役割分担](multiply_noise/#問いと役割分担)を収録しました。上の表は誤答のない場合です。
+- [複数桁の倍率と誤答](multiply_noise/Exact.md) では、下界 $(2k+1)bm$ で不足する必要十分条件と、最短長を計算する有限手続きをLeanで証明しました。[2進×3の完全分類](multiply_noise/Wide.md)と、誤答1桁で [2進×3、×7、×15、… に共通する不足の証明](multiply_noise/experiment/PROOF.md)を収録しています。
 - [11進以降で下界は達成できるか](carry_boundary/) では、すべての基数 b ≥ 41 で L(b, b−1) > L₀(b, b−1) を紙上で証明しました。第1節の下界は引き続き有効です。第6節の分割を細かくすることで、偶数基数かつ 11 ≤ m ≤ 40、m < b の構成を ⌊(m−9)/2⌋ 桁短縮しました。[新旧の上下界](carry_boundary/bounds.csv)と[再現用 ZIP](carry_boundary/Carry-Boundary.zip)を収録しました。このうち一般反証は[続編で Lean 検証済み](carry_57/lean/Boundary.lean)です。
 - [12進×10と57組の分割](carry_57/) では、偶数基数 b ≥ 12 の×10で、最短が 15b+4 桁であることと、一意な 5b−3 組の分割が存在することの[同値を証明](carry_57/lean/EvenConverse.lean)しました。12進では7行の3,959型からの完成を除外しました。全候補を網羅しておらず、最短は184桁か185桁です。[一般反証と全倍率の有限式](carry_57/Carry-Lean.md)、[49ファイルの検証ログ](carry_57/lean-check.log)、[再現用 ZIP](carry_57/Carry-57.zip)を収録しました。
 - [12進×10の二組被覆と横断集合](carry_cover/) では、[7行の4,571型](carry_cover/recount/certificates.tsv)で追加候補を二組以内で覆えることを確認しました。[6行に必要な横断集合の最良の下界](carry_cover/transversal/)は8点です。共通の組を持たない3行を全ての型で排除できれば185桁と決まることを [Lean で証明](carry_cover/lean/Packing.lean)しました。この条件は未証明です。[再現用 ZIP](carry_cover/Carry-Cover.zip)も収録しました。

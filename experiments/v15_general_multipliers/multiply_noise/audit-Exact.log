@@ -1,0 +1,58 @@
+Lean (version 4.13.0, x86_64-unknown-linux-gnu, commit 6d22e0e5cc5a, Release)
+def Multiply.positiveMachine : {b m : Nat} → 2 ≤ b → 1 ≤ m → Machine b m :=
+fun {b m} hb _hm => { out := fun c x => ⟨(m * ↑x + ↑c) % b, ⋯⟩, step := fun c x => ⟨(m * ↑x + ↑c) / b, ⋯⟩ }
+def Multiply.robust : {b m : Nat} → Machine b m → Fin m → List (Fin b) → Nat → Prop :=
+fun {b m} M s w k =>
+  ∀ (y : List (Fin b)),
+    y.length = w.length →
+      distance (run M s w) y ≤ k →
+        ∀ (N : Machine b m), distance (run N s w) y ≤ k → ∀ (u : List (Fin b)), run N s u = run M s u
+def Multiply.ExactTest.minimum : Nat → Nat → Nat → Option Nat :=
+fun b m k => if 2 ≤ b ∧ 1 ≤ m ∧ 1 ≤ k ∧ b.gcd m = 1 then if m < b then some (base b m k) else answer b m k else none
+Multiply.ExactTest.allLengths (b m k n : Nat) (hb : 2 ≤ b) (hm : 1 ≤ m) (hk : 1 ≤ k) :
+  attainable hb hm k n ↔ ∃ L, minimum b m k = some L ∧ L ≤ n
+Multiply.ExactTest.exactMinimum (b m k L : Nat) (hb : 2 ≤ b) (hm : 1 ≤ m) (hk : 1 ≤ k) :
+  minimum b m k = some L ↔ attainable hb hm k L ∧ ∀ (n : Nat), attainable hb hm k n → L ≤ n
+Multiply.ExactTest.finiteIff (b m k : Nat) (hb : 2 ≤ b) (hm : 1 ≤ m) (hk : 1 ≤ k) :
+  (∃ L, minimum b m k = some L) ↔ b.gcd m = 1
+Multiply.ExactTest.insufficient_iff (b m k : Nat) (hb : 2 ≤ b) (hm : 1 ≤ m) (hk : 1 ≤ k) :
+  insufficient b m k = true ↔ ¬attainable hb hm k (base b m k)
+Multiply.ExactTest.graphIff (b m k D : Nat) (hb : 2 ≤ b) (hm : 2 ≤ m) (hk : 1 ≤ k) (cop : b.gcd m = 1)
+  (lo : b ^ D < m) :
+  ¬successful hb hm k (base b m k) ↔
+    ∀ (w : List (Fin b)),
+      ExactTest.balanced hb hm k w →
+        List.take (2 * k + D) w = Force.forced hb hm (initial hm) (2 * k + D) →
+          ∃ G, splitPath (machine hb hm) G (initial hm) w ∧ ExactTest.cost hb (machine hb hm) G (initial hm) w ≤ 2 * k
+Multiply.Force.forced_input {b m : Nat} (hb : 2 ≤ b) (hm : 2 ≤ m) (cop : b.gcd m = 1) (k D : Nat) (hk : 1 ≤ k)
+  (lo : b ^ D < m) (w : List (Fin b)) (h : robust (machine hb hm) ⟨0, ⋯⟩ w k) :
+  List.take (2 * k + D) w = Force.forced hb hm ⟨0, ⋯⟩ (2 * k + D)
+Multiply.Force.return_iff {b m : Nat} (hb : 2 ≤ b) (hm : 2 ≤ m) (k D : Nat) (hk : 1 ≤ k) (lo : b ^ D < m)
+  (w : List (Fin b)) (h : robust (machine hb hm) ⟨0, ⋯⟩ w k) (j : Nat) (l : j ≤ 2 * k + D) :
+  ↑(endAt (machine hb hm) ⟨0, ⋯⟩ (List.take j w)) = 0 ↔ m ∣ b ^ j - 1
+Multiply.Force.binary_return {m : Nat} (hm : 2 ≤ m) (k D : Nat) (hk : 1 ≤ k) (lo : 2 ^ D < m) (w : List (Fin 2))
+  (h : robust (machine ⋯ hm) ⟨0, ⋯⟩ w k) (j : Nat) (hj : 1 ≤ j) (l : j ≤ D + 1) :
+  ↑(endAt (machine ⋯ hm) ⟨0, ⋯⟩ (List.take j w)) = 0 ↔ j = D + 1 ∧ m + 1 = 2 ^ (D + 1)
+Multiply.LoopRivals.strictMersenne {m d : Nat} (hm : 2 ≤ m) (hd : 2 ≤ d) (eq : m + 1 = 2 ^ d) (w : LoopRivals.W)
+  (h : robust (LoopRivals.T hm) (LoopRivals.z hm) w 1) : 6 * m + 1 ≤ List.length w
+Multiply.ExactTest.examples :
+  minimum 2 3 1 = some 19 ∧
+    minimum 2 5 1 = some 30 ∧ minimum 2 7 1 = some 43 ∧ minimum 2 7 2 = some 70 ∧ minimum 3 4 1 = some 36
+Multiply.ExactTest.probeSharp {b m : Nat} (hb : 2 ≤ b) (hm : 2 ≤ m) (e n : Nat) (lo : b ^ e < m)
+  (hi : m ≤ b ^ (e + 1)) :
+  (∀ (N : Machine b m),
+      (∀ (w : List (Fin b)), w.length ≤ n → run N ⟨0, ⋯⟩ w = run (machine hb hm) ⟨0, ⋯⟩ w) →
+        alike (machine hb hm) N ⟨0, ⋯⟩ ⟨0, ⋯⟩) ↔
+    2 * (e + 1) + 1 ≤ n
+'Multiply.ExactTest.allLengths' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.ExactTest.exactMinimum' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.ExactTest.finiteIff' depends on axioms: [propext, Quot.sound]
+'Multiply.ExactTest.insufficient_iff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.ExactTest.graphIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.Force.forced_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.Force.return_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.Force.binary_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.LoopRivals.strictMersenne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.Verifier.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.ExactTest.examples' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.ExactTest.probeSharp' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,53 @@
+Lean (version 4.13.0, x86_64-unknown-linux-gnu, commit 6d22e0e5cc5a, Release)
+def Multiply.machine : {b m : Nat} → 2 ≤ b → 2 ≤ m → Multiply.Machine b m :=
+fun {b m} hb _hm => { out := fun c x => ⟨(m * ↑x + ↑c) % b, ⋯⟩, step := fun c x => ⟨(m * ↑x + ↑c) / b, ⋯⟩ }
+def Multiply.robust : {b m : Nat} → Multiply.Machine b m → Fin m → List (Fin b) → Nat → Prop :=
+fun {b m} M s w k =>
+  ∀ (y : List (Fin b)),
+    y.length = w.length →
+      Multiply.distance (Multiply.run M s w) y ≤ k →
+        ∀ (N : Multiply.Machine b m),
+          Multiply.distance (Multiply.run N s w) y ≤ k → ∀ (u : List (Fin b)), Multiply.run N s u = Multiply.run M s u
+Multiply.wideIff {b m : Nat} (hb : 2 ≤ b) (hm : 2 ≤ m) (k : Nat) (hk : 1 ≤ k) :
+  (∃ w, Multiply.robust (Multiply.machine hb hm) ⟨0, ⋯⟩ w k) ↔ b.gcd m = 1
+Multiply.wideTight {b m : Nat} (hb : 2 ≤ b) (hm : 2 ≤ m) (w : List (Fin b)) (k : Nat)
+  (h : Multiply.robust (Multiply.machine hb hm) ⟨0, ⋯⟩ w k) (e : w.length = (2 * k + 1) * b * m) (c : Fin m)
+  (x : Fin b) : List.count (c, x) (Multiply.trace (Multiply.machine hb hm) ⟨0, ⋯⟩ w) = 2 * k + 1
+Multiply.wideBounds {b m d k : Nat} (hb : 2 ≤ b) (hm : 2 ≤ m) (hk : 1 ≤ k) (cop : b.gcd m = 1) (hd : 1 ≤ d)
+  (big : m < b ^ d) :
+  (∃ w, w.length = (2 * k + 1) * b ^ d * m * d ∧ Multiply.robust (Multiply.machine hb hm) ⟨0, ⋯⟩ w k) ∧
+    ∀ (w : List (Fin b)), Multiply.robust (Multiply.machine hb hm) ⟨0, ⋯⟩ w k → (2 * k + 1) * b * m ≤ w.length
+Multiply.frontSharp {b m : Nat} (hb : 2 ≤ b) (hm : 2 ≤ m) (cop : b.gcd m = 1) (n d L : Nat) (hn : 1 ≤ n)
+  (lo : b ^ d < m) (hi : m ≤ b ^ (d + 1)) : (∃ w, w.length = L ∧ Multiply.frontSeparation hb hm n w) ↔ n + d ≤ L
+def Multiply.Binary.minimum : Nat → Nat :=
+fun k => if k = 1 then 19 else (2 * k + 1) * 6
+Multiply.Binary.sharp (k : Nat) (hk : 1 ≤ k) :
+  List.length (Multiply.Binary.exampleWord k) = Multiply.Binary.minimum k ∧
+    Multiply.robust Multiply.Binary.T 0 (Multiply.Binary.exampleWord k) k ∧
+      ∀ (w : List (Fin 2)), Multiply.robust Multiply.Binary.T 0 w k → Multiply.Binary.minimum k ≤ w.length
+Multiply.Binary.attainable (k n : Nat) (hk : 1 ≤ k) :
+  (∃ w, List.length w = n ∧ Multiply.robust Multiply.Binary.T 0 w k) ↔ Multiply.Binary.minimum k ≤ n
+'Multiply.wideIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.wideLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.wideTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.frontSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.wideBounds' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.no18' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.Binary.good19' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.Binary.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.Binary.sharp' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.Binary.attainable' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Multiply.Binary.distinctWinners : Multiply.Binary.winners.length = 19 ∧ Multiply.Binary.winners.Nodup
+Multiply.BinaryObstruction.all19 (w : Multiply.BinaryObstruction.W) :
+  List.length w = 19 ∧ Multiply.robust Multiply.BinaryObstruction.T 0 w 1 ↔ w ∈ Multiply.Binary.winners
+Multiply.BinaryObstruction.forcedRow (w : Multiply.BinaryObstruction.W) (hw : List.length w = 19)
+  (h : Multiply.robust Multiply.BinaryObstruction.T 0 w 1) :
+  List.count (0, 1) (Multiply.trace Multiply.BinaryObstruction.T 0 w) = 4 ∧
+    Multiply.endAt Multiply.BinaryObstruction.T 0 w = 1 ∧
+      ∀ (c : Fin 3) (x : Fin 2),
+        List.count (c, x) (Multiply.trace Multiply.BinaryObstruction.T 0 w) = if (c, x) = (0, 1) then 4 else 3
+'Multiply.Binary.distinctWinners' depends on axioms: [propext, Lean.ofReduceBool]
+'Multiply.BinaryObstruction.all19' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.BinaryObstruction.forcedRow' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.BinaryObstruction.Collision.ambiguity' depends on axioms: [propext, Quot.sound]

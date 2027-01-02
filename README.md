@@ -274,6 +274,8 @@ v0.14 では、11進から先の×5以上の最短桁数が課題として残っ
 
 [補遺　誤答を許すかけ算の最短桁数](experiments/v15_general_multipliers/multiply_noise/)　答案の最大 k 桁が誤っていても、1問でかけ算の規則を特定できるか。正の1桁倍率（1 ≤ m < b）と k ≥ 1 について、基数 b と倍率 m が互いに素なら最短は **(2k+1)bm 桁**、共通因子があれば何桁でも不可能とLeanで証明した。
 
+[続編　複数桁の倍率と最短長の判定](experiments/v15_general_multipliers/multiply_noise/Exact.md)　誤答1桁のとき、2進×7は42桁では足りず、最短は43桁。誤答2桁なら70桁が最短。下界が不足する無限系列と、任意の正の倍率で最短長を求める有限アルゴリズムの正しさをLeanで証明した。
+
 [Lean 4.13.0 による証明](experiments/v15_general_multipliers/lean/)で、上の表の全行を基数に上限を置かずに検証した。さらに、整数流による最小化と候補を同時に動かす探索が同じ最短値を返すこと、m ≥ 9 かつ b ≥ 64m² なら一意な分割の最大組数から最短値が決まることを証明した。[一般定理](experiments/v15_general_multipliers/lean/Results.lean)と、[×9〜×40の開始例を使う定理](experiments/v15_general_multipliers/lean/native/CheckedTable.lean)を分け、後者の有限表だけに `native_decide` を使っている。
 
 **[補遺　11進以降で下界は達成できるか](experiments/v15_general_multipliers/carry_boundary/)**　41進以上で最大の1桁倍率を選ぶと、v0.13 の下界には届かない。例えば41進×40では、2510桁に収めるには771組以上が必要だが、一意に決まるのは高々770組である。最初に等号が崩れる基数は12〜41の間に残る。12進×11には[205桁の例](experiments/v15_general_multipliers/carry_boundary/example12x11.txt)を構成した。この一般反証は[続編で Lean 検証済み](experiments/v15_general_multipliers/carry_57/lean/Boundary.lean)。
