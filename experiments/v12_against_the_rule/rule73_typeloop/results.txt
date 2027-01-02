@@ -1,0 +1,27 @@
+train,test,novel 352 368 16
+reset 1 [(0, -1), (0, 0), (0, 1)] 73 197 8 test errors 0 first arbitrary mismatch None
+reset 2 None None 231 0 no fit
+reset 3 None None 231 0 no fit
+reset 4 None None 231 0 no fit
+reset 5 None None 231 0 no fit
+once 1 [(0, -1), (0, 0), (0, 1)] 73 197 8 test errors 0 first arbitrary mismatch None
+once 2 [(1, -1), (1, 0), (1, 1)] 73 1331 8 test errors 0 first arbitrary mismatch None
+once 3 None None 1350 0 no fit
+once 4 None None 1350 0 no fit
+once 5 None None 1350 0 no fit
+inherit 1 [(0, -1), (0, 0), (0, 1)] 73 197 8 test errors 0 first arbitrary mismatch None
+inherit 2 [(1, -1), (1, 0), (1, 1)] 73 1331 8 test errors 0 first arbitrary mismatch None
+inherit 3 [(2, -1), (2, 0), (2, 1)] 73 3294 8 test errors 0 first arbitrary mismatch None
+inherit 4 [(3, -1), (3, 0), (3, 1)] 73 5485 8 test errors 0 first arbitrary mismatch None
+inherit 5 [(4, -1), (4, 0), (4, 1)] 73 7175 8 test errors 0 first arbitrary mismatch None
+support (0, 1, 2, 4) 18 25 7
+trees 8 [(2, 4, (7, 1, (6, 0, 2)))] 0
+unrestricted errors 64
+unique trailing block 2 33 latest onset excluded 4064
+unique trailing block 8 23 latest onset excluded 4074
+unique trailing block 32 1 latest onset excluded 4096
+through 2 minimum inputs 3 trees on first support 6 next frame rejected 6
+through 3 minimum inputs 4 trees on first support 24 next frame rejected 0
+through 4 minimum inputs 4 trees on first support 24 next frame rejected 16
+through 5 minimum inputs 4 trees on first support 8 next frame rejected 0
+27 clock triples verified
