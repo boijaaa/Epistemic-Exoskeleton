@@ -1,0 +1,23 @@
+Lean (version 4.13.0, x86_64-unknown-linux-gnu, commit 6d22e0e5cc5a, Release)
+lean -s 131072 -o Assign.olean Assign.lean
+'Multiply.assignMiddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.oneRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.rowsOther' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o Layers.olean Layers.lean
+'Multiply.designExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o Join.olean Join.lean
+'Multiply.layersExist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.largeExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o Optimal.olean Optimal.lean
+'Multiply.largeExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.through11' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.exactCoprime' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.shortestIff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.withinBudget' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o Lengths.olean Lengths.lean
+lean -s 131072 -o One.olean One.lean
+'Multiply.robustAppend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.feasibleLength' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o Examples.olean Examples.lean
+'Multiply.UnitMultiplier.unitExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.positiveExact' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]

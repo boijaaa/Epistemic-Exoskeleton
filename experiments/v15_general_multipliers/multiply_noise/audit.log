@@ -1,0 +1,31 @@
+Lean (version 4.13.0, x86_64-unknown-linux-gnu, commit 6d22e0e5cc5a, Release)
+lean -s 131072 -o Classification.olean Classification.lean
+'Multiply.classification' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o Audit.olean Audit.lean
+def Multiply.positiveMachine : {b m : Nat} → 2 ≤ b → 1 ≤ m → Machine b m :=
+fun {b m} hb _hm => { out := fun c x => ⟨(m * ↑x + ↑c) % b, ⋯⟩, step := fun c x => ⟨(m * ↑x + ↑c) / b, ⋯⟩ }
+def Multiply.robust : {b m : Nat} → Machine b m → Fin m → List (Fin b) → Nat → Prop :=
+fun {b m} M s w k =>
+  ∀ (y : List (Fin b)),
+    y.length = w.length →
+      distance (run M s w) y ≤ k →
+        ∀ (N : Machine b m), distance (run N s w) y ≤ k → ∀ (u : List (Fin b)), run N s u = run M s u
+def Multiply.Exact : (b m : Nat) → Nat → 2 ≤ b → 2 ≤ m → Prop :=
+fun b m k hb hm =>
+  (∃ w, w.length = (2 * k + 1) * b * m ∧ robust (machine hb hm) ⟨0, ⋯⟩ w k) ∧
+    ∀ (w : List (Fin b)), robust (machine hb hm) ⟨0, ⋯⟩ w k → (2 * k + 1) * b * m ≤ w.length
+Multiply.positiveExact (b m k : Nat) (hb : 2 ≤ b) (hm : 1 ≤ m) (lt : m < b) (cop : b.gcd m = 1) (hk : 1 ≤ k) :
+  (∃ w, w.length = (2 * k + 1) * b * m ∧ robust (positiveMachine hb hm) ⟨0, ⋯⟩ w k) ∧
+    ∀ (w : List (Fin b)), robust (positiveMachine hb hm) ⟨0, ⋯⟩ w k → (2 * k + 1) * b * m ≤ w.length
+Multiply.classification (b m k n : Nat) (hb : 2 ≤ b) (hm : 1 ≤ m) (lt : m < b) (hk : 1 ≤ k) :
+  (∃ w, w.length = n ∧ robust (positiveMachine hb hm) ⟨0, ⋯⟩ w k) ↔ b.gcd m = 1 ∧ (2 * k + 1) * b * m ≤ n
+'Multiply.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.iff_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.designExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.reservedPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.residualConn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.largeExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.through11' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.exactCoprime' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.positiveExact' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.classification' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]

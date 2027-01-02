@@ -1,0 +1,165 @@
+Lean (version 4.13.0, x86_64-unknown-linux-gnu, commit 6d22e0e5cc5a, Release)
+lean -s 131072 -o Impossible.olean Impossible.lean
+lean -s 131072 -o Euler.olean Euler.lean
+lean -s 131072 -o Weighted.olean Weighted.lean
+'Multiply.cyclic' depends on axioms: [propext, Quot.sound]
+'Multiply.alternating' depends on axioms: [propext, Quot.sound]
+lean -s 131072 -o Ring.olean Ring.lean
+'Multiply.impossible' depends on axioms: [propext, Quot.sound]
+lean -s 131072 -o Lower.olean Lower.lean
+'Multiply.circleFee' depends on axioms: [propext, Quot.sound]
+'Multiply.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o Align.olean Align.lean
+lean -s 131072 -o Finite.olean Finite.lean
+'Multiply.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.doubleBound' depends on axioms: [propext, Quot.sound]
+lean -s 131072 -o Cuts.olean Cuts.lean
+'Multiply.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o Reduction.olean Reduction.lean
+'Multiply.exact_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o Tiles.olean Tiles.lean
+'Multiply.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.stable' depends on axioms: [propext, Quot.sound]
+lean -s 131072 -o Structural.olean Structural.lean
+'Multiply.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o Prefix.olean Prefix.lean
+lean -s 131072 -o Trail.olean Trail.lean
+'Multiply.reserve' depends on axioms: [propext, Quot.sound]
+lean -s 131072 -o Exists.olean Exists.lean
+'Multiply.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o Packing.olean Packing.lean
+lean -s 131072 -o Orbit.olean Orbit.lean
+'Multiply.peakRunExists' depends on axioms: [propext, Quot.sound]
+'Multiply.noFixed' depends on axioms: [propext, Quot.sound]
+'Multiply.multiplicity' depends on axioms: [propext, Quot.sound]
+'Multiply.iff_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o Three.olean Three.lean
+'Multiply.exact32' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.localPack' depends on axioms: [propext, Quot.sound]
+lean -s 131072 -o EdgeCuts.olean EdgeCuts.lean
+lean -s 131072 -o Mask.olean Mask.lean
+'Multiply.verifiedCuts' depends on axioms: [propext, Quot.sound]
+lean -s 131072 -o Standard.olean Standard.lean
+lean -s 131072 -o Instance.olean Instance.lean
+'Multiply.ringScore' depends on axioms: [propext, Quot.sound]
+'Multiply.fromCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o Plan.olean Plan.lean
+lean -s 131072 -o Fast.olean Fast.lean
+'Multiply.fromGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.cutBridge' depends on axioms: [propext, Quot.sound]
+'Multiply.layoutExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o Reachability.olean Reachability.lean
+lean -s 131072 -o Splice.olean Splice.lean
+'Multiply.rankExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.weakLayers' depends on axioms: [propext, Quot.sound]
+lean -s 131072 -o Allocate.olean Allocate.lean
+lean -s 131072 -o Layer.olean Layer.lean
+'Multiply.simpleCuts' depends on axioms: [propext, Quot.sound]
+'Multiply.donorLayer' depends on axioms: [propext, Quot.sound]
+'Multiply.fixedLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o Rare.olean Rare.lean
+lean -s 131072 -o Budget.olean Budget.lean
+'Multiply.roomLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.fewLoops' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o Index.olean Index.lean
+'Multiply.fixedCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o Blueprint.olean Blueprint.lean
+'Multiply.jointBudget' depends on axioms: [propext, Quot.sound]
+lean -s 131072 -o Lift.olean Lift.lean
+'Multiply.indexAll' depends on axioms: [propext, Quot.sound]
+'Multiply.indexUnique' depends on axioms: [propext, Quot.sound]
+'Multiply.sheetExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o Interface.olean Interface.lean
+lean -s 131072 -o Assign.olean Assign.lean
+lean -s 131072 -o BlockAPI.olean BlockAPI.lean
+lean -s 131072 -o Interface2.olean Interface2.lean
+lean -s 131072 -o Blocks.olean Blocks.lean
+lean -s 131072 -o Merge.olean Merge.lean
+'Multiply.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o families/C11_9.olean families/C11_9.lean
+lean -s 131072 -o families/C11_7.olean families/C11_7.lean
+Assign.lean:79:41: warning: unused variable `fnl`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'Multiply.assignMiddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.oneRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.rowsOther' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o families/C10_7.olean families/C10_7.lean
+'Multiply.standardBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.ordinaryBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.fixedBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o families/C9_7.olean families/C9_7.lean
+'Multiply.C9_7.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C11_10.olean families/C11_10.lean
+'Multiply.C10_7.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C8_5.olean families/C8_5.lean
+'Multiply.C8_5.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C10_9.olean families/C10_9.lean
+'Multiply.C10_9.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C7_5.olean families/C7_5.lean
+'Multiply.C7_5.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C11_8.olean families/C11_8.lean
+'Multiply.C11_10.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C9_8.olean families/C9_8.lean
+'Multiply.C9_8.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C11_6.olean families/C11_6.lean
+'Multiply.C11_8.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C8_7.olean families/C8_7.lean
+'Multiply.C8_7.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C11_5.olean families/C11_5.lean
+'Multiply.C11_6.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C9_5.olean families/C9_5.lean
+'Multiply.C9_5.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C11_4.olean families/C11_4.lean
+'Multiply.C11_5.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C7_6.olean families/C7_6.lean
+'Multiply.C7_6.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C9_4.olean families/C9_4.lean
+'Multiply.C9_4.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C11_3.olean families/C11_3.lean
+'Multiply.C11_7.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C10_3.olean families/C10_3.lean
+'Multiply.C11_4.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C6_5.olean families/C6_5.lean
+'Multiply.C6_5.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C7_4.olean families/C7_4.lean
+'Multiply.C7_4.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C8_3.olean families/C8_3.lean
+'Multiply.C10_3.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C11_2.olean families/C11_2.lean
+'Multiply.C8_3.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C7_3.olean families/C7_3.lean
+'Multiply.C7_3.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C5_4.olean families/C5_4.lean
+'Multiply.C11_3.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C9_2.olean families/C9_2.lean
+'Multiply.C9_2.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C5_3.olean families/C5_3.lean
+'Multiply.C11_9.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.C5_4.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C7_2.olean families/C7_2.lean
+lean -s 131072 -o families/C4_3.olean families/C4_3.lean
+'Multiply.C4_3.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.C7_2.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o families/C5_2.olean families/C5_2.lean
+lean -s 131072 -o Layers.olean Layers.lean
+'Multiply.C11_2.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o Reserve.olean Reserve.lean
+'Multiply.C5_3.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o GridBuild.olean GridBuild.lean
+'Multiply.C5_2.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+lean -s 131072 -o Connect.olean Connect.lean
+'Multiply.residualConn' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o Through.olean Through.lean
+'Multiply.gridFromLayers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.designExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.through11' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.reservedPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o Join.olean Join.lean
+'Multiply.layersExist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.largeExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -s 131072 -o Optimal.olean Optimal.lean
+'Multiply.largeExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiply.through11' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.exactCoprime' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.shortestIff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Multiply.withinBudget' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
