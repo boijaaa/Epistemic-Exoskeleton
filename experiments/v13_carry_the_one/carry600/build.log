@@ -1,0 +1,8 @@
+'Carry.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.decimal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.edges' depends on axioms: [propext, Quot.sound]
+'Carry.reduce_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cert' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Carry.decimal_exact' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
