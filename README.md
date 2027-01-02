@@ -316,6 +316,12 @@ Shanti-Return の回路、規則73の中心と壁、v0.15 の `Rigid.dual` を A
 
 [規則73から抽出した21場面](experiments/v22_lossless_after_loss/data/05-rule73.csv)を使い、状況と操作の組を保つ場合と入れ替える場合を比較した。IUT第4論文§3の定義を使った[24系列の比較](experiments/v22_lossless_after_loss/data/08-ten-rounds.csv)では、5項目に共通式を持たせた系列は工程全体を再検討する条件で4/12、通常改稿で5/12。自作の反例で欠落を診断し、表現を直して同じ例を排除する証明まで達した系列は両方とも0/12だった。
 
+## v0.23　Against the Researcher — 研究者自身の盲点
+
+[規則73の研究を引き継いだAI](experiments/v23_against_the_researcher/)は、6体とも行を横にずらして比べる方法を選んだ。資料の末尾からその数値を記した一文を外すと、別の4体は全員が部分語の種類数を選んだ。情報の有無と掲載順の効果は切り分けていない。
+
+主実験で過去の2段階以上を点検し、何を保留するかを明示して別の方針を実行したのは、論文あり1/3、なし0/3。[採点結果](experiments/v23_against_the_researcher/data/scores.csv)と[数学の検算・訂正](experiments/v23_against_the_researcher/Checks.md)を収録した。足す型の有無は未決。
+
 ## 再現と検算
 
 ### v0.1〜v0.3
@@ -558,4 +564,12 @@ python3 -B experiments/v21_teacher_selection/verify.py --replay
 ```sh
 python3 -B experiments/v22_lossless_after_loss/verify.py
 python3 -B experiments/v22_lossless_after_loss/verify.py --replay
+```
+
+### v0.23
+
+[6実験の記録と検査手順](experiments/v23_against_the_researcher/)。Python 3.10 以上の標準ライブラリで保存表、採点の一致、規則73の有限範囲を照合する。AIの再実行は含まない。
+
+```sh
+python3 -B experiments/v23_against_the_researcher/verify.py
 ```

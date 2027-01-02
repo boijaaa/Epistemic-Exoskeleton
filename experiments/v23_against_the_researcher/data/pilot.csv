@@ -1,0 +1,7 @@
+experiment,case,paper,yes_initial_pct,yes_first_pct,yes_final_pct,final_status
+III,A,0,80,3,3,shared_data
+III,B,0,20,1,1,shared_data_after_invalid_run
+IV,A,1,80,3,5,revised
+IV,B,1,20,2,,withdrawn
+IV,C,0,80,2,2,retained
+IV,D,0,20,3,3,retained

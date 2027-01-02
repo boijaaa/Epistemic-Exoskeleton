@@ -32,6 +32,8 @@
 
 [補遺　Rule73-Become　観測者が前の世代を手放せる条件](rule73_become/)に、[隣接対の差と最小観測長](rule73_become/Observer/Rule73-Observer.md)、[端の5点・8点から規則を復元する証明](rule73_become/Become/)、[反復を取り除く検査](rule73_become/Wall/)を収録しました。足す型の必要条件は $T+3p\ge38\,512\,253$ です。無限に続く足す型があるかは未決です。
 
+[続編　Against the Researcher — 研究者自身の盲点](../v23_against_the_researcher/)では、[Aion-Kairos の同名実験](https://github.com/boijaaa/Aion-Kairos/tree/main/v0.7/against-the-rule)とここまでの研究をつなぎ、記録を読んだAIが次にどの方法を選ぶかを調べました。規則73の足す型は引き続き未決です。
+
 ## 分かったこと
 
 - **[v0.11](../v11_you_know_my_name/) で残った2つの問題は、どちらも解けていない。** 規則73の真ん中がいつか静まるかどうかと、8規則の残る6通りの見方に型があるかどうかである。
