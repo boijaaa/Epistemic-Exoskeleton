@@ -1,0 +1,59 @@
+delete 0, max unchanged 5
+delete 1, max unchanged 4
+delete 2, max unchanged 4
+delete 3, max unchanged 4
+delete 4, max unchanged 5
+delete 5, max unchanged 3
+delete 6, max unchanged 4
+delete 7, max unchanged 5
+delete 8, max unchanged 5
+delete 9, max unchanged 5
+delete 10, max unchanged 5
+delete 11, max unchanged 4
+delete 12, max unchanged 5
+row 0, eligible 6
+row 1, eligible 193
+row 2, eligible 6
+row 3, eligible 43
+row 4, eligible 49
+row 5, eligible 306
+row 6, eligible 193
+row 7, eligible 6
+row 8, eligible 43
+row 9, eligible 49
+mask 191, no core
+mask 223, no core
+mask 239, no core
+mask 247, no core
+mask 253, no core
+mask 415, no core
+mask 431, no core
+mask 439, no core
+mask 445, no core
+mask 463, no core
+mask 471, no core
+mask 477, no core
+mask 487, no core
+mask 493, no core
+mask 501, no core
+mask 671, no core
+mask 687, no core
+mask 695, no core
+mask 701, no core
+mask 719, no core
+mask 727, no core
+mask 733, no core
+mask 743, no core
+mask 749, no core
+mask 757, no core
+mask 911, no core
+mask 919, no core
+mask 925, no core
+mask 935, no core
+mask 941, no core
+mask 949, no core
+mask 967, no core
+mask 973, no core
+mask 981, no core
+mask 997, no core
+PASS: both restricted obstructions verified

@@ -1,0 +1,8 @@
+b,m 41 40 G upper 771 -> 770 length lower 2510 -> 2511
+b,m 42 40 G upper 791 -> 790 length lower 2570 -> 2571
+b,m 42 41 G upper 810 -> 809 length lower 2635 -> 2636
+Checked m=b-1 for bases 41 through 100000 numerically.
+12 x11, 205-digit witness, 60 groups, unique modulo state names.
+Seven further Euler tours checked against reconstructed partitions.
+Verified 1080 starts and 765 lifts.
+2415 table rows verified.

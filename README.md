@@ -270,6 +270,8 @@ v0.14 では、11進から先の×5以上の最短桁数が課題として残っ
 
 [Lean 4.13.0 による証明](experiments/v15_general_multipliers/lean/)で、上の表の全行を基数に上限を置かずに検証した。さらに、整数流による最小化と候補を同時に動かす探索が同じ最短値を返すこと、m ≥ 9 かつ b ≥ 64m² なら一意な分割の最大組数から最短値が決まることを証明した。[一般定理](experiments/v15_general_multipliers/lean/Results.lean)と、[×9〜×40の開始例を使う定理](experiments/v15_general_multipliers/lean/native/CheckedTable.lean)を分け、後者の有限表だけに `native_decide` を使っている。
 
+**[補遺　11進以降で下界は達成できるか](experiments/v15_general_multipliers/carry_boundary/)**　41進以上で最大の1桁倍率を選ぶと、v0.13 の下界には届かない。例えば41進×40では、2510桁に収めるには771組以上が必要だが、一意に決まるのは高々770組である。最初に等号が崩れる基数は12〜41の間に残る。12進×11には[205桁の例](experiments/v15_general_multipliers/carry_boundary/example12x11.txt)を構成した。補遺の一般下界は紙上の証明で、Lean 未形式化である。
+
 ## v0.16　The Invisible Shift — 観測できない整数部分
 
 [初期Θデータにおける保存量の発見と、その識別限界](experiments/v16_the_invisible_shift/)では、観測する場所を増やしても見えない変化を調べた。例えば 3/5 と 8/5 は、小数部分と分母だけを読むと区別できない。どこで整数部分を記録に戻す必要があるか。
