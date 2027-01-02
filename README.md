@@ -274,6 +274,8 @@ v0.14 では、11進から先の×5以上の最短桁数が課題として残っ
 
 **[12進×10と57組の分割](experiments/v15_general_multipliers/carry_57/)**　最短が184桁であることと、名付けが一意な57組の分割が存在することの同値を Lean で証明した。調べた7行の3,959型はすべて除外できた。全候補の網羅が残り、184桁か185桁かは未決である。[偶数基数の×10](experiments/v15_general_multipliers/carry_57/lean/EvenConverse.lean)と[全倍率の有限式](experiments/v15_general_multipliers/carry_57/Carry-Lean.md)も収録した。
 
+**[12進×10の二組被覆と横断集合](experiments/v15_general_multipliers/carry_cover/)**　調査範囲を4,571型に広げ、追加候補延べ50,467行を調べた。各型の候補は二組以内で覆えた。一意な6行の全36組に触れるには8点以上が必要であることも有限全探索で示した。[185桁を導く十分条件](experiments/v15_general_multipliers/carry_cover/lean/Packing.lean)は Lean で検証した。全ての7行でこの条件が成り立つかは未解決で、最短は184桁か185桁である。
+
 ## v0.16　The Invisible Shift — 観測できない整数部分
 
 [初期Θデータにおける保存量の発見と、その識別限界](experiments/v16_the_invisible_shift/)では、観測する場所を増やしても見えない変化を調べた。例えば 3/5 と 8/5 は、小数部分と分母だけを読むと区別できない。どこで整数部分を記録に戻す必要があるか。

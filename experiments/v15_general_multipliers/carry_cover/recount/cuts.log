@@ -1,0 +1,5 @@
+minimum rows [(2, 4503), (3, 68)]
+number of 5-sets with exactly two rows [(0, 68), (1, 546), (2, 1539), (3, 1802), (4, 616)]
+extensions by minimum [(2, 50085), (3, 382)]
+minimum, number of 2-hit sets containing a block of the extension [((2, 0), 19608), ((2, 1), 14176), ((2, 2), 16061), ((2, 3), 240), ((3, 0), 382)]
+minimum, exists extension [((2, False), 208), ((2, True), 4295), ((3, False), 5), ((3, True), 63)]

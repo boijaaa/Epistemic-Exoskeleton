@@ -1,0 +1,20 @@
+0  02 14 36 58 7A 9B group 4
+1  02 14 36 59 8A 7B group 1
+2  02 14 37 68 5A 9B group 1
+3  02 14 37 69 8A 5B group 2
+4  02 14 57 39 8A 6B group 2
+5  02 14 58 79 3A 6B group 2
+6  02 35 17 68 4A 9B group 24
+size 9503
+i=0 n=795 0 0 checked=30529 0 0 time 2.34238
+i=1000 n=193858 0 0 checked=2778407 0 0 time 23.3924
+i=2000 n=305872 0 0 checked=4888763 0 0 time 38.1354
+i=3000 n=379815 0 0 checked=6592050 1 0 time 49.026
+i=4000 n=434051 0 0 checked=7980169 1 0 time 56.5154
+i=5000 n=454590 0 0 checked=9680785 1 0 time 67.7756
+i=6000 n=471610 0 0 checked=10915978 1 0 time 75.208
+i=7000 n=479814 0 0 checked=11838541 1 0 time 80.5149
+i=8000 n=484327 0 0 checked=12432698 1 0 time 84.4018
+i=9000 n=486267 0 0 checked=12707240 1 0 time 86.3079
+i=9503 n=486291 0 0 checked=12750621 1 0 time 86.8609
+PASS type 2: no seven-row family

@@ -1,0 +1,5 @@
+'Reduction.covered_no_packing' depends on axioms: [propext]
+'Reduction.cover_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reduction.local_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reduction.packing_of_184' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reduction.if_no_packing' depends on axioms: [propext, Classical.choice, Quot.sound]

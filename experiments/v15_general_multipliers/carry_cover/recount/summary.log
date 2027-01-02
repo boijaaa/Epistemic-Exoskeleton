@@ -1,0 +1,18 @@
+PM | tau=0 | 1 | 2 | systems | extensions
+0 0 85 44 129 710
+1 118 820 562 1500 15896
+2 79 784 1699 2562 30941
+3 16 130 234 380 2920
+total 213 1819 2539 4571 50467
+sizes of selected blocks [((), 213), ((1,), 686), ((1, 1), 488), ((1, 2), 1369), ((2,), 1133), ((2, 2), 682)]
+admissible rows 50467
+all rows after pair filter 72667363
+classes 6897
+classes with 1 common blocks 422
+classes with 2 common blocks 3465
+classes with 3 common blocks 2067
+classes with 5 common blocks 943
+max rows 62
+pairs not sharing a block 54152
+pairs sharing a block 387012
+systems 4571

@@ -1,0 +1,8 @@
+Terminal checks by (m, normalized parity): [((4, 0), 20), ((4, 1), 4), ((6, 0), 24), ((6, 1), 2), ((8, 0), 24), ((8, 1), 2), ((10, 0), 24), ((10, 1), 2)]
+good.txt count 1
+Two split positions, pattern counts [1, 40187, 253547, 4712385]
+At 0 even and odd children 102 3
+At 1 even and odd children 43 17
+bad.txt count 4
+At 0 even and odd children 84 6
+At 1 even and odd children 50 10

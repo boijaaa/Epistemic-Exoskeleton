@@ -1,0 +1,50 @@
+type 0 candidates 19246
+test 1707 size 2436 time 0.875231
+counts 1 270982 16 0 time 3.59827
+test 1877 size 2436 time 3.59918
+counts 2 541964 32 0 time 5.76813
+test 2731 size 2537 time 5.76903
+counts 3 812840 42 0 time 7.1318
+test 2734 size 2436 time 7.13205
+counts 4 1083822 58 0 time 8.87741
+test 3413 size 2537 time 8.87777
+counts 5 1354698 68 0 time 10.298
+test 3414 size 2436 time 10.299
+counts 6 1625680 84 0 time 11.8442
+type 1 candidates 18585
+test 1451 size 2327 time 12.4465
+counts 7 1849892 92 0 time 14.1766
+test 1707 size 2232 time 14.1768
+counts 8 2060284 92 0 time 15.1869
+test 1749 size 1428 time 15.1871
+counts 9 2183289 92 0 time 15.9019
+test 2901 size 2173 time 15.9046
+counts 10 2388709 92 0 time 16.9427
+test 2902 size 2298 time 16.9434
+counts 11 2609813 95 0 time 17.9504
+type 2 candidates 9503
+test 1749 size 682 time 18.3498
+counts 12 2639660 95 0 time 18.5246
+type 3 candidates 15234
+test 1387 size 1225 time 18.8842
+counts 13 2730034 95 0 time 19.3856
+test 1707 size 1132 time 19.3859
+counts 14 2810702 95 0 time 19.8284
+test 1717 size 1225 time 19.8287
+counts 15 2901076 95 0 time 20.3384
+type 4 candidates 11950
+test 1387 size 973 time 20.7212
+counts 16 2959373 95 0 time 21.0303
+test 1749 size 973 time 21.0304
+counts 17 3017670 95 0 time 21.3431
+type 5 candidates 16014
+test 1493 size 2043 time 21.7226
+counts 18 3185754 95 0 time 22.8439
+test 1877 size 1999 time 22.8446
+counts 19 3345576 95 0 time 23.6746
+test 2731 size 1999 time 23.6749
+counts 20 3505398 95 0 time 24.3267
+test 2734 size 2043 time 24.3269
+counts 21 3673482 95 0 time 25.0665
+type 6 candidates 4632
+DONE 21 3673482 95 0 time 25.4089

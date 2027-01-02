@@ -1,0 +1,8 @@
+A all 16 endpoint orbits covered
+A 53 of 53 orbits checked, last starting index 11760 , six-row tests 1506863 , rigid 0
+B all 5 endpoint orbits covered
+B 24 of 24 orbits checked, last starting index 5280 , six-row tests 275243 , rigid 0
+s=3, A only, 53 of 53 orbits checked, six-row tests 79751 , rigid 0
+PM=1, total six-row tests 1861857
+PM=0, A-pair orbits checked 277 , six-row tests 3701514 , rigid 0
+PM=0 and PM=1 combined six-row tests 5563371

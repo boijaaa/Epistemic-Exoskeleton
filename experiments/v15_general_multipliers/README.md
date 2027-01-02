@@ -20,6 +20,7 @@
 
 - [11進以降で下界は達成できるか](carry_boundary/) では、すべての基数 b ≥ 41 で L(b, b−1) > L₀(b, b−1) を紙上で証明しました。第1節の下界は引き続き有効です。第6節の分割を細かくすることで、偶数基数かつ 11 ≤ m ≤ 40、m < b の構成を ⌊(m−9)/2⌋ 桁短縮しました。[新旧の上下界](carry_boundary/bounds.csv)と[再現用 ZIP](carry_boundary/Carry-Boundary.zip)を収録しました。このうち一般反証は[続編で Lean 検証済み](carry_57/lean/Boundary.lean)です。
 - [12進×10と57組の分割](carry_57/) では、偶数基数 b ≥ 12 の×10で、最短が 15b+4 桁であることと、一意な 5b−3 組の分割が存在することの[同値を証明](carry_57/lean/EvenConverse.lean)しました。12進では7行の3,959型からの完成を除外しました。全候補を網羅しておらず、最短は184桁か185桁です。[一般反証と全倍率の有限式](carry_57/Carry-Lean.md)、[49ファイルの検証ログ](carry_57/lean-check.log)、[再現用 ZIP](carry_57/Carry-57.zip)を収録しました。
+- [12進×10の二組被覆と横断集合](carry_cover/) では、[7行の4,571型](carry_cover/recount/certificates.tsv)で追加候補を二組以内で覆えることを確認しました。[6行に必要な横断集合の最良の下界](carry_cover/transversal/)は8点です。共通の組を持たない3行を全ての型で排除できれば185桁と決まることを [Lean で証明](carry_cover/lean/Packing.lean)しました。この条件は未証明です。[再現用 ZIP](carry_cover/Carry-Cover.zip)も収録しました。
 - [10進×10の154桁と12進の制約](times_10/)では、既存の Lean 下界に一致する10進の入力を作り、[一意性を検査](times_10/verify.py)しました。12進では、既存の6組の7行のうち4行以上を保持する618構成を除外しました。184桁の一般的な可否は未決です。[再現用 ZIP](../v12_against_the_rule/rule73_extensions/EE-December31.zip) は規則73の補遺と共通です。
 - [×5〜×8の一般証明](times_5_to_8/) では、11進の最短例と第3節の構成を接続し、各倍率 m について b > m の全基数で最短桁数を求めます。[再現用 ZIP](times_5_to_8/EE-AnyBase-5-8.zip) に証明、例題、有限検査を収録しました。
 - [Lean 4.13.0 での検証](lean/)では、×5〜×9と奇数基数の×10の最短公式、偶数基数の×10の上下界を、すべての b > m について証明しました。11進の×2〜×10は順に 33、49、66、83、100、117、134、151、169 桁です。[11進の定理](lean/Eleven.lean)と[全基数での定理](lean/Results.lean)を参照してください。
